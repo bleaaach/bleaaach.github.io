@@ -1,0 +1,674 @@
+[
+  {
+    "filename": "logo_seeed_primary.png",
+    "size_px": [
+      265,
+      68
+    ],
+    "source_crop_px": [
+      45,
+      8,
+      325,
+      92
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "logo_seeed_leaf_icon.png",
+    "size_px": [
+      80,
+      76
+    ],
+    "source_crop_px": [
+      370,
+      8,
+      450,
+      86
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "logo_seeed_round_icon.png",
+    "size_px": [
+      70,
+      73
+    ],
+    "source_crop_px": [
+      485,
+      8,
+      555,
+      82
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "logo_seeed_white_wordmark.png",
+    "size_px": [
+      141,
+      38
+    ],
+    "source_crop_px": [
+      590,
+      12,
+      740,
+      72
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "banner_maker_hero.png",
+    "size_px": [
+      805,
+      195
+    ],
+    "source_crop_px": [
+      12,
+      95,
+      820,
+      290
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "banner_dark_jetson_resources.png",
+    "size_px": [
+      828,
+      160
+    ],
+    "source_crop_px": [
+      12,
+      302,
+      840,
+      462
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "banner_community_robot.png",
+    "size_px": [
+      375,
+      150
+    ],
+    "source_crop_px": [
+      848,
+      310,
+      1225,
+      460
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "product_jetson_board_hero.png",
+    "size_px": [
+      355,
+      184
+    ],
+    "source_crop_px": [
+      405,
+      98,
+      760,
+      282
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "product_jetson_board_thumb_01.png",
+    "size_px": [
+      105,
+      96
+    ],
+    "source_crop_px": [
+      15,
+      922,
+      120,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "product_jetson_board_thumb_02.png",
+    "size_px": [
+      107,
+      96
+    ],
+    "source_crop_px": [
+      128,
+      922,
+      235,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "product_jetson_board_thumb_03.png",
+    "size_px": [
+      110,
+      96
+    ],
+    "source_crop_px": [
+      240,
+      922,
+      350,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "product_camera_module.png",
+    "size_px": [
+      100,
+      93
+    ],
+    "source_crop_px": [
+      355,
+      922,
+      455,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "product_jetson_board_thumb_04.png",
+    "size_px": [
+      100,
+      96
+    ],
+    "source_crop_px": [
+      465,
+      922,
+      565,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "product_display_module.png",
+    "size_px": [
+      110,
+      96
+    ],
+    "source_crop_px": [
+      575,
+      922,
+      685,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_search.png",
+    "size_px": [
+      37,
+      43
+    ],
+    "source_crop_px": [
+      842,
+      80,
+      887,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_globe.png",
+    "size_px": [
+      41,
+      48
+    ],
+    "source_crop_px": [
+      904,
+      80,
+      950,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_user.png",
+    "size_px": [
+      45,
+      45
+    ],
+    "source_crop_px": [
+      961,
+      80,
+      1006,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_mail.png",
+    "size_px": [
+      38,
+      48
+    ],
+    "source_crop_px": [
+      1017,
+      80,
+      1063,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_bell.png",
+    "size_px": [
+      39,
+      48
+    ],
+    "source_crop_px": [
+      1074,
+      80,
+      1120,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_youtube.png",
+    "size_px": [
+      43,
+      39
+    ],
+    "source_crop_px": [
+      1131,
+      80,
+      1178,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_github.png",
+    "size_px": [
+      30,
+      48
+    ],
+    "source_crop_px": [
+      1190,
+      80,
+      1237,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_linkedin.png",
+    "size_px": [
+      32,
+      38
+    ],
+    "source_crop_px": [
+      1249,
+      80,
+      1296,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_x_social.png",
+    "size_px": [
+      25,
+      38
+    ],
+    "source_crop_px": [
+      1307,
+      80,
+      1352,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_location.png",
+    "size_px": [
+      21,
+      34
+    ],
+    "source_crop_px": [
+      1365,
+      80,
+      1410,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_share.png",
+    "size_px": [
+      46,
+      33
+    ],
+    "source_crop_px": [
+      1420,
+      80,
+      1466,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_sun.png",
+    "size_px": [
+      35,
+      36
+    ],
+    "source_crop_px": [
+      1480,
+      80,
+      1525,
+      128
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_quickstart_rocket.png",
+    "size_px": [
+      85,
+      70
+    ],
+    "source_crop_px": [
+      842,
+      228,
+      928,
+      298
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_tutorial_graduation.png",
+    "size_px": [
+      95,
+      70
+    ],
+    "source_crop_px": [
+      943,
+      228,
+      1038,
+      298
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_community_people.png",
+    "size_px": [
+      91,
+      70
+    ],
+    "source_crop_px": [
+      1054,
+      228,
+      1145,
+      298
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "icon_flash_bolt.png",
+    "size_px": [
+      90,
+      70
+    ],
+    "source_crop_px": [
+      1155,
+      228,
+      1245,
+      298
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "card_metric_answers.png",
+    "size_px": [
+      122,
+      68
+    ],
+    "source_crop_px": [
+      840,
+      145,
+      965,
+      213
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "card_metric_topics.png",
+    "size_px": [
+      122,
+      68
+    ],
+    "source_crop_px": [
+      973,
+      145,
+      1095,
+      213
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "card_metric_wiki_guides.png",
+    "size_px": [
+      130,
+      68
+    ],
+    "source_crop_px": [
+      1105,
+      145,
+      1235,
+      213
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "component_search_bar.png",
+    "size_px": [
+      690,
+      45
+    ],
+    "source_crop_px": [
+      262,
+      474,
+      952,
+      520
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "component_search_tags.png",
+    "size_px": [
+      498,
+      36
+    ],
+    "source_crop_px": [
+      262,
+      526,
+      760,
+      562
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "component_faq_list.png",
+    "size_px": [
+      745,
+      347
+    ],
+    "source_crop_px": [
+      262,
+      565,
+      1007,
+      912
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "component_topic_sidebar.png",
+    "size_px": [
+      238,
+      443
+    ],
+    "source_crop_px": [
+      12,
+      472,
+      250,
+      915
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "component_quick_links_panel.png",
+    "size_px": [
+      498,
+      309
+    ],
+    "source_crop_px": [
+      1025,
+      496,
+      1523,
+      805
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "button_browse_wiki.png",
+    "size_px": [
+      222,
+      59
+    ],
+    "source_crop_px": [
+      35,
+      744,
+      257,
+      803
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "button_watch_video.png",
+    "size_px": [
+      200,
+      59
+    ],
+    "source_crop_px": [
+      280,
+      744,
+      480,
+      803
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "badge_verified.png",
+    "size_px": [
+      120,
+      43
+    ],
+    "source_crop_px": [
+      1095,
+      922,
+      1215,
+      965
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "badge_updated.png",
+    "size_px": [
+      180,
+      43
+    ],
+    "source_crop_px": [
+      1218,
+      922,
+      1398,
+      965
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "badge_pdf.png",
+    "size_px": [
+      102,
+      43
+    ],
+    "source_crop_px": [
+      1405,
+      922,
+      1518,
+      965
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "badge_open_source.png",
+    "size_px": [
+      140,
+      44
+    ],
+    "source_crop_px": [
+      1095,
+      972,
+      1235,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "badge_community.png",
+    "size_px": [
+      141,
+      46
+    ],
+    "source_crop_px": [
+      1240,
+      972,
+      1385,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "badge_tutorial.png",
+    "size_px": [
+      118,
+      46
+    ],
+    "source_crop_px": [
+      1390,
+      972,
+      1518,
+      1018
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "component_pagination.png",
+    "size_px": [
+      323,
+      62
+    ],
+    "source_crop_px": [
+      742,
+      946,
+      1065,
+      1008
+    ],
+    "alpha_channel": true
+  },
+  {
+    "filename": "decoration_green_leaf_shape.png",
+    "size_px": [
+      308,
+      213
+    ],
+    "source_crop_px": [
+      1215,
+      695,
+      1525,
+      908
+    ],
+    "alpha_channel": true
+  }
+]

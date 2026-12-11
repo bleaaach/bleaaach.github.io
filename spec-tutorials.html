@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>教程页设计稿 · 独立演示(1440 画布)</title>
+<style>
+  body { margin: 0; background: #f0f2f5; padding: 24px 0; font-family: Inter, 'Noto Sans SC', sans-serif; }
+  .canvas { width: 1440px; margin: 0 auto; background: #fff; border: 1px solid #e1e8d9; box-shadow: 0 20px 50px rgba(27,33,71,.12); }
+  .bar { width: 1440px; margin: 0 auto 14px; color: #7d8793; font-size: 12px; }
+  img { display: block; }
+</style>
+</head>
+<body>
+<div class="bar">教程页 hero + courses 设计稿(1440 画布 · 素材已替换为站点真实图)</div>
+<div class="canvas">
+  <!-- ================= NAV ================= -->
+  <div data-layer="nav" style="height: 88px; position: relative; background: white; overflow: hidden; border-bottom: 1px #E1E8D9 solid">
+    <img data-layer="logo" style="width: 210px; height: 28px; left: 80px; top: 29px; position: absolute; object-fit: contain; object-position: left center" src="/img/logo-elite-nvidia-partner.png" />
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div data-layer="hero" style="height: 600px; position: relative; background: white; overflow: hidden">
+    <img data-layer="small" style="width: 90px; height: 97px; left: 0px; top: 500px; position: absolute; opacity: 0.50" src="/img/tutorials/step_robot.png" />
+    <img data-layer="laptop" style="width: 300px; height: 267px; left: 1080px; top: 52px; position: absolute" src="/img/tutorials/hero_laptop.png" />
+    <img data-layer="main" style="width: 535px; height: 341px; left: 720px; top: 234px; position: absolute" src="/img/tutorials/hero_robot.png" />
+    <img data-layer="chip" style="width: 48px; height: 48px; left: 665px; top: 96px; position: absolute" src="/img/tutorials/step_chip.png" />
+    <img data-layer="cloud" style="width: 64px; height: 47px; left: 704px; top: 192px; position: absolute" src="/img/tutorials/step_cloud.png" />
+    <img data-layer="leaves" style="width: 72px; height: 79px; left: 1280px; top: 444px; position: absolute" src="/img/tutorials/leaves.png" />
+
+    <div style="left: 80px; top: 54px; position: absolute; color: #446A13; font-size: 14px; font-weight: 600; line-height: 19.60px">TUTORIALS</div>
+    <div style="width: 620px; left: 80px; top: 94px; position: absolute; color: #1B2147; font-size: 72px; font-weight: 600; line-height: 77.76px">From Flash<br/>to Robot</div>
+    <div style="width: 560px; left: 80px; top: 274px; position: absolute; color: #636879; font-size: 20px; font-weight: 400; line-height: 28px">Learn edge AI step by step, from first flash to a working robot.</div>
+    <div style="left: 80px; top: 366px; position: absolute; color: #1B2147; font-size: 18px; font-weight: 500; line-height: 25.20px">01&nbsp;&nbsp;Flash</div>
+    <div style="left: 250px; top: 366px; position: absolute; color: #1B2147; font-size: 18px; font-weight: 500; line-height: 25.20px">02&nbsp;&nbsp;Deploy</div>
+    <div style="left: 420px; top: 366px; position: absolute; color: #1B2147; font-size: 18px; font-weight: 500; line-height: 25.20px">03&nbsp;&nbsp;Build</div>
+    <div style="width: 174px; height: 52px; left: 80px; top: 428px; position: absolute; background: #A8CE39; border-radius: 10px; display: flex; align-items: center; justify-content: center">
+      <div style="color: #1B2147; font-size: 17px; font-weight: 600">Start Learning</div>
+    </div>
+    <div style="width: 150px; height: 52px; left: 270px; top: 428px; position: absolute; background: white; border-radius: 10px; outline: 1px #E1E8D9 solid; outline-offset: -1px; display: flex; align-items: center; justify-content: center">
+      <div style="color: #1B2147; font-size: 17px; font-weight: 500">Browse All</div>
+    </div>
+  </div>
+
+  <!-- ================= COURSES ================= -->
+  <div data-layer="courses" style="height: 680px; position: relative; background: white; overflow: hidden">
+    <img style="width: 110px; height: 67px; left: 1235px; top: 38px; position: absolute; object-fit: contain" src="/img/tutorials/step_chip.png" />
+    <div style="left: 80px; top: 56px; position: absolute; color: #446A13; font-size: 13px; font-weight: 600; letter-spacing: 1.60px">LEARNING PATHS</div>
+    <div style="left: 80px; top: 84px; position: absolute; color: #1B2147; font-size: 36px; font-weight: 600; line-height: 50.40px">Start with a course</div>
+
+    <div style="width: 628px; left: 80px; top: 152px; position: absolute; background: white; border-radius: 20px; outline: 1px #E1E8D9 solid; outline-offset: -1px; flex-direction: column; display: inline-flex; overflow: hidden">
+      <img style="align-self: stretch; height: 290px; object-fit: cover" src="/img/tutorials/course_board.png" />
+      <div style="align-self: stretch; padding: 24px; flex-direction: column; display: flex; gap: 12px">
+        <div style="color: #446A13; font-size: 13px; font-weight: 400">BEGINNER</div>
+        <div style="color: #1B2147; font-size: 26px; font-weight: 600; line-height: 36.40px">reComputer for Beginners</div>
+        <div style="color: #636879; font-size: 16px; font-weight: 400; line-height: 22.40px">Flash, configure and run your first edge AI device.</div>
+        <div style="color: #636879; font-size: 13px; font-weight: 400">12 LESSONS · 3H 20M</div>
+        <div style="color: #446A13; font-size: 16px; font-weight: 600">Start Course</div>
+      </div>
+    </div>
+
+    <div style="width: 628px; left: 732px; top: 152px; position: absolute; background: white; border-radius: 20px; outline: 1px #E1E8D9 solid; outline-offset: -1px; flex-direction: column; display: inline-flex; overflow: hidden">
+      <img style="align-self: stretch; height: 290px; object-fit: cover" src="/img/tutorials/course_robot.png" />
+      <div style="align-self: stretch; padding: 24px; flex-direction: column; display: flex; gap: 12px">
+        <div style="color: #446A13; font-size: 13px; font-weight: 400">FULL-STACK</div>
+        <div style="color: #1B2147; font-size: 26px; font-weight: 600; line-height: 36.40px">Mobile Robot Full-Stack</div>
+        <div style="color: #636879; font-size: 16px; font-weight: 400; line-height: 22.40px">Build, simulate and deploy a ROS 2 mobile robot.</div>
+        <div style="color: #636879; font-size: 13px; font-weight: 400">24 LESSONS · 8H 45M</div>
+        <div style="color: #446A13; font-size: 16px; font-weight: 600">Start Course</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

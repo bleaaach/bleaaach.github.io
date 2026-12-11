@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en" data-i18n="true"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><script src="/theme-init.js"></script><title>Seeed Jetson — Pinout</title><meta name="description" content="40-pin 交互引脚图"><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/phosphor/phosphor.css"><link rel="stylesheet" href="/_astro/SiteLayout.BDDTuIGK.css"><link rel="stylesheet" href="/_astro/overview.DKA6NXlH.css"><link rel="stylesheet" href="/_astro/Selector.kD0ATf0R.css"><link rel="stylesheet" href="/_astro/_id_.Bjj7kAsM.css"><link rel="stylesheet" href="/_astro/Wiki.DzhAyePY.css"><link rel="stylesheet" href="/_astro/Cta.DClt0zkh.css"><link rel="stylesheet" href="/_astro/Docs.C3MOa8-t.css"><link rel="stylesheet" href="/_astro/SjPage.CBMoki9D.css"><link rel="stylesheet" href="/_astro/Body.BgLWo6LN.css"><link rel="stylesheet" href="/_astro/Body.CUPBNBd-.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/" data-page="index">Overview</a><a href="/products" data-page="products">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/solutions" data-page="solutions">Industry Cases</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<i class="ph ph-caret-down" aria-hidden="true"></i> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content"> <div class="design-page"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"><script>(function(){const page = "pinout";
+const dark = false;
+
+  document.documentElement.setAttribute('data-sj-page', page);
+  if (dark) document.documentElement.classList.add('sj-dark');
+})();</script><div class="sjf">  <section class="hero container"> <div class="kicker">Expansion header · J401 carrier board</div> <h1>40-pin header pinout</h1> <p class="lede">Click any pin to inspect its module name, SoC signal, default usage and alternate function. Pin assignment follows the reComputer J401 carrier board design.</p> <p class="hero-note">Signal mapping can vary by Jetson SoM — confirm against the <a href="https://wiki.seeedstudio.com/J401_carrierboard_Hardware_Interfaces_Usage/" target="_blank" rel="noopener">J401 hardware wiki</a> and your board datasheet before wiring.</p> </section> <section class="container"> <div class="filters" id="filters"> <button class="f-chip on" data-type="all">All</button> <button class="f-chip" data-type="power">5V Power</button> <button class="f-chip" data-type="3v3">3.3V Power</button> <button class="f-chip" data-type="gnd">Ground</button> <button class="f-chip" data-type="gpio">GPIO</button> <button class="f-chip" data-type="uart">UART</button> <button class="f-chip" data-type="i2c">I²C</button> <button class="f-chip" data-type="spi">SPI</button> <button class="f-chip" data-type="i2s">I²S</button> </div> <div class="legend" id="legend"></div> <div class="pin-layout"> <div class="header"> <div class="header-title"><b>J10 · 40-pin expansion header</b><span>top view</span></div> <div class="pin-cols"> <div class="pin-col" id="colOdd"></div> <div class="pin-col" id="colEven"></div> </div> </div> <aside class="detail" id="detail"> <div class="d-empty">Select a pin on the header to see its details.</div> </aside> </div> </section> <script>
+(function () {
+  // [pin, type, module, soc, usage, alt]
+  var PINS = [
+    [1,  '3v3',  '—',            '—',              'Main 3.3V supply',        '—'],
+    [2,  'power','—',            '—',              'Main 5.0V supply',       '—'],
+    [3,  'i2c',  'I2C1_SDA',     'DP_AUX_CH3_N',   'I²C #1 Data',            '—'],
+    [4,  'power','—',            '—',              'Main 5.0V supply',       '—'],
+    [5,  'i2c',  'I2C1_SCL',     'DP_AUX_CH3_P',   'I²C #1 Clock',           '—'],
+    [6,  'gnd',  '—',            '—',              'Ground',                 '—'],
+    [7,  'gpio', 'GPIO09',        'AUD_MCLK',       'GPIO',                   'Audio Master Clock'],
+    [8,  'uart', 'UART1_TXD',    'UART1_TX',       'UART #1 Transmit',       'GPIO'],
+    [9,  'gnd',  '—',            '—',              'Ground',                 '—'],
+    [10, 'uart', 'UART1_RXD',    'UART1_RX',       'UART #1 Receive',        'GPIO'],
+    [11, 'gpio', 'UART1_RTS*',   'UART1_RTS',      'GPIO',                   'UART #2 Request to Send'],
+    [12, 'i2s',  'I2S0_SCLK',    'DAP5_SCLK',      'GPIO',                   'Audio I²S #0 Clock'],
+    [13, 'spi',  'SPI1_SCK',     'SPI3_SCK',       'GPIO',                   'SPI #1 Shift Clock'],
+    [14, 'gnd',  '—',            '—',              'Ground',                 '—'],
+    [15, 'gpio', 'GPIO12',        'TOUCH_CLK',      'GPIO',                   '—'],
+    [16, 'spi',  'SPI1_CSI1*',   'SPI3_CS1',       'GPIO',                   'SPI #1 Chip Select #1'],
+    [17, '3v3',  '—',            '—',              'Main 3.3V supply',       '—'],
+    [18, 'spi',  'SPI1_CSI0*',    'SPI3_CS0',       'GPIO',                   'SPI #0 Chip Select #0'],
+    [19, 'spi',  'SPI0_MOSI',    'SPI1_MOSI',      'GPIO',                   'SPI #0 Master Out / Slave In'],
+    [20, 'gnd',  '—',            '—',              'Ground',                 '—'],
+    [21, 'spi',  'SPI0_MISO',    'SPI1_MISO',      'GPIO',                   'SPI #0 Master In / Slave Out'],
+    [22, 'spi',  'SPI1_MISO',     'SPI3_MISO',      'GPIO',                   'SPI #1 Master In / Slave Out'],
+    [23, 'spi',  'SPI0_SCK',      'SPI1_SCK',       'GPIO',                   'SPI #0 Shift Clock'],
+    [24, 'spi',  'SPI0_CS0*',     'SPI1_CS0',       'GPIO',                   'SPI #0 Chip Select #0'],
+    [25, 'gnd',  '—',            '—',              'Ground',                 '—'],
+    [26, 'spi',  'SPI0_CS1*',      'SPI1_CS1',       'GPIO',                   'SPI #0 Chip Select #1'],
+    [27, 'i2c',  'I2C0_SDA',     'GEN2_I2C_SDA',   'I²C #0 Data',            'GPIO'],
+    [28, 'i2c',  'I2C0_SCL',     'GEN2_I2C_SCL',   'I²C #0 Clock',           'GPIO'],
+    [29, 'gpio', 'GPIO01',        'SOC_GPIO41',     'GPIO',                   'General Purpose Clock #0'],
+    [30, 'gnd',  '—',            '—',              'Ground',                 '—'],
+    [31, 'gpio', 'GPIO11',        'SOC_GPIO42',      'GPIO',                   'General Purpose Clock #1'],
+    [32, 'gpio', 'GPIO07',         'SOC_GPIO44',     'GPIO',                   'PWM'],
+    [33, 'gpio', 'GPIO13',        'SOC_GPIO54',      'GPIO',                   'PWM'],
+    [34, 'gnd',  '—',            '—',              'Ground',                 '—'],
+    [35, 'i2s',  'I2S0_FS',       'DAP5_FS',        'GPIO',                   'Audio I²S #0 Field Select'],
+    [36, 'uart', 'UART1_CTS*',    'UART1_CTS',      'GPIO',                   'UART #1 Clear to Send'],
+    [37, 'spi',  'SPI1_MOSI',     'SPI3_MOSI',      'GPIO',                   'SPI #1 Master Out / Slave In'],
+    [38, 'i2s',  'I2S0_DIN',      'DAP5_DIN',       'GPIO',                   'Audio I²S #0 Data In'],
+    [39, 'gnd',  '—',            '—',              'Ground',                 '—'],
+    [40, 'i2s',  'I2S0_DOUT',     'DAP5_DOUT',      'GPIO',                   'Audio I²S #0 Data Out']
+  ];
+
+  var TYPE_LABEL = {
+    power: '5V Power', '3v3': '3.3V Power', gnd: 'Ground', gpio: 'GPIO',
+    uart: 'UART', i2c: 'I²C', spi: 'SPI', i2s: 'I²S'
+  };
+  var TYPE_COLOR = {
+    power: 'var(--c-power)', '3v3': 'var(--c-3v3)', gnd: 'var(--c-gnd)', gpio: 'var(--c-gpio)',
+    uart: 'var(--c-uart)', i2c: 'var(--c-i2c)', spi: 'var(--c-spi)', i2s: 'var(--c-i2s)'
+  };
+
+  var colOdd = document.getElementById('colOdd');
+  var colEven = document.getElementById('colEven');
+  var detail = document.getElementById('detail');
+  var filter = 'all';
+  var active = null;
+
+  function row(p) {
+    var el = document.createElement('div');
+    el.className = 'pin-row';
+    el.dataset.type = p[1];
+    el.dataset.pin = p[0];
+    el.innerHTML = '<span class="pin-num">' + p[0] + '</span>' +
+      '<span class="pin-meta"><span class="pin-name">' + (p[2] === '—' ? TYPE_LABEL[p[1]] : p[2]) + '</span>' +
+      '<span class="pin-use">' + p[4] + '</span></span>';
+    el.addEventListener('click', function () { select(p[0]); });
+    return el;
+  }
+
+  PINS.forEach(function (p) {
+    (p[0] % 2 ? colOdd : colEven).appendChild(row(p));
+  });
+
+  function renderLegend() {
+    var seen = [];
+    PINS.forEach(function (p) { if (seen.indexOf(p[1]) < 0) seen.push(p[1]); });
+    document.getElementById('legend').innerHTML = seen.map(function (t) {
+      return '<span class="legend-item"><span class="legend-dot" style="background:' + TYPE_COLOR[t] + '"></span>' + TYPE_LABEL[t] + '</span>';
+    }).join('');
+  }
+
+  function select(n) {
+    var p = PINS.find(function (x) { return x[0] === n; });
+    if (!p) return;
+    active = n;
+    document.querySelectorAll('.pin-row').forEach(function (r) {
+      r.classList.toggle('active', +r.dataset.pin === n);
+    });
+    detail.innerHTML =
+      '<div class="d-num">Pin ' + p[0] + '</div>' +
+      '<h2>' + (p[2] === '—' ? TYPE_LABEL[p[1]] : p[2]) + '</h2>' +
+      '<span class="d-type">' + TYPE_LABEL[p[1]] + '</span>' +
+      '<dl>' +
+        '<div class="d-row"><dt>Module pin</dt><dd>' + p[2] + '</dd></div>' +
+        '<div class="d-row"><dt>SoC signal</dt><dd>' + p[3] + '</dd></div>' +
+        '<div class="d-row"><dt>Default usage</dt><dd>' + p[4] + '</dd></div>' +
+        '<div class="d-row"><dt>Alternate</dt><dd>' + p[5] + '</dd></div>' +
+      '</dl>' +
+      '<div class="d-links"><a href="https://wiki.seeedstudio.com/J401_carrierboard_Hardware_Interfaces_Usage/" target="_blank" rel="noopener">J401 hardware wiki ↗</a></div>';
+  }
+
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var chip = e.target.closest('.f-chip');
+    if (!chip) return;
+    document.querySelectorAll('.f-chip').forEach(function (c) { c.classList.remove('on'); });
+    chip.classList.add('on');
+    filter = chip.dataset.type;
+    document.querySelectorAll('.pin-row').forEach(function (r) {
+      r.classList.toggle('dim', filter !== 'all' && r.dataset.type !== filter);
+    });
+  });
+
+  renderLegend();
+  select(3);
+})();
+</script>  </div> <script src="/sj-motion.js"></script> <!-- cross-page hash router:#compare / #products 等无页内目标时跳到站点路由 --> <script>
+(function () {
+  var ROUTES = { overview: '/', compare: '/compare', products: '/products', projects: '/projects',
+    tutorials: '/tutorials', solutions: '/solutions', software: '/software', faq: '/faq',
+    resources: '/resources', support: '/support', ecosystem: '/ecosystem', flash: '/flash',
+    pinout: '/pinout', editor: '/editor' };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (!h || document.getElementById(h)) return;
+    if (ROUTES[h]) { e.preventDefault(); location.href = ROUTES[h]; }
+  }, true);
+})();
+</script> </div>   </main> <footer>  <div class="container"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="footer-brand-logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio"> </a> <p class="footer-brand-tag">Open hardware for a better tomorrow</p> <div class="footer-social"> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a> <a href="https://www.facebook.com/groups/rebotarm" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a> <a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ph ph-discord-logo" aria-hidden="true"></i></a> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer" aria-label="Forum"><i class="ph ph-chats-circle" aria-hidden="true"></i></a> </div> </div> <div class="footer-col"> <h2>Seeed Jetson</h2> <a href="/">Overview</a><a href="/products">Products</a><a href="/projects">Projects</a><a href="/tutorials">Tutorials</a> </div><div class="footer-col"> <h2>Resources</h2> <a href="/solutions">Industry Cases</a><a href="/software">Dev Tools</a><a href="/resources">Support</a><a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">Wiki</a> </div><div class="footer-col"> <h2>Community</h2> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a><a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer">Discord</a> </div><div class="footer-col"> <h2>Support</h2> <a href="/faq">FAQ</a><a href="mailto:techsupport@seeedstudio.com">Email</a><a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact</a> </div> </div> <div class="footer-bottom"> <span>© 2026 Seeed Studio. NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> <span class="footer-legal"> <a href="https://www.seeedstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> <a href="https://www.seeedstudio.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms of Service</a> </span> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <script src="/nav.js"></script> <script src="/effects.js"></script> <script src="/i18n-pinout.js"></script> <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>

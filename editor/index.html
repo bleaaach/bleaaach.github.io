@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-nmyy7qaa> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>站点拖拽编辑器</title><link rel="stylesheet" href="/vendor/grapesjs/grapes.min.css"><style>html,body{margin:0;height:100%}#gjs[data-astro-cid-nmyy7qaa]{height:100vh}#proto-blocks[data-astro-cid-nmyy7qaa]{position:fixed;top:0;right:0;bottom:0;width:240px;z-index:9999;background:#2b2b2b;border-left:1px solid #3b3b3b;overflow-y:auto;padding:10px}#proto-blocks[data-astro-cid-nmyy7qaa] .panel-title[data-astro-cid-nmyy7qaa]{font:600 13px system-ui,sans-serif;color:#fff;padding:4px 2px 10px}.proto-bar[data-astro-cid-nmyy7qaa]{position:fixed;top:8px;left:220px;z-index:10000;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.proto-bar[data-astro-cid-nmyy7qaa] select[data-astro-cid-nmyy7qaa],.proto-bar[data-astro-cid-nmyy7qaa] button[data-astro-cid-nmyy7qaa]{font:13px system-ui,sans-serif;padding:8px 12px;border:1px solid #b6c2cc;border-radius:6px;background:#fff;cursor:pointer}.proto-bar[data-astro-cid-nmyy7qaa] .hint[data-astro-cid-nmyy7qaa]{font:12px system-ui,sans-serif;color:#374151;background:#fff;padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb}.gate[data-astro-cid-nmyy7qaa]{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;background:#0b0d10}.gate[data-astro-cid-nmyy7qaa].hidden{display:none}.gate[data-astro-cid-nmyy7qaa] .card[data-astro-cid-nmyy7qaa]{background:#fff;border-radius:10px;padding:28px;width:300px}.gate[data-astro-cid-nmyy7qaa] h1[data-astro-cid-nmyy7qaa]{font:700 16px system-ui,sans-serif;margin:0 0 6px}.gate[data-astro-cid-nmyy7qaa] p[data-astro-cid-nmyy7qaa]{font:13px system-ui,sans-serif;color:#6b7280;margin:0 0 16px}.gate[data-astro-cid-nmyy7qaa] input[data-astro-cid-nmyy7qaa]{width:100%;box-sizing:border-box;padding:10px 12px;font:14px system-ui,sans-serif;border:1px solid #d1d5db;border-radius:6px;margin-bottom:12px}.gate[data-astro-cid-nmyy7qaa] button[data-astro-cid-nmyy7qaa]{width:100%;padding:10px;font:600 14px system-ui,sans-serif;background:var(--site-btn);color:#08110a;border:0;border-radius:6px;cursor:pointer}.gate[data-astro-cid-nmyy7qaa] .err[data-astro-cid-nmyy7qaa]{color:#dc2626;font:12px system-ui,sans-serif;margin-top:10px;display:none}.proto-modal[data-astro-cid-nmyy7qaa]{position:fixed;inset:0;z-index:10001;display:none;background:#0f0f0f8c;padding:32px}.proto-modal[data-astro-cid-nmyy7qaa].open{display:block}.proto-modal[data-astro-cid-nmyy7qaa] .box[data-astro-cid-nmyy7qaa]{background:#fff;border-radius:8px;max-width:960px;margin:0 auto;height:90vh;display:flex;flex-direction:column;overflow:hidden}.proto-modal[data-astro-cid-nmyy7qaa] header[data-astro-cid-nmyy7qaa]{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e5e7eb;font:14px system-ui,sans-serif}.proto-modal[data-astro-cid-nmyy7qaa] .cols[data-astro-cid-nmyy7qaa]{flex:1;display:flex;gap:12px;padding:12px 16px;min-height:0}.proto-modal[data-astro-cid-nmyy7qaa] .col[data-astro-cid-nmyy7qaa]{flex:1;display:flex;flex-direction:column;min-width:0}.proto-modal[data-astro-cid-nmyy7qaa] .col[data-astro-cid-nmyy7qaa] label[data-astro-cid-nmyy7qaa]{font:12px monospace;margin-bottom:6px;color:#6b7280}.proto-modal[data-astro-cid-nmyy7qaa] textarea[data-astro-cid-nmyy7qaa]{flex:1;width:100%;resize:none;border:1px solid #e5e7eb;border-radius:6px;font:11px monospace;padding:8px;box-sizing:border-box}.proto-modal[data-astro-cid-nmyy7qaa] .note[data-astro-cid-nmyy7qaa]{padding:10px 16px;border-top:1px solid #e5e7eb;font:12px system-ui,sans-serif;color:#6b7280}
+</style></head> <body data-astro-cid-nmyy7qaa> <div id="gjs" data-astro-cid-nmyy7qaa></div> <div id="proto-blocks" data-astro-cid-nmyy7qaa><div class="panel-title" data-astro-cid-nmyy7qaa>区块</div></div> <div class="gate" id="gate" data-astro-cid-nmyy7qaa> <div class="card" data-astro-cid-nmyy7qaa> <h1 data-astro-cid-nmyy7qaa>编辑口令</h1> <p data-astro-cid-nmyy7qaa>输入访问口令后才能进入编辑器。</p> <input id="gatePw" type="password" placeholder="口令" data-astro-cid-nmyy7qaa> <button onclick="gateSubmit()" data-astro-cid-nmyy7qaa>进入</button> <div class="err" id="gateErr" data-astro-cid-nmyy7qaa>口令不对</div> </div> </div> <div class="proto-bar" data-astro-cid-nmyy7qaa> <select id="pageSel" data-astro-cid-nmyy7qaa></select> <button onclick="protoReload()" data-astro-cid-nmyy7qaa>载入页面</button> <button onclick="protoSave()" data-astro-cid-nmyy7qaa>保存到仓库</button> <button onclick="protoExport()" data-astro-cid-nmyy7qaa>导出预览</button> </div> <div class="proto-modal" id="protoModal" data-astro-cid-nmyy7qaa> <div class="box" data-astro-cid-nmyy7qaa> <header data-astro-cid-nmyy7qaa> <span data-astro-cid-nmyy7qaa>导出预览（未落盘）</span> <span data-astro-cid-nmyy7qaa> <button onclick="protoCopy()" data-astro-cid-nmyy7qaa>复制</button> <button onclick="protoClose()" data-astro-cid-nmyy7qaa>关闭</button> </span> </header> <div class="cols" data-astro-cid-nmyy7qaa> <div class="col" data-astro-cid-nmyy7qaa> <label data-astro-cid-nmyy7qaa>HTML (body)</label> <textarea id="protoHtml" readonly data-astro-cid-nmyy7qaa></textarea> </div> <div class="col" data-astro-cid-nmyy7qaa> <label data-astro-cid-nmyy7qaa>CSS (style)</label> <textarea id="protoCss" readonly data-astro-cid-nmyy7qaa></textarea> </div> </div> <div class="note" data-astro-cid-nmyy7qaa>「保存到仓库」是真正落盘；这里只是预览导出内容。</div> </div> </div> <script src="/vendor/grapesjs/grapes.min.js"></script> <script>
+      var KNOWN_PAGES = [
+        { path: '/', label: '首页 (index)' },
+        { path: '/products', label: '产品 (products)' },
+        { path: '/solutions', label: '解决方案 (solutions)' },
+        { path: '/flash', label: '刷机 (flash)' },
+        { path: '/resources', label: '资源 (resources)' },
+        { path: '/software', label: '软件 (software)' },
+        { path: '/projects', label: '项目 (projects)' },
+        { path: '/tutorials', label: '教程 (tutorials)' },
+        { path: '/faq', label: 'FAQ' },
+        { path: '/pinout', label: '引脚 (pinout)' }
+      ];
+
+      var editor;
+      var collectedCss = '';
+      var linkCss = {};          // 同源样式表 href -> css 文本（保存时内联，防 rebuild 换 hash 失效）
+      var origHtml = '';
+      var origScriptsHtml = '';
+      var currentPage = '/';
+      var password = sessionStorage.getItem('editor_pw') || '';
+
+      // ---------- 口令门 ----------
+      function gateSubmit() {
+        var pw = document.getElementById('gatePw').value;
+        fetch('/__auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pw })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j.ok) {
+            password = pw;
+            sessionStorage.setItem('editor_pw', pw);
+            document.getElementById('gate').classList.add('hidden');
+            protoInit();
+          } else {
+            document.getElementById('gateErr').style.display = 'block';
+          }
+        }).catch(function () {
+          document.getElementById('gateErr').textContent = '服务不可用，确认是用 node server.mjs 启动的';
+          document.getElementById('gateErr').style.display = 'block';
+        });
+      }
+      document.getElementById('gatePw').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') gateSubmit();
+      });
+
+      // ---------- 页面选择 ----------
+      function fillPages() {
+        var sel = document.getElementById('pageSel');
+        KNOWN_PAGES.forEach(function (p) {
+          var o = document.createElement('option');
+          o.value = p.path;
+          o.textContent = p.label;
+          sel.appendChild(o);
+        });
+        var q = new URLSearchParams(location.search).get('page');
+        currentPage = q || '/';
+        sel.value = currentPage;
+        sel.addEventListener('change', function () { currentPage = sel.value; protoReload(); });
+      }
+      fillPages();
+
+      function protoInit() {
+        editor = grapesjs.init({
+          container: '#gjs',
+          fromElement: false,
+          height: '100vh',
+          storageManager: false,
+          deviceManager: { devices: [{ name: '桌面', width: '' }, { name: '手机', width: '390px' }] },
+          blockManager: { appendTo: '#proto-blocks', appendOnClick: true },
+          i18n: { locale: 'zh-CN' }
+        });
+        protoZh(editor);
+        protoBlocks(editor);
+        protoReload();
+      }
+
+      // 中文界面（覆盖最常用的面板标签；未覆盖到的仍显示英文，不影响使用）
+      function protoZh(ed) {
+        ed.I18n.addMessages({
+          'zh-CN': {
+            assetManager: { addButton: '添加图片', inputPlh: '输入图片 URL', modalTitle: '选择图片', uploadTitle: '拖拽或点击上传' },
+            styleManager: {
+              empty: '选中一个组件后在这里编辑样式',
+              layer: '图层',
+              sectors: {
+                general: '通用', layout: '布局', typography: '排版',
+                decorations: '装饰', extra: '更多', flex: 'Flex 布局', dimension: '尺寸'
+              }
+            },
+            traitManager: { empty: '选中一个组件后在这里编辑属性', label: '组件设置' },
+            deviceManager: { device: '设备', devices: { desktop: '桌面', tablet: '平板', mobile: '手机' } },
+            domComponents: {
+              names: {
+                '': '盒子', wrapper: '容器', text: '文本', comment: '注释',
+                image: '图片', video: '视频', label: '标签', link: '链接',
+                map: '地图', section: '区块', table: '表格', thead: '表头',
+                tbody: '表体', tfoot: '表尾', tr: '表格行', td: '单元格', th: '表头单元'
+              }
+            },
+            selectorManager: { label: '样式类', selected: '已选:', emptyState: '添加一个类名' }
+          }
+        });
+        ed.I18n.setLocale('zh-CN');
+      }
+
+      // 可拖拽的基础区块（同事从空白也能搭）
+      function protoBlocks(ed) {
+        var placeholder = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2U1ZTdlYiIvPjwvc3ZnPg==';
+        ed.BlockManager.add('b-text', { label: '文本', category: '基础', content: '<div>文本内容</div>' });
+        ed.BlockManager.add('b-image', { label: '图片', category: '基础', content: '<img src="' + placeholder + '" alt="" style="max-width:100%;" />' });
+        ed.BlockManager.add('b-button', { label: '按钮', category: '基础', content: '<a href="#" style="display:inline-block;padding:12px 24px;background:var(--site-btn);color:#08110a;border-radius:4px;font-weight:600;">按钮文字</a>' });
+        ed.BlockManager.add('b-divider', { label: '分割线', category: '基础', content: '<div style="height:1px;background:#e3e6e9;margin:16px 0;"></div>' });
+        ed.BlockManager.add('b-columns', { label: '两列', category: '基础', content: '<div style="display:flex;gap:16px;"><div style="flex:1;">左栏内容</div><div style="flex:1;">右栏内容</div></div>' });
+      }
+
+      async function protoReload() {
+        try {
+          var resp = await fetch(currentPage);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          origHtml = await resp.text();
+          var doc = new DOMParser().parseFromString(origHtml, 'text/html');
+
+          var cssParts = [];
+          doc.querySelectorAll('style').forEach(function (s) { cssParts.push(s.textContent); });
+          var linkHrefs = [];
+          doc.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {
+            var h = l.getAttribute('href');
+            if (h && linkHrefs.indexOf(h) === -1) linkHrefs.push(h);
+          });
+
+          // 抓同源样式表文本，供「保存」时内联（区分 /_astro 带 hash 的与 /vendor、/img 固定的）
+          linkCss = {};
+          for (var li = 0; li < linkHrefs.length; li++) {
+            var h = linkHrefs[li];
+            if (h.indexOf('http') === 0) continue;
+            try { var cr = await fetch(h); if (cr.ok) linkCss[h] = await cr.text(); } catch (e2) {}
+          }
+
+          // 记录 body 里的 <script>（保存时要原样塞回去），画布里剥掉
+          var origBody = doc.querySelector('body');
+          origScriptsHtml = Array.prototype.map.call(origBody.querySelectorAll('script'), function (s) {
+            return s.outerHTML;
+          }).join('\n');
+
+          var body = origBody.cloneNode(true);
+          body.querySelectorAll('script').forEach(function (s) { s.remove(); });
+
+          editor.setComponents(body.innerHTML);
+
+          var cdoc = editor.Canvas.getDocument();
+          var chead = cdoc.head;
+          var base = cdoc.createElement('base');
+          base.href = window.location.origin + '/';
+          chead.appendChild(base);
+          cssParts.forEach(function (css) {
+            var st = cdoc.createElement('style');
+            st.textContent = css;
+            chead.appendChild(st);
+          });
+          linkHrefs.forEach(function (h) {
+            var l = cdoc.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = h;
+            chead.appendChild(l);
+          });
+
+          // 无 JS 状态下补 hero 首图（仅首页有 hero 轮播）
+          cssParts.push('.hero-bg .hero-layer:first-child { opacity: .88; }');
+          var patchStyle = cdoc.createElement('style');
+          patchStyle.textContent = '.hero-bg .hero-layer:first-child { opacity: .88; }';
+          chead.appendChild(patchStyle);
+
+          collectedCss = cssParts.join('\n');
+        } catch (e) {
+          alert('载入 ' + currentPage + ' 失败：' + e.message);
+        }
+      }
+
+      function rebuildFullHtml() {
+        var doc = new DOMParser().parseFromString(origHtml, 'text/html');
+        // 同源样式表内联进 head，避免 rebuild 后 /_astro 的 hash 换掉导致样式丢失
+        var head = doc.querySelector('head');
+        head.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {
+          var h = l.getAttribute('href');
+          if (h && linkCss[h]) {
+            var st = doc.createElement('style');
+            st.textContent = linkCss[h];
+            l.replaceWith(st);
+          }
+        });
+        // 编辑后的 body + 原样塞回 <script>
+        doc.querySelector('body').innerHTML = editor.getHtml() + '\n' + origScriptsHtml;
+        return '<!doctype html>\n' + doc.documentElement.outerHTML;
+      }
+
+      async function protoSave() {
+        if (!password) { document.getElementById('gate').classList.remove('hidden'); return; }
+        var resp = await fetch('/__save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ page: currentPage, html: rebuildFullHtml(), password: password })
+        });
+        var j = await resp.json();
+        alert(j.ok ? ('已保存 → ' + j.file) : ('保存失败：' + (j.error || '未知错误')));
+      }
+
+      function protoExport() {
+        if (!editor) return;
+        document.getElementById('protoHtml').value = editor.getHtml();
+        document.getElementById('protoCss').value = collectedCss;
+        document.getElementById('protoModal').classList.add('open');
+      }
+      function protoCopy() {
+        var blob = '<style>\n' + collectedCss + '\n</style>\n' + editor.getHtml();
+        if (navigator.clipboard) navigator.clipboard.writeText(blob).then(function () { alert('已复制 HTML+CSS'); });
+      }
+      function protoClose() { document.getElementById('protoModal').classList.remove('open'); }
+
+      // 已带口令（同会话）就直接进
+      if (password) protocolessBoot();
+      function protocolessBoot() {
+        document.getElementById('gate').classList.add('hidden');
+        protoInit();
+      }
+    </script> </body> </html>

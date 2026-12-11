@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><script src="/theme-init.js"></script><title>Seeed Jetson — Selection, exploded</title><meta name="description" content="Jetson 选型三步:算力、整机/载板、接口与散热(等距爆炸视图原型)"><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/phosphor/phosphor.css"><link rel="stylesheet" href="/_astro/SiteLayout.BDDTuIGK.css"><link rel="stylesheet" href="/_astro/SjPage.CBMoki9D.css"><link rel="stylesheet" href="/_astro/series-select-anatomy.CK4_fRi5.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/" data-page="index">Overview</a><a href="/products" data-page="products">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/solutions" data-page="solutions">Industry Cases</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<i class="ph ph-caret-down" aria-hidden="true"></i> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content">  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"><script>(function(){const page = "series-select";
+const dark = false;
+
+  document.documentElement.setAttribute('data-sj-page', page);
+  if (dark) document.documentElement.classList.add('sj-dark');
+})();</script><div class="sjf">  <section class="anx"> <div class="anx-wrap"> <div class="anx-copy"> <span class="anx-kicker"><i></i>Prototype · isometric exploded</span> <h1>Jetson 选型,<br><span class="hl">拆开看</span></h1> <p class="anx-lede">先选择你需要的 NVIDIA Jetson 算力,再为应用匹配相机、网络与控制接口。Seeed Studio 的 reComputer 与 reServer 家族覆盖紧凑开发、机器人、工业 I/O 与加固部署。</p> <ol class="anx-steps"> <li><button type="button" class="anx-step is-on" data-step="1"> <b>01</b><span class="t">确定你的算力</span><span class="d">按你要运行的模型确定算力与内存</span> </button></li> <li><button type="button" class="anx-step" data-step="2"> <b>02</b><span class="t">选择整机或载板</span><span class="d">选完整的 reComputer 整机,或为已有模组搭配载板</span> </button></li> <li><button type="button" class="anx-step" data-step="3"> <b>03</b><span class="t">匹配接口、散热与部署要求</span><span class="d">匹配相机、网络、供电、散热与安装环境</span> </button></li> </ol> <div class="anx-readout" aria-live="polite"> <span class="anx-ro-k" id="anxRoK">01 · COMPUTE</span> <strong id="anxRoT">Orin NX 16GB · 100 TOPS</strong> <span class="anx-ro-d" id="anxRoD">16GB LPDDR5 · 102.4 GB/s · 10–25W · Super 模式最高 157 TOPS</span> </div> </div> <figure class="anx-figure" aria-label="Jetson selection exploded view"> <div class="anx-card"> <div class="anx-card-top"> <span class="anx-card-title"><i></i>Jetson selection · anatomy</span> <span class="anx-card-hint">Hover a layer · 01–03 to focus</span> </div> <div class="anx-stage" id="anxStage" data-step="1"> <svg id="anxSvg" viewBox="-290 -300 760 540" role="img" aria-label="Exploded isometric view of a Jetson system: enclosure, carrier board, compute module, heatsink, camera and power"></svg> </div> <div class="anx-legend"> <span><i class="sw sw-a"></i>compute module</span> <span><i class="sw sw-b"></i>system / carrier</span> <span><i class="sw sw-c"></i>I/O · cooling</span> </div> </div> </figure> </div> </section>  </div> <script src="/sj-motion.js"></script> <!-- cross-page hash router:#compare / #products 等无页内目标时跳到站点路由 --> <script>
+(function () {
+  var ROUTES = { overview: '/', compare: '/compare', products: '/products', projects: '/projects',
+    tutorials: '/tutorials', solutions: '/solutions', software: '/software', faq: '/faq',
+    resources: '/resources', support: '/support', ecosystem: '/ecosystem', flash: '/flash',
+    pinout: '/pinout', editor: '/editor' };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (!h || document.getElementById(h)) return;
+    if (ROUTES[h]) { e.preventDefault(); location.href = ROUTES[h]; }
+  }, true);
+})();
+</script>  </main> <footer>  <div class="container"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="footer-brand-logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio"> </a> <p class="footer-brand-tag">Open hardware for a better tomorrow</p> <div class="footer-social"> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a> <a href="https://www.facebook.com/groups/rebotarm" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a> <a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ph ph-discord-logo" aria-hidden="true"></i></a> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer" aria-label="Forum"><i class="ph ph-chats-circle" aria-hidden="true"></i></a> </div> </div> <div class="footer-col"> <h2>Seeed Jetson</h2> <a href="/">Overview</a><a href="/products">Products</a><a href="/projects">Projects</a><a href="/tutorials">Tutorials</a> </div><div class="footer-col"> <h2>Resources</h2> <a href="/solutions">Industry Cases</a><a href="/software">Dev Tools</a><a href="/resources">Support</a><a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">Wiki</a> </div><div class="footer-col"> <h2>Community</h2> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a><a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer">Discord</a> </div><div class="footer-col"> <h2>Support</h2> <a href="/faq">FAQ</a><a href="mailto:techsupport@seeedstudio.com">Email</a><a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact</a> </div> </div> <div class="footer-bottom"> <span>© 2026 Seeed Studio. NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> <span class="footer-legal"> <a href="https://www.seeedstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> <a href="https://www.seeedstudio.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms of Service</a> </span> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <script src="/nav.js"></script> <script src="/effects.js"></script>  <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>  <script>
+(function () {
+  var stage = document.getElementById('anxStage');
+  var svg = document.getElementById('anxSvg');
+  if (!stage || !svg) return;
+
+  /* ---------- isometric helpers ---------- */
+  var C = Math.cos(Math.PI / 6), S = 0.5;
+  function pt(x, y, z) { return [ (x - y) * C, (x + y) * S - z ]; }
+  function poly(pts, fill, stroke) {
+    var d = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    return '<polygon data-face="1" points="' + d + '" fill="' + fill + '" stroke="' + (stroke || 'rgba(12,22,44,.38)') + '" stroke-width=".8" stroke-linejoin="round"/>';
+  }
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+    if (f >= 0) { r += (255 - r) * f; g += (255 - g) * f; b += (255 - b) * f; }
+    else { r *= 1 + f; g *= 1 + f; b *= 1 + f; }
+    return '#' + [r, g, b].map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join('');
+  }
+  /* box: visible top / front-left (y+d) / front-right (x+w) */
+  function box(x, y, z, w, d, h, color) {
+    var A = pt(x, y, z + h), B = pt(x + w, y, z + h), Cc = pt(x + w, y + d, z + h), D = pt(x, y + d, z + h);
+    var E = pt(x, y + d, z), F = pt(x + w, y + d, z), G = pt(x + w, y, z);
+    return poly([A, B, Cc, D], shade(color, .16))          // top
+      + poly([D, Cc, F, E], shade(color, -.16))            // front-left
+      + poly([B, Cc, F, G], shade(color, -.32));           // front-right
+  }
+  function group(cls, inner) { return '<g class="layer ' + cls + '">' + inner + '</g>'; }
+
+  /* ---------- palette ---------- */
+  var NAVY = '#2b3d61', NAVY2 = '#233356', PCB = '#3f5a33', LIME = '#8fc31f', LIME2 = '#74a30f',
+      CHIP = '#1d2a4a', SILVER = '#c7d0da', SILVER2 = '#aab6c6', PORT = '#33456b', WHITE = '#f4f7ee';
+
+  var s = '';
+
+  /* base tray */
+  var base = box(0, 0, 0, 268, 188, 12, NAVY) + box(10, 10, 12, 248, 168, 6, NAVY2);
+  s += group('layer-base', base);
+
+  /* carrier board + ports (system layer) */
+  var board = box(24, 22, 18, 220, 144, 8, PCB);
+  board += box(34, 150, 18, 54, 12, 22, PORT);           // ethernet
+  board += box(96, 150, 18, 26, 12, 18, PORT);           // usb-a
+  board += box(128, 150, 18, 26, 12, 18, PORT);          // usb-a
+  board += box(160, 150, 18, 34, 12, 16, PORT);          // can
+  board += box(196, 26, 26, 34, 60, 8, CHIP);            // m.2 ssd
+  board += box(40, 32, 26, 18, 18, 6, CHIP);             // power stage
+  s += group('layer-board', board);
+
+  /* compute module */
+  var mod = box(78, 60, 40, 112, 68, 7, LIME);
+  mod += box(112, 76, 47, 44, 34, 7, CHIP);              // SoC + shield
+  mod += box(86, 88, 47, 20, 14, 5, '#2f4266');          // ram
+  mod += box(160, 88, 47, 22, 14, 5, '#2f4266');         // ram
+  mod += box(86, 64, 47, 16, 10, 4, '#5f7d12');          // vrm
+  s += group('layer-module', mod);
+
+  /* heatsink */
+  var cool = box(78, 60, 54, 112, 68, 5, SILVER2);
+  for (var i = 0; i < 9; i++) cool += box(84 + i * 12, 66, 59, 7, 56, 26, SILVER);
+  s += group('layer-cool', cool);
+
+  /* camera satellite */
+  var cam = box(300, 44, 66, 52, 40, 18, CHIP);
+  cam += box(310, 54, 84, 32, 20, 8, '#0f1626');
+  cam += '<circle data-face="1" cx="' + pt(326, 64, 92)[0].toFixed(1) + '" cy="' + pt(326, 64, 92)[1].toFixed(1) + '" r="7" fill="#5b6b8a" stroke="rgba(12,22,44,.4)" stroke-width=".8"/>';
+  s += group('layer-cam', cam);
+
+  /* power brick satellite */
+  var pwr = box(-58, 120, 12, 44, 34, 22, '#59657a');
+  pwr += box(-46, 126, 34, 20, 10, 6, '#3a4457');
+  s += group('layer-power', pwr);
+
+  /* callouts */
+  function callout(cls, x, y, z, ox, oy, tx, ty, label) {
+    var p = pt(x, y, z);
+    var px = p[0] + ox, py = p[1] + oy;
+    var sx = px + (tx < px ? -10 : 10), sy = py - 10;
+    return '<g class="callout ' + cls + '"><line class="ln" x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + tx + '" y2="' + ty + '"/>' +
+      '<circle class="dot" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3"/>' +
+      '<text x="' + (tx + (tx < px ? -6 : 6)) + '" y="' + (ty - 5) + '" text-anchor="' + (tx < px ? 'end' : 'start') + '">' + label + '</text></g>';
+  }
+  s += callout('co-compute', 134, 94, 47, 0, -176, -66, -228, '01 COMPUTE');
+  s += callout('co-system', 40, 160, 18, 0, -92, -140, -120, '02 SYSTEM / CARRIER');
+  s += callout('co-io', 326, 64, 92, 112, -150, 300, -150, '03 I/O · COOLING');
+
+  svg.innerHTML = s;
+
+  /* ---------- step data ---------- */
+  var DATA = {
+    1: { k: '01 · COMPUTE', t: 'Orin NX 16GB · 100 TOPS', d: '16GB LPDDR5 · 102.4 GB/s · 10–25W · Super 模式最高 157 TOPS' },
+    2: { k: '02 · SYSTEM OR CARRIER', t: 'reComputer 整机,或用载板搭配已有模组', d: '整机含外壳、散热与预装镜像;载板保留你自己的模组、机箱与供电' },
+    3: { k: '03 · INTERFACES, COOLING & DEPLOYMENT', t: 'GMSL2 · 2.5GbE · CAN-FD · −20…60 °C', d: '相机路数与 CSI 通道、网络与现场总线、供电范围、无风扇/风扇与安装环境' }
+  };
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.anx-step'));
+  var roK = document.getElementById('anxRoK'), roT = document.getElementById('anxRoT'), roD = document.getElementById('anxRoD');
+  var layerMap = { 1: 'layer-module', 2: 'layer-board', 3: 'layer-cam' };
+
+  function setStep(n) {
+    stage.setAttribute('data-step', String(n));
+    steps.forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-step') === String(n)); });
+    var d = DATA[n];
+    roK.textContent = d.k; roT.textContent = d.t; roD.textContent = d.d;
+  }
+  steps.forEach(function (b) {
+    b.addEventListener('click', function () { setStep(+b.getAttribute('data-step')); });
+  });
+
+  /* ---------- hover: highlight layer + preview readout ---------- */
+  var groups = Array.prototype.slice.call(svg.querySelectorAll('.layer'));
+  var callouts = { 'layer-module': 'co-compute', 'layer-board': 'co-system', 'layer-cam': 'co-io', 'layer-cool': 'co-io' };
+  groups.forEach(function (g) {
+    g.addEventListener('mouseenter', function () {
+      groups.forEach(function (x) { x.classList.toggle('is-dim', x !== g); });
+      g.classList.add('is-hot');
+      Array.prototype.slice.call(svg.querySelectorAll('.callout')).forEach(function (c) { c.classList.remove('on'); });
+      var c = callouts[g.classList[1]];
+      var el = c && svg.querySelector('.' + c);
+      if (el) el.classList.add('on');
+    });
+    g.addEventListener('mouseleave', function () {
+      groups.forEach(function (x) { x.classList.remove('is-dim', 'is-hot'); });
+      Array.prototype.slice.call(svg.querySelectorAll('.callout')).forEach(function (c) { c.classList.remove('on'); });
+    });
+  });
+
+  /* default: explode when it scrolls into view */
+  var started = false;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; setStep(1); io.disconnect(); } });
+    }, { threshold: .25 });
+    io.observe(stage);
+  }
+})();
+</script>

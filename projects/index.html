@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en" data-i18n="true"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><script src="/theme-init.js"></script><title>Projects - Seeed Jetson</title><meta name="description" content="Curated builds and Seeed blog posts for Jetson, filed under three tracks — developer, industrial edge AI, and robotics &amp; physical AI. Every card links to the original source."><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/phosphor/phosphor.css"> <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">  <script>
+      document.documentElement.classList.add('xiao-page', 'xp-projects');
+    </script> <link rel="stylesheet" href="/_astro/SiteLayout.BDDTuIGK.css"><link rel="stylesheet" href="/_astro/projects.CalG2DKS.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/" data-page="index">Overview</a><a href="/products" data-page="products">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/solutions" data-page="solutions">Industry Cases</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<i class="ph ph-caret-down" aria-hidden="true"></i> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content">    <section class="xp-hero" data-astro-cid-aid3sr62> <div class="xp-container" data-astro-cid-aid3sr62> <div class="xp-hero-grid" data-astro-cid-aid3sr62> <div class="xp-hero-copy" data-astro-cid-aid3sr62> <span class="x-badge" data-astro-cid-aid3sr62><i class="ph ph-cpu" aria-hidden="true" data-astro-cid-aid3sr62></i> Seeed Jetson community</span> <h1 class="xp-hero-title" data-astro-cid-aid3sr62>See what people build with Jetson.</h1> <p class="xp-hero-sub" data-astro-cid-aid3sr62>Curated builds and Seeed blog posts in three tracks — developer demos, industrial edge AI and robotics &amp; physical AI. Every card links to the original source.</p> <div class="xp-hero-actions" data-astro-cid-aid3sr62> <a class="x-btn x-btn-primary" href="#explore" data-astro-cid-aid3sr62>Browse projects</a> <a class="x-btn x-btn-ghost" href="/tutorials" data-astro-cid-aid3sr62>Browse wiki guides <span aria-hidden="true" data-astro-cid-aid3sr62>→</span></a> </div> <div class="xp-hero-stats" data-astro-cid-aid3sr62> <div data-astro-cid-aid3sr62><b id="xpStatBuilds" data-astro-cid-aid3sr62>0</b><span data-astro-cid-aid3sr62>community builds</span></div> <div data-astro-cid-aid3sr62><b id="xpStatPosts" data-astro-cid-aid3sr62>0</b><span data-astro-cid-aid3sr62>blog posts</span></div> <div data-astro-cid-aid3sr62><b data-astro-cid-aid3sr62>3</b><span data-astro-cid-aid3sr62>tracks</span></div> </div> </div> <div class="xp-hero-cats" id="xpHeroCats" data-astro-cid-aid3sr62> <button type="button" class="xp-cat xp-cat-dev" data-cat="developer" data-astro-cid-aid3sr62> <span class="xp-cat-icon" data-astro-cid-aid3sr62><i class="ph ph-code" aria-hidden="true" data-astro-cid-aid3sr62></i></span> <span class="xp-cat-txt" data-astro-cid-aid3sr62> <b data-astro-cid-aid3sr62>For Developer</b> <em data-astro-cid-aid3sr62>Hands-on demos, learning tracks and LLM apps for the edge.</em> <span class="xp-cat-count" data-astro-cid-aid3sr62><b data-xp-count="developer" data-astro-cid-aid3sr62>0</b><span data-astro-cid-aid3sr62>stories</span></span> </span> </button> <button type="button" class="xp-cat xp-cat-ind" data-cat="industrial" data-astro-cid-aid3sr62> <span class="xp-cat-icon" data-astro-cid-aid3sr62><i class="ph ph-factory" aria-hidden="true" data-astro-cid-aid3sr62></i></span> <span class="xp-cat-txt" data-astro-cid-aid3sr62> <b data-astro-cid-aid3sr62>For Industrial</b> <em data-astro-cid-aid3sr62>Inspection, surveillance, retail and rugged edge systems.</em> <span class="xp-cat-count" data-astro-cid-aid3sr62><b data-xp-count="industrial" data-astro-cid-aid3sr62>0</b><span data-astro-cid-aid3sr62>stories</span></span> </span> </button> <button type="button" class="xp-cat xp-cat-rob" data-cat="robotics" data-astro-cid-aid3sr62> <span class="xp-cat-icon" data-astro-cid-aid3sr62><i class="ph ph-robot" aria-hidden="true" data-astro-cid-aid3sr62></i></span> <span class="xp-cat-txt" data-astro-cid-aid3sr62> <b data-astro-cid-aid3sr62>For Robotics &amp; Physical AI</b> <em data-astro-cid-aid3sr62>Robots, drones, AGVs, VLA and sim-to-real in the wild.</em> <span class="xp-cat-count" data-astro-cid-aid3sr62><b data-xp-count="robotics" data-astro-cid-aid3sr62>0</b><span data-astro-cid-aid3sr62>stories</span></span> </span> </button> </div> </div> </div> </section>  <div class="xp-sentinel" id="xpSentinel" aria-hidden="true" data-astro-cid-aid3sr62></div> <div class="xp-toolbar" id="xpToolbar" data-astro-cid-aid3sr62> <div class="xp-container" data-astro-cid-aid3sr62> <div class="xp-toolbar-inner" data-astro-cid-aid3sr62> <div class="xp-toolbar-top" data-astro-cid-aid3sr62> <div class="xp-seg" id="xpCats" role="tablist" aria-label="Tracks" data-astro-cid-aid3sr62></div> <label class="xp-search" data-astro-cid-aid3sr62> <i class="ph ph-magnifying-glass" aria-hidden="true" data-astro-cid-aid3sr62></i> <input id="xpSearch" type="search" placeholder="Search builds and posts…" autocomplete="off" aria-label="Search builds and posts" data-astro-cid-aid3sr62> <kbd class="xp-kbd" data-astro-cid-aid3sr62>/</kbd> <button type="button" class="xp-search-clear" id="xpSearchClear" aria-label="Clear search" hidden data-astro-cid-aid3sr62><i class="ph ph-x" aria-hidden="true" data-astro-cid-aid3sr62></i></button> </label> <p class="xp-count" data-astro-cid-aid3sr62><b id="xpCount" data-astro-cid-aid3sr62>0</b> <span data-astro-cid-aid3sr62>stories</span></p> </div> <div class="xp-sources" data-astro-cid-aid3sr62> <span class="xp-sources-label" data-astro-cid-aid3sr62>Source</span> <div class="xp-chipgroup" id="xpSourceChips" role="group" aria-label="Source" data-astro-cid-aid3sr62></div> </div> </div> </div> </div>  <section class="xp-feed" id="explore" aria-labelledby="xpFeedTitle" data-astro-cid-aid3sr62> <div class="xp-container" data-astro-cid-aid3sr62> <div class="xp-section-head" data-astro-cid-aid3sr62> <div data-astro-cid-aid3sr62> <h2 id="xpFeedTitle" data-astro-cid-aid3sr62>Browse the feed</h2> <p data-astro-cid-aid3sr62>Pick a track, filter by source, or search. Curated builds and Seeed blog posts land in one wall.</p> </div> </div> <div id="xpWall" class="xp-wall" data-astro-cid-aid3sr62></div> <div class="xp-more" id="xpMoreWrap" hidden data-astro-cid-aid3sr62> <button type="button" class="x-btn x-btn-ghost" id="xpMore" data-astro-cid-aid3sr62>Load more stories</button> </div> </div> </section>  <section class="ntj-duo" data-astro-cid-aid3sr62> <div class="ntj-panel" data-astro-cid-aid3sr62> <p class="ntj-kicker" data-astro-cid-aid3sr62><span class="ntj-kick-ic" aria-hidden="true" data-astro-cid-aid3sr62></span>COMMUNITY</p> <h2 data-astro-cid-aid3sr62>New to Jetson?</h2> <p class="ntj-lead" data-astro-cid-aid3sr62>Start your edge AI journey with step-by-step guides on
+<a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62>GitHub</a>,
+        or browse the <a href="/tutorials#wiki" data-astro-cid-aid3sr62>wiki</a>.</p> <a class="ntj-btn" href="/tutorials" data-astro-cid-aid3sr62>Explore Learning Resources <span aria-hidden="true" data-astro-cid-aid3sr62>&gt;</span></a> </div> <div class="ntj-doodle" aria-hidden="true" data-astro-cid-aid3sr62> <svg viewBox="0 0 460 300" width="460" height="300" fill="none" xmlns="http://www.w3.org/2000/svg" data-astro-cid-aid3sr62> <path d="M60 210 C120 160 200 150 290 180 C360 205 400 175 425 130" stroke="#6FBE19" stroke-width="10" stroke-linecap="round" fill="none" data-astro-cid-aid3sr62></path> <path d="M40 250 C110 205 210 200 300 235 C360 258 400 230 432 190" stroke="#BCE192" stroke-width="10" stroke-linecap="round" fill="none" data-astro-cid-aid3sr62></path> <path d="M120 80 C170 55 230 52 280 70 C330 88 360 60 385 40" stroke="#6FBE19" stroke-width="9" stroke-linecap="round" fill="none" data-astro-cid-aid3sr62></path> <path d="M60 100 C90 85 130 88 155 105 C180 122 210 118 235 96" stroke="#BCE192" stroke-width="8" stroke-linecap="round" fill="none" data-astro-cid-aid3sr62></path> <path d="M70 60 C100 90 130 120 150 165 C165 200 155 235 130 268 C120 285 128 293 142 296" stroke="#6FBE19" stroke-width="9" stroke-linecap="round" fill="none" data-astro-cid-aid3sr62></path> <rect x="120" y="120" width="180" height="86" rx="20" fill="#2C3133" data-astro-cid-aid3sr62></rect> <path d="M150 122 C170 190 220 230 290 205" stroke="#79C62B" stroke-width="12" stroke-linecap="round" fill="none" data-astro-cid-aid3sr62></path> <rect x="180" y="205" width="205" height="62" rx="18" fill="#DFF2C9" data-astro-cid-aid3sr62></rect> <path d="M340 225 C380 215 408 235 424 268" stroke="#6FBE19" stroke-width="11" stroke-linecap="round" fill="none" data-astro-cid-aid3sr62></path> <text x="332" y="112" font-family="ui-monospace,monospace" font-size="30" font-weight="800" fill="#73C011" opacity=".85" data-astro-cid-aid3sr62>01</text> <text x="292" y="252" font-family="ui-monospace,monospace" font-size="30" font-weight="800" fill="#73C011" opacity=".85" data-astro-cid-aid3sr62>02</text> <text x="352" y="286" font-family="ui-monospace,monospace" font-size="30" font-weight="800" fill="#73C011" opacity=".85" data-astro-cid-aid3sr62>03</text> </svg> </div> <aside class="ntj-res" data-astro-cid-aid3sr62> <div class="ntj-res-head" data-astro-cid-aid3sr62>Learning resources</div> <a class="ntj-res-row" href="https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62> <b data-astro-cid-aid3sr62>reComputer for Beginners</b> <small data-astro-cid-aid3sr62>从第一次开机到跑通 AI Demo</small> <i class="ph ph-arrow-up-right" aria-hidden="true" data-astro-cid-aid3sr62></i> </a> <a class="ntj-res-row" href="https://github.com/Seeed-Projects/mobile-robot-full-stack-course" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62> <b data-astro-cid-aid3sr62>Mobile Robot Full-Stack</b> <small data-astro-cid-aid3sr62>ROS 2 · 多相机 · SLAM · 导航</small> <i class="ph ph-arrow-up-right" aria-hidden="true" data-astro-cid-aid3sr62></i> </a> <a class="ntj-res-row" href="/tutorials#wiki" data-astro-cid-aid3sr62> <b data-astro-cid-aid3sr62>Seeed Wiki</b> <small data-astro-cid-aid3sr62>全部 Jetson 指南 · 持续维护</small> <i class="ph ph-arrow-up-right" aria-hidden="true" data-astro-cid-aid3sr62></i> </a> </aside> </section>  <section class="sharekit" data-astro-cid-aid3sr62> <div class="sharekit-frame" data-astro-cid-aid3sr62> <div class="sharekit-copy" data-astro-cid-aid3sr62> <div class="sharekit-tag" data-astro-cid-aid3sr62><img class="sharekit-tag-ic" src="/img/sharekit/图标/S-15-tag-diamond.png" alt="" width="64" height="60" data-astro-cid-aid3sr62>Community</div> <h2 data-astro-cid-aid3sr62>Share your project.</h2> <p data-astro-cid-aid3sr62>Made something cool with Seeed? We'd love to see it.</p> <p class="sharekit-sub" data-astro-cid-aid3sr62>Share your build, exchange ideas, and inspire the next generation.</p> </div> <div class="sharekit-btns" data-astro-cid-aid3sr62> <a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62> <img class="sharekit-btn" src="/img/sharekit/组件/S-17-discord-button.png" alt="Share on Discord" width="828" height="164" data-astro-cid-aid3sr62> </a> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62> <img class="sharekit-btn" src="/img/sharekit/组件/S-18-github-button.png" alt="Contribute on GitHub" width="828" height="172" data-astro-cid-aid3sr62> </a> </div> <div class="sharekit-art" aria-hidden="true" data-astro-cid-aid3sr62> <img class="sharekit-bubble" src="/img/sharekit/背景/S-19-green-blob.png" alt="" data-astro-cid-aid3sr62> <img class="sharekit-group" src="/img/sharekit/插画/S-10-megaphone-group.png" alt="" data-astro-cid-aid3sr62> </div> </div> </section>   <section class="more-projects" aria-label="More Seeed Jetson resources" data-astro-cid-aid3sr62> <div class="mp-in" data-astro-cid-aid3sr62> <h2 class="mp-h4" data-astro-cid-aid3sr62><span class="mp-sq" aria-hidden="true" data-astro-cid-aid3sr62></span>More projects</h2> <div class="mp-rows4" data-astro-cid-aid3sr62> <a class="mp-r4" href="https://www.seeedstudio.com/blog/tag/nvidia-jetson/" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62><span class="mp-i4 g" data-astro-cid-aid3sr62><i class="ph ph-newspaper" aria-hidden="true" data-astro-cid-aid3sr62></i></span><span class="mp-t4" data-astro-cid-aid3sr62>Seeed Jetson Blog</span><span class="mp-d4" data-astro-cid-aid3sr62>Stories, tutorials and updates from the edge AI world.</span><i class="ph ph-arrow-up-right mp-a4" aria-hidden="true" data-astro-cid-aid3sr62></i></a> <a class="mp-r4" href="https://www.jetson-ai-lab.com/projects/" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62><span class="mp-i4 b" data-astro-cid-aid3sr62><i class="ph ph-lightbulb" aria-hidden="true" data-astro-cid-aid3sr62></i></span><span class="mp-t4 u" data-astro-cid-aid3sr62>NVIDIA Jetson AI Lab</span><span class="mp-d4" data-astro-cid-aid3sr62>Explore AI projects, demos and technical deep dives.</span><span class="mp-b2" data-astro-cid-aid3sr62><i class="ph ph-arrow-up-right" aria-hidden="true" data-astro-cid-aid3sr62></i></span></a> <a class="mp-r4" href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62><span class="mp-i4 k" data-astro-cid-aid3sr62><i class="ph ph-github-logo" aria-hidden="true" data-astro-cid-aid3sr62></i></span><span class="mp-t4" data-astro-cid-aid3sr62>Seeed Projects on GitHub</span><span class="mp-d4" data-astro-cid-aid3sr62>Open source projects, libraries and tools for makers.</span><i class="ph ph-arrow-up-right mp-a4" aria-hidden="true" data-astro-cid-aid3sr62></i></a> <a class="mp-r4" href="https://www.linkedin.com/company/seeedstudio/" target="_blank" rel="noopener noreferrer" data-astro-cid-aid3sr62><span class="mp-i4 b" data-astro-cid-aid3sr62><i class="ph ph-linkedin-logo" aria-hidden="true" data-astro-cid-aid3sr62></i></span><span class="mp-t4" data-astro-cid-aid3sr62>LinkedIn</span><span class="mp-d4" data-astro-cid-aid3sr62>Follow us for company news and career opportunities.</span><i class="ph ph-arrow-up-right mp-a4" aria-hidden="true" data-astro-cid-aid3sr62></i></a> </div> </div> </section>   </main> <footer>  <div class="container"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="footer-brand-logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio"> </a> <p class="footer-brand-tag">Open hardware for a better tomorrow</p> <div class="footer-social"> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a> <a href="https://www.facebook.com/groups/rebotarm" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a> <a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ph ph-discord-logo" aria-hidden="true"></i></a> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer" aria-label="Forum"><i class="ph ph-chats-circle" aria-hidden="true"></i></a> </div> </div> <div class="footer-col"> <h2>Seeed Jetson</h2> <a href="/">Overview</a><a href="/products">Products</a><a href="/projects">Projects</a><a href="/tutorials">Tutorials</a> </div><div class="footer-col"> <h2>Resources</h2> <a href="/solutions">Industry Cases</a><a href="/software">Dev Tools</a><a href="/resources">Support</a><a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">Wiki</a> </div><div class="footer-col"> <h2>Community</h2> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a><a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer">Discord</a> </div><div class="footer-col"> <h2>Support</h2> <a href="/faq">FAQ</a><a href="mailto:techsupport@seeedstudio.com">Email</a><a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact</a> </div> </div> <div class="footer-bottom"> <span>© 2026 Seeed Studio. NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> <span class="footer-legal"> <a href="https://www.seeedstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> <a href="https://www.seeedstudio.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms of Service</a> </span> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <script src="/nav.js"></script> <script src="/effects.js"></script>  <script src="/i18n-projects.js"></script> <script src="/blog-data.js"></script> <script src="/projects-data.js"></script> <script>
+    (function () {
+      'use strict';
+
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+      const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const iso = (value) => {
+        if (!value) return '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+        const d = new Date(value);
+        if (isNaN(d)) return '';
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      };
+      const fmtDate = (value) => {
+        if (!value) return '';
+        const d = new Date(value + 'T00:00:00');
+        return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      };
+      const ms = (value) => (value ? new Date(value + 'T00:00:00').getTime() : 0);
+
+      /* ---------------------------------------------------------------
+         Category classifier — keyword scoring over title/desc/tags.
+         Canonical tags carry a strong signal; tier-1 keywords (robotics /
+         industrial) outweigh generic developer terms so a tagged robot
+         project is not demoted by "llm/voice/demo". Default: developer.
+         --------------------------------------------------------------- */
+      const TAG_SIG = {
+        'Robotics': 'robotics', 'Physical AI': 'robotics', 'Simulation': 'robotics',
+        'Industrial': 'industrial',
+        'Getting Started': 'developer', 'Education': 'developer',
+        'LLM & Agents': 'developer', 'Speech': 'developer'
+      };
+      const T1 = {
+        robotics: [
+          /\brobotics?\b/i, /robot /i, /\buav\b/i, /\bagv\b/i, /\bamr\b/i, /autonomous/i,
+          /\bgmsl\b/i, /\bvla\b/i, /\bmanipulat/i, /\bgrasp/i, /\bdrone/i, /\bquadruped/i,
+          /\blegged/i, /humanoid/i, /locomotion/i, /\bisaac\b/i, /\blerobot\b/i, /\bros\b/i,
+          /\bslam\b/i, /navigation/i, /\bnav ?stack/i, /microduck/i, /\bso-?101\b/i,
+          /\barm101\b/i, /\bgr00t/i, /mujoco/i, /waypoint/i, /gripper/i, /end[- ]?effector/i,
+          /unmanned/i, /digital twin/i, /bipedal/i, /sim-to-real/i, /sim to real/i,
+          /robot (learning|arm|dog|brain)/i, /mobile (robot|manipulator)/i, /open ?manipulator/i,
+          /gazebo/i, /act imitation/i, /\brebot/i, /\bjetbot\b/i, /\bjetracer\b/i, /r2g2/i,
+          /motion (planning|control)/i
+        ],
+        industrial: [
+          /\bindustrial\b/i, /factor/i, /manufactur/i, /inspect/i, /surveillance/i, /\brugged/i,
+          /smart ?(city|factory|building|retail|agriculture)/i, /vending/i, /traffic/i,
+          /machine vision/i, /quality (control|check)/i, /defect/i, /asset tracking/i,
+          /warehouse/i, /logistic/i, /retail/i, /kiosk/i, /access control/i, /analytics/i,
+          /predictive maintenance/i, /condition monitoring/i, /\bipc\b/i, /panel ?pc/i,
+          /edge ?box/i, /\bpoe\b/i, /onvif/i, /field (deploy|device|proven)/i, /smart camera/i,
+          /digital signage/i, /number plate/i, /license plate/i, /ip6\d/i, /metal housing/i,
+          /conveyor/i, /opc ?ua/i, /modbus/i
+        ]
+      };
+      const DEV_TERMS = [
+        /learning/i, /hands-?on/i, /getting started/i, /education/i, /\bcourse\b/i, /\bdemo/i,
+        /starter/i, /beginner/i, /\bintro/i, /tutorial/i, /workshop/i, /hello ?ai/i,
+        /jetson-inference/i, /jetson ai lab/i, /\bllm\b/i, /chatbot/i, /voice/i, /\briva\b/i,
+        /stable diffusion/i, /image generation/i, /\brag\b/i, /agentic/i, /docker/i,
+        /quickstart/i, /setup/i, /install/i, /python/i, /\bapi\b/i, /\bvlm\b/i,
+        /text ?generation/i, /generative/i, /yolo/i, /classification/i, /object detection/i,
+        /segment/i, /ai demo/i, /codec/i, /easy ?edge ai/i, /run ai/i, /ecosystem/i,
+        /release/i, /announce/i, /meet the/i, /benchmark/i, /performance/i
+      ];
+      function classify(item) {
+        const tags = item.tags || item.topics || [];
+        const hay = [
+          item.title, item.desc, tags.join(' '),
+          (item.devices || item.device || []).join(' ')
+        ].join(' ').toLowerCase();
+        const score = { robotics: 0, industrial: 0, developer: 0 };
+        tags.forEach((t) => {
+          const sig = TAG_SIG[t];
+          if (sig) score[sig] += 100;
+        });
+        const hit = (list, weight, key) => list.forEach((re) => { if (re.test(hay)) score[key] += weight; });
+        hit(T1.robotics, 5, 'robotics');
+        hit(T1.industrial, 4, 'industrial');
+        hit(DEV_TERMS, 1, 'developer');
+        let best = 'developer';
+        ['robotics', 'industrial', 'developer'].forEach((k) => { if (score[k] > score[best]) best = k; });
+        return best;
+      }
+
+      /* ---------------------------------------------------------------
+         Data
+         --------------------------------------------------------------- */
+      const blog = Array.isArray(window.BLOG_ARTICLES) ? window.BLOG_ARTICLES : [];
+      // Only Seeed/NVIDIA-published channels belong in this board: Seeed blog,
+      // LinkedIn, X, NVIDIA Jetson AI Lab, Seeed content and GitHub. Community-
+      // hosted posts (Hackster, YouTube) and wiki tutorials (→ /tutorials) are
+      // out.
+      const ALLOWED_SOURCES = ['Blog', 'GitHub', 'Course', 'LinkedIn', 'X', 'Twitter', 'AI Lab', 'Jetson AI Lab', 'NVIDIA', 'Seeed', 'Seeed Studio'];
+      const community = (typeof REAL_PROJECTS !== 'undefined' && Array.isArray(REAL_PROJECTS))
+        ? REAL_PROJECTS.filter((p) => ALLOWED_SOURCES.indexOf(p.source) !== -1)
+        : [];
+
+      const items = [
+        ...blog.map((a) => ({
+          id: 'post:' + (a.slug || a.url),
+          kind: 'blog',
+          title: a.title,
+          desc: a.desc,
+          url: a.url,
+          cover: a.cover,
+          date: iso(a.date),
+          author: a.author || 'Seeed Studio',
+          source: 'Blog',
+          tags: a.topics || [],
+          devices: a.devices || []
+        })),
+        ...community.map((p) => ({
+          id: 'build:' + p.url,
+          kind: 'build',
+          title: p.title,
+          desc: p.desc,
+          url: p.url,
+          cover: p.img,
+          date: iso(p.date),
+          author: p.author,
+          source: p.source || 'Community',
+          tags: p.tags || [],
+          devices: p.device || []
+        }))
+      ].sort((a, b) => ms(b.date) - ms(a.date));
+
+      items.forEach((item) => { item.cat = classify(item); });
+      const itemCats = { developer: [], industrial: [], robotics: [] };
+      items.forEach((item) => itemCats[item.cat].push(item));
+
+      const CATS = { developer: 'For Developer', industrial: 'For Industrial', robotics: 'For Robotics & Physical AI' };
+      const CAT_CLASS = { developer: 'dev', industrial: 'ind', robotics: 'rob' };
+      const CAT_ICON = { developer: 'ph-code', industrial: 'ph-factory', robotics: 'ph-robot' };
+      // chips only for sources that actually exist in the filtered board
+      const SRCS = ALLOWED_SOURCES.filter((s) => items.some((i) => i.source === s));
+      const SRCS_ICON = {
+        Blog: 'ph-pen-nib', GitHub: 'ph-github-logo', Course: 'ph-graduation-cap',
+        LinkedIn: 'ph-linkedin-logo', X: 'ph-x-logo', Twitter: 'ph-x-logo',
+        'AI Lab': 'ph-lightbulb', 'Jetson AI Lab': 'ph-lightbulb',
+        NVIDIA: 'ph-cpu', Seeed: 'ph-leaf', 'Seeed Studio': 'ph-leaf'
+      };
+
+      const state = { cat: 'developer', source: 'all', q: '', limit: 24 };
+
+      /* ---------------------------------------------------------------
+         Hero numbers
+         --------------------------------------------------------------- */
+      const statBuilds = $('#xpStatBuilds');
+      if (statBuilds) statBuilds.textContent = String(community.length);
+      const statPosts = $('#xpStatPosts');
+      if (statPosts) statPosts.textContent = String(blog.length);
+      // NOTE: attribute deliberately NOT named data-count — site-wide
+      // effects.js animates every [data-count] element as a number counter.
+      document.querySelectorAll('#xpHeroCats [data-xp-count]').forEach((el) => {
+        el.textContent = String(itemCats[el.dataset.xpCount] ? itemCats[el.dataset.xpCount].length : 0);
+      });
+
+      /* ---------------------------------------------------------------
+         Tabs + source chips
+         --------------------------------------------------------------- */
+      function renderCats() {
+        const wrap = $('#xpCats');
+        if (!wrap) return;
+        const order = ['developer', 'industrial', 'robotics'];
+        wrap.innerHTML = order.map((key) => `
+          <button type="button" class="xp-tab"
+            role="tab" aria-selected="${state.cat === key}"
+            data-cat="${key}" aria-controls="xpWall">
+            <i class="ph ${CAT_ICON[key]}" aria-hidden="true"></i>
+            <span>${esc(CATS[key])}</span>
+            <b class="xp-tab-n">${itemCats[key].length}</b>
+          </button>`).join('');
+        wrap.querySelectorAll('.xp-tab').forEach((btn) => {
+          btn.addEventListener('click', () => setCat(btn.dataset.cat));
+        });
+        if (window.applyI18nTo) window.applyI18nTo(wrap);
+      }
+
+      function renderSourceChips() {
+        const wrap = $('#xpSourceChips');
+        if (!wrap) return;
+        const countOf = (src) => items.filter((i) => i.source === src).length;
+        const chips = [
+          `<button type="button" class="xp-source-chip" data-source="all" aria-pressed="${state.source === 'all'}">
+            <i class="ph ph-squares-four" aria-hidden="true"></i><span>All</span><span class="n">${items.length}</span></button>`
+        ].concat(SRCS.map((src) => `
+          <button type="button" class="xp-source-chip" data-source="${esc(src)}" aria-pressed="${state.source === src}">
+            <i class="ph ${SRCS_ICON[src]}" aria-hidden="true"></i><span>${esc(src)}</span><span class="n">${countOf(src)}</span></button>`));
+        wrap.innerHTML = chips.join('');
+        wrap.querySelectorAll('.xp-source-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.source = btn.dataset.source;
+            state.limit = 24;
+            renderChips();
+            render();
+            writeUrl();
+          });
+        });
+        if (window.applyI18nTo) window.applyI18nTo(wrap);
+      }
+
+      const renderChips = () => { renderCats(); renderSourceChips(); };
+
+      function setCat(cat) {
+        if (!CATS[cat]) return;
+        state.cat = cat;
+        state.limit = 24;
+        renderCats();
+        render();
+        writeUrl();
+      }
+
+      document.addEventListener('click', (event) => {
+        const catCard = event.target.closest('#xpHeroCats [data-cat]');
+        if (catCard) {
+          const target = $('#explore');
+          if (target) target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+          setCat(catCard.dataset.cat);
+        }
+      });
+
+      /* ---------------------------------------------------------------
+         Filtering
+         --------------------------------------------------------------- */
+      function filtered() {
+        const q = state.q.trim().toLowerCase();
+        return items.filter((item) => {
+          if (item.cat !== state.cat) return false;
+          if (state.source !== 'all' && item.source !== state.source) return false;
+          if (q) {
+            const hay = (item.title + ' ' + item.desc + ' ' + item.tags.join(' ') + ' ' + item.author).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         Cards
+         --------------------------------------------------------------- */
+      function catChip(item) {
+        return `<span class="xp-cat-chip ${CAT_CLASS[item.cat]}"><i class="ph ${CAT_ICON[item.cat]}" aria-hidden="true"></i>${esc(CATS[item.cat]).replace(/^For /, '')}</span>`;
+      }
+      function metaBits(item) {
+        return [fmtDate(item.date)].filter(Boolean).join('');
+      }
+
+      function card(item, index) {
+        const media = item.cover
+          ? `<a class="xp-media" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${esc(item.cover)}" alt="" width="800" height="500" loading="lazy" decoding="async"></a>`
+          : `<div class="xp-media is-empty"><i class="ph ph-cube" aria-hidden="true"></i></div>`;
+        const cta = item.kind === 'blog' ? 'Open post' : 'Open project';
+        const byLine = item.author ? `by <b>${esc(item.author)}</b>` : '';
+        return `
+          <article class="xp-card xp-reveal" data-id="${esc(item.id)}" style="transition-delay:${(index % 6) * 45}ms">
+            ${media}
+            <div class="xp-card-body">
+              <div class="xp-card-top">${catChip(item)}<span class="xp-date">${esc(metaBits(item))}</span></div>
+              <h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
+              <p class="xp-card-desc">${esc(item.desc)}</p>
+              <div class="xp-card-foot">
+                <span class="xp-source-line"><i class="ph ${SRCS_ICON[item.source] || 'ph-link'}" aria-hidden="true"></i>${byLine}</span>
+                <a class="xp-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${cta} <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function emptyState() {
+        return `<div class="xp-empty xp-reveal">
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <h3>Nothing matches that filter.</h3>
+          <p>Try another category or clear the search.</p>
+          <button type="button" class="x-btn x-btn-ghost" id="xpClear">Clear filters</button>
+        </div>`;
+      }
+
+      /* ---------------------------------------------------------------
+         Render
+         --------------------------------------------------------------- */
+      const wall = $('#xpWall');
+      const moreWrap = $('#xpMoreWrap');
+      const moreBtn = $('#xpMore');
+      const countEl = $('#xpCount');
+
+      let revealer = null;
+      if ('IntersectionObserver' in window && !reducedMotion()) {
+        revealer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            revealer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      }
+
+      function reveal(root) {
+        const nodes = root.querySelectorAll('.xp-reveal:not(.is-in)');
+        nodes.forEach((node) => {
+          if (!revealer) { node.classList.add('is-in'); return; }
+          revealer.observe(node);
+        });
+      }
+
+      function imageFallbacks(root) {
+        root.querySelectorAll('img').forEach((img) => {
+          if (img.dataset.guard) return;
+          img.dataset.guard = '1';
+          img.addEventListener('error', () => {
+            const media = img.closest('.xp-media');
+            if (media) { media.classList.add('is-empty'); img.remove(); }
+          });
+        });
+      }
+
+      function writeUrl() {
+        const url = new URL(location.href);
+        const set = (key, value, keep) => {
+          if (!keep || value === 'all' || value === '') url.searchParams.delete(key);
+          else url.searchParams.set(key, value);
+        };
+        set('cat', state.cat, state.cat !== 'developer');
+        set('source', state.source, state.source !== 'all');
+        set('q', state.q.trim(), state.q.trim() !== '');
+        history.replaceState(history.state, '', url);
+      }
+
+      function render() {
+        const list = filtered();
+        if (countEl) countEl.textContent = String(list.length);
+        wall.innerHTML = list.length ? list.slice(0, state.limit).map(card).join('') : emptyState();
+        const more = list.length > state.limit;
+        moreWrap.hidden = !more;
+        if (more && moreBtn) moreBtn.textContent = 'Load more stories';
+        imageFallbacks(wall);
+        reveal(wall);
+        if (window.applyI18nTo) {
+          window.applyI18nTo(wall);
+          window.applyI18nTo(moreWrap);
+        }
+      }
+
+      document.addEventListener('click', (event) => {
+        if (event.target.closest('#xpClear')) {
+          state.source = 'all';
+          state.q = '';
+          state.limit = 24;
+          const search = $('#xpSearch');
+          if (search) search.value = '';
+          renderChips();
+          render();
+          writeUrl();
+          return;
+        }
+        if (event.target.closest('#xpMore')) {
+          state.limit += 18;
+          render();
+        }
+      });
+
+      /* ---------------------------------------------------------------
+         Search + sticky toolbar
+         --------------------------------------------------------------- */
+      const search = $('#xpSearch');
+      const searchClear = $('#xpSearchClear');
+      // The phone toolbar has one row; the verbose prompt does not fit there.
+      const narrow = window.matchMedia('(max-width: 700px)');
+      const setSearchPlaceholder = () => {
+        const label = narrow.matches ? 'Search…' : 'Search builds and posts…';
+        search.placeholder = window.i18nT ? window.i18nT(label) : label;
+      };
+      setSearchPlaceholder();
+      if (narrow.addEventListener) narrow.addEventListener('change', setSearchPlaceholder);
+      let searchTimer = 0;
+      const syncSearchClear = () => { if (searchClear) searchClear.hidden = search.value === ''; };
+      syncSearchClear();
+      search.addEventListener('input', () => {
+        syncSearchClear();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.q = search.value;
+          state.limit = 24;
+          render();
+          writeUrl();
+        }, 120);
+      });
+      if (searchClear) searchClear.addEventListener('click', () => {
+        search.value = '';
+        state.q = '';
+        state.limit = 24;
+        syncSearchClear();
+        render();
+        writeUrl();
+        search.focus();
+      });
+      document.addEventListener('keydown', (event) => {
+        if ((event.key === '/' || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')) && document.activeElement !== search) {
+          event.preventDefault();
+          search.focus();
+          search.select();
+        }
+        if (event.key === 'Escape' && document.activeElement === search && search.value) {
+          search.value = '';
+          state.q = '';
+          state.limit = 24;
+          syncSearchClear();
+          render();
+          writeUrl();
+        }
+      });
+
+      const sentinel = $('#xpSentinel');
+      const toolbar = $('#xpToolbar');
+      if ('IntersectionObserver' in window && sentinel && toolbar) {
+        new IntersectionObserver(([entry]) => {
+          toolbar.classList.toggle('is-stuck', !entry.isIntersecting);
+        }, { threshold: 0 }).observe(sentinel);
+      }
+
+      /* ---------------------------------------------------------------
+         Language switch repaints dynamic content
+         --------------------------------------------------------------- */
+      document.addEventListener('jetson:langchange', () => {
+        setSearchPlaceholder();
+        renderChips();
+        render();
+      });
+
+      /* ---------------------------------------------------------------
+         Boot
+         --------------------------------------------------------------- */
+      (function readUrlState() {
+        const url = new URL(location.href);
+        const cat = url.searchParams.get('cat');
+        if (cat && CATS[cat]) state.cat = cat;
+        const source = url.searchParams.get('source');
+        if (source && SRCS.indexOf(source) !== -1) state.source = source;
+        state.q = url.searchParams.get('q') || '';
+        if (state.q) { search.value = state.q; syncSearchClear(); }
+      })();
+
+      window.addEventListener('popstate', () => {
+        const url = new URL(location.href);
+        const cat = url.searchParams.get('cat');
+        const source = url.searchParams.get('source');
+        const q = url.searchParams.get('q') || '';
+        state.cat = cat && CATS[cat] ? cat : 'developer';
+        state.source = source && SRCS.indexOf(source) !== -1 ? source : 'all';
+        state.q = q;
+        state.limit = 24;
+        search.value = q;
+        syncSearchClear();
+        renderChips();
+        render();
+      });
+
+      renderChips();
+      render();
+    })();
+    </script>  <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>

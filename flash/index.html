@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en" data-i18n="true"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><script src="/theme-init.js"></script><title>Flash - Seeed Jetson</title><meta name="description" content="Flash JetPack to Seeed Jetson devices: pick a model, download the validated image and follow the step-by-step flashing guide."><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/phosphor/phosphor.css"><link rel="stylesheet" href="/_astro/SiteLayout.BDDTuIGK.css"><link rel="stylesheet" href="/_astro/flash.Bo8ThYJM.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/" data-page="index">Overview</a><a href="/products" data-page="products">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/solutions" data-page="solutions">Industry Cases</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<i class="ph ph-caret-down" aria-hidden="true"></i> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content">  <section class="page-hero flash-hero"> <div class="container"> <div class="flash-hero-inner"> <div class="sw-notification"><span class="dot"></span> Pre-built BSP images &middot; hardware-verified</div> <h1>Flash Jetson Linux</h1> <p class="lead">Pre-built BSP images and a tested flash procedure for every Seeed Jetson carrier board and module.</p> <div class="flash-actions"> <a href="#flash-config" class="btn btn-primary">Configure your board <i class="ph ph-arrow-down" aria-hidden="true"></i></a> <a href="#flash-steps" class="btn btn-secondary">Read the 5 steps</a> </div> <dl class="flash-meta"> <div><dt>Devices</dt><dd id="metaDevices">&mdash;</dd></div> <div><dt>BSP images</dt><dd id="metaImages">&mdash;</dd></div> <div><dt>Guide</dt><dd>5 steps</dd></div> </dl> <figure class="flash-reel" aria-label="Animated diagram: flashing a JetPack image from a laptop to a Jetson board over USB"> <svg viewBox="0 0 960 190" class="flash-reel-svg" aria-hidden="true"> <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"> <!-- laptop --> <rect x="42" y="52" width="132" height="84" rx="8" stroke-width="5"></rect> <path d="M42 116h132" stroke-width="3" opacity="0.35"></path> <path d="M64 72h56M64 84h34" stroke-width="3"></path> <!-- cable from laptop usb to the board --> <path id="flashflow" d="M180 118 C 300 118, 300 96, 420 96 S 560 96, 672 96" stroke-width="3" stroke-dasharray="5 9" class="reel-flow"></path> <circle class="reel-spark" r="4"></circle> <!-- jetson board --> <rect x="676" y="40" width="196" height="108" rx="12" stroke-width="5"></rect> <rect x="700" y="58" width="92" height="56" rx="5" stroke-width="4"></rect> <g stroke-width="2.5"> <path d="M710 66v40M722 66v40M734 66v40M746 66v40M758 66v40M770 66v40M782 66v40"></path> </g> <!-- pin field + mounting holes --> <g stroke-width="3"> <circle cx="700" cy="132" r="4"></circle><circle cx="716" cy="132" r="4"></circle><circle cx="732" cy="132" r="4"></circle> <circle cx="748" cy="132" r="4"></circle><circle cx="764" cy="132" r="4"></circle><circle cx="780" cy="132" r="4"></circle> </g> <circle cx="694" cy="58" r="5" stroke-width="3"></circle><circle cx="856" cy="58" r="5" stroke-width="3"></circle> <circle cx="694" cy="132" r="5" stroke-width="3"></circle><circle cx="856" cy="132" r="5" stroke-width="3"></circle> <!-- progress rail --> <path d="M188 160 H 668" stroke-width="3" opacity="0.25"></path> <path class="reel-progress" d="M188 160 H 668" stroke-width="5"></path> <path class="reel-check" d="M 700 152 l 12 14 l 24 -30" stroke-width="5"></path> </g> </svg> <figcaption><span class="reel-dot" aria-hidden="true"></span> USB recovery → JetPack image → first boot</figcaption> </figure> </div> </div> </section> <section id="flash-config" class="flash-config-section"> <div class="container"> <div class="flash-configurator"> <div class="flash-config-head"> <span class="eyebrow"><i class="ph ph-gear" aria-hidden="true"></i> Configure</span> <h2>Pick your device and firmware</h2> <p>Choose the carrier board or module, then the L4T build. The download card fills in automatically.</p> </div> <div class="flash-config-grid"> <div class="device-plate"> <div class="plate-img"> <img id="dlImg" alt=""> <div class="device-placeholder" id="dlPlaceholder"> <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="20" y="35" width="80" height="55" rx="10"></rect><path d="M35 55h50M35 65h30M45 90h30"></path><circle cx="80" cy="80" r="14" stroke="#76B900"></circle><path d="M74 80l4 4 8-8" stroke="#76B900"></path></svg> <div>Jetson device</div> </div> </div> <div class="plate-caption" id="deviceCaption">No device selected</div> </div> <div class="config-form"> <div class="config-field"> <label for="productSelect"><i class="ph ph-cpu" aria-hidden="true"></i> Jetson device</label> <select id="productSelect"></select> <div class="tip">Choose the Seeed carrier board or module you want to flash.</div> </div> <div class="config-field"> <label for="l4tSelect"><i class="ph ph-rocket" aria-hidden="true"></i> Linux (L4T) version</label> <select id="l4tSelect"></select> <div class="tip">Each entry shows the JetPack/Ubuntu base and build date.</div> </div> <div id="dlCard" class="dl-card empty" aria-live="polite"> <div class="empty-state"> <i class="ph ph-arrow-down" aria-hidden="true"></i> <div>Choose a device and L4T build above to see the download package.</div> </div> </div> </div> </div> </div> </div> </section> <section class="flash-features-section"> <div class="container"> <div class="section-header"> <div class="tagline">Why flash with Seeed</div> <h2>Built for reliability, not guesswork</h2> <p>Every device package is pre-built, verified, and documented so you can flash once and move on.</p> </div> <div class="flash-features-grid"> <div class="flash-feature"> <div></div> <div class="num">[00]</div> <div class="title">Curated BSPs</div> <div class="visual"> <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <rect x="20" y="35" width="80" height="65" rx="12" stroke="var(--accent)"></rect> <path d="M20 55h80" stroke="var(--accent)" opacity=".3"></path> <path d="M55 78l10 10 20-20" stroke="var(--accent)" stroke-width="3"></path> </svg> </div> <div class="desc">Pre-built board support packages for every Seeed Jetson carrier board and module.</div> </div> <div class="flash-feature"> <div></div> <div class="num">[01]</div> <div class="title">Verified images</div> <div class="visual"> <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M60 15 L95 27 V58 C95 85 60 105 60 105 C60 105 25 85 25 58 V27 Z" stroke="var(--accent)"></path> <path d="M45 60 L55 70 L75 50" stroke="var(--accent)" stroke-width="3"></path> </svg> </div> <div class="desc">Each release ships with a SHA256 checksum and is tested on real hardware before publishing.</div> </div> <div class="flash-feature"> <div></div> <div class="num">[02]</div> <div class="title">Guided steps</div> <div class="visual"> <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <rect x="20" y="25" width="30" height="30" rx="6" stroke="var(--accent)"></rect> <path d="M30 43l6 6 12-12" stroke="var(--accent)" stroke-width="2.5"></path> <path d="M60 35h40" stroke="var(--fg-092)" opacity=".3" stroke-width="2"></path> <rect x="20" y="65" width="30" height="30" rx="6" stroke="var(--accent)"></rect> <path d="M33 80l4 4 8-8" stroke="var(--accent)" stroke-width="2.5"></path> <path d="M60 75h40" stroke="var(--fg-092)" opacity=".3" stroke-width="2"></path> </svg> </div> <div class="desc">No skipped commands or mystery flags. Follow the numbered steps and copy buttons below.</div> </div> <div class="flash-feature"> <div></div> <div class="num">[03]</div> <div class="title">Fast iteration</div> <div class="visual"> <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M60 15c10 18 15 38 15 58a15 15 0 0 1-30 0C45 53 50 33 60 15z" stroke="var(--accent)"></path> <path d="M45 85c-8 10-15 6-20 18 6 0 14-3 20-6" stroke="var(--accent)"></path> <path d="M75 85c8 10 15 6 20 18-6 0-14-3-20-6" stroke="var(--accent)"></path> <path d="M60 55v20" stroke="var(--accent)" stroke-width="3"></path> </svg> </div> <div class="desc">From download to first boot in minutes. Re-flash anytime with the same BSP bundle.</div> </div> </div> </div> </section> <section class="flash-stepper-section"> <div class="container"> <div class="flash-stepper"> <div class="sp-step active"><span class="num">1</span><span class="label">Prepare</span></div> <div class="sp-step"><span class="num">2</span><span class="label">Verify</span></div> <div class="sp-step"><span class="num">3</span><span class="label">Recovery</span></div> <div class="sp-step"><span class="num">4</span><span class="label">Dependencies</span></div> <div class="sp-step"><span class="num">5</span><span class="label">Flash</span></div> </div> </div> </section> <section id="flash-steps" class="flash-steps-section"> <div class="container"> <div class="section-header"> <div class="tagline">Step-by-step</div> <h2>Flash your device in 5 steps</h2> <p>Follow the guided flow below. Each step estimates how long it takes and tells you exactly what to do.</p> </div> <div> <!-- Step 1 --> <div class="flash-step-card" data-step="1"> <div></div> <div class="step-card-head"> <div class="left"> <div class="num">1</div> <div> <h3>Prepare requirements</h3> <span class="time"><i class="ph ph-clock" aria-hidden="true"></i> 5 min</span> </div> </div> <div class="step-sticker" aria-hidden="true"> <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="25" width="45" height="35" rx="6" stroke="var(--accent)"></rect><path d="M25 42h30M25 50h20" stroke="var(--accent)" opacity=".6"></path><rect x="55" y="55" width="30" height="22" rx="4" stroke="var(--fg-092)" opacity=".8"></rect><path d="M68 60v12M62 66h12" stroke="var(--fg-092)" opacity=".8"></path></svg> </div> </div> <div class="step-body"> <p>Before you start, make sure you have:</p> <ul> <li>Ubuntu host computer (physical machine recommended over VM)</li> <li>The Seeed Jetson device you selected above</li> <li>USB Type-C data transmission cable</li> </ul> <p>Host system compatibility with JetPack versions:</p> <div class="table-wrap"> <table class="compat-table"> <tr><th>JetPack version</th><th>Ubuntu 18.04</th><th>Ubuntu 20.04</th><th>Ubuntu 22.04</th><th>Ubuntu 24.04</th></tr> <tr><td>JetPack 6.x</td><td style="color:var(--text-muted)">—</td><td><i class="ph ph-check" aria-hidden="true"></i></td><td><i class="ph ph-check" aria-hidden="true"></i></td><td style="color:var(--text-muted)">—</td></tr> <tr><td>JetPack 7.2</td><td style="color:var(--text-muted)">—</td><td><i class="ph ph-check" aria-hidden="true"></i></td><td><i class="ph ph-check" aria-hidden="true"></i></td><td><i class="ph ph-check" aria-hidden="true"></i></td></tr> </table> </div> <div class="note-box"><i class="ph ph-info" aria-hidden="true"></i><div>For JetPack 7.2, Ubuntu 24.04 is supported for flashing and target-side component installation only. Use Ubuntu 20.04 or 22.04 if you need host development components.</div></div> </div> </div> <!-- Step 2 --> <div class="flash-step-card" data-step="2"> <div></div> <div class="step-card-head"> <div class="left"> <div class="num">2</div> <div> <h3>Verify SHA256 of the download</h3> <span class="time"><i class="ph ph-clock" aria-hidden="true"></i> 2 min</span> </div> </div> <div class="step-sticker" aria-hidden="true"> <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="60" height="60" rx="8" stroke="var(--accent)"></rect><path d="M35 50l10 10 20-20" stroke="var(--accent)" stroke-width="3"></path><path d="M30 30h40" stroke="var(--fg-092)" opacity=".3"></path><path d="M30 38h25" stroke="var(--fg-092)" opacity=".3"></path></svg> </div> </div> <div class="step-body"> <p>Confirm the downloaded firmware is complete and intact:</p> <div class="code-block"><span class="cmt"># Replace with the filename shown in the download card above</span>
+sha256sum mfi_xxxx.tar.gz</div> <p>If the resulting hash matches the SHA256 shown in the download card, the firmware is complete and valid.</p> </div> </div> <!-- Step 3 --> <div class="flash-step-card" data-step="3"> <div></div> <div class="step-card-head"> <div class="left"> <div class="num">3</div> <div> <h3>Enter force recovery mode</h3> <span class="time"><i class="ph ph-clock" aria-hidden="true"></i> 3 min</span> </div> </div> <div class="step-sticker" aria-hidden="true"> <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="25" y="55" width="50" height="35" rx="6" stroke="var(--accent)"></rect><path d="M35 72h30" stroke="var(--accent)" opacity=".6"></path><path d="M55 35v25" stroke="var(--fg-092)" stroke-width="3"></path><path d="M45 45l10-10 10 10" stroke="var(--fg-092)" stroke-width="3"></path><circle cx="55" cy="20" r="8" stroke="var(--fg-092)"></circle></svg> </div> </div> <div class="step-body"> <ol> <li>Switch the switch to the <b>RESET</b> mode.</li> <li>Power up the carrier board by connecting the power cable.</li> <li>Connect the board to the Ubuntu host PC with a USB Type-C data transmission cable.</li> <li>On the Linux host PC, open a Terminal and run <b>lsusb</b>. If the output includes one of the IDs below, the board is in force recovery mode:</li> </ol> <div class="code-block">lsusb</div> <div class="table-wrap"> <table class="usb-table"> <tr><th>Jetson module</th><th>USB ID</th><th>Description</th></tr> <tr><td>Orin NX 16GB</td><td><code>0955:7323</code></td><td>NVidia Corp</td></tr> <tr><td>Orin NX 8GB</td><td><code>0955:7423</code></td><td>NVidia Corp</td></tr> <tr><td>Orin Nano 8GB</td><td><code>0955:7523</code></td><td>NVidia Corp</td></tr> <tr><td>Orin Nano 4GB</td><td><code>0955:7623</code></td><td>NVidia Corp</td></tr> </table> </div> <div class="note-box"><i class="ph ph-warning" aria-hidden="true"></i><div>If not detected: reconnect the USB cable, try another port (preferably USB 2.0), or press and hold Recovery + Reset.</div></div> </div> </div> <!-- Step 4 --> <div class="flash-step-card" data-step="4"> <div></div> <div class="step-card-head"> <div class="left"> <div class="num">4</div> <div> <h3>Install flash dependencies</h3> <span class="time"><i class="ph ph-clock" aria-hidden="true"></i> 5–10 min</span> </div> </div> <div class="step-sticker" aria-hidden="true"> <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="25" width="70" height="50" rx="6" stroke="var(--accent)"></rect><path d="M20 40h60" stroke="var(--fg-092)" opacity=".3"></path><path d="M25 55h15" stroke="var(--accent)"></path><path d="M25 62h25" stroke="var(--accent)" opacity=".6"></path><rect x="55" y="50" width="25" height="25" rx="4" stroke="var(--fg-092)"></rect><path d="M62 62.5l5 5 10-10" stroke="var(--accent)" stroke-width="2"></path></svg> </div> </div> <div class="step-body"> <p>Install the required flash dependencies on your host PC:</p> <div class="code-block">sudo apt-get update && \
+sudo apt-get install -y abootimg binfmt-support binutils cpp \
+  device-tree-compiler dosfstools lbzip2 libxml2-utils \
+  nfs-kernel-server python3-yaml qemu-user-static sshpass udev \
+  uuid-runtime whois openssl cpio rsync zstd</div> <p>Ubuntu 18.04 and below:</p> <div class="code-block">sudo apt-get install -y liblz4-tool</div> <p>Ubuntu 20.04 / 22.04 and above:</p> <div class="code-block">sudo apt-get install -y lz4</div> </div> </div> <!-- Step 5 --> <div class="flash-step-card" data-step="5"> <div></div> <div class="step-card-head"> <div class="left"> <div class="num">5</div> <div> <h3>Extract and flash</h3> <span class="time"><i class="ph ph-clock" aria-hidden="true"></i> 2–10 min</span> </div> </div> <div class="step-sticker" aria-hidden="true"> <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="25" y="45" width="50" height="40" rx="6" stroke="var(--accent)"></rect><path d="M40 45V35" stroke="var(--fg-092)" stroke-width="3"></path><path d="M55 25l10 10" stroke="var(--fg-092)" stroke-width="3"></path><path d="M35 55h30M35 65h20" stroke="var(--accent)" opacity=".6"></path><circle cx="75" cy="30" r="12" stroke="var(--fg-092)"></circle><path d="M70 30h10M75 25v10" stroke="var(--fg-092)" stroke-width="2"></path></svg> </div> </div> <div class="step-body"> <p><b>Step 1:</b> Extract the downloaded image file on the Ubuntu host PC (use the filename from the download card):</p> <div class="code-block"><span class="cmt"># Replace with the filename shown above</span>
+cd &lt;path-to-image&gt;
+sudo tar xpf mfi_xxxx.tar.gz</div> <p><b>Step 2:</b> Execute the following command to flash JetPack to the NVMe SSD:</p> <div class="code-block"><span class="cmt"># Replace with the folder name shown above</span>
+cd mfi_xxxx
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0 --showlogs</div> <div class="note-box"><i class="ph ph-info" aria-hidden="true"></i><div>The flash command may run for 2–10 minutes. Keep the device powered and the cable connected.</div></div> <p><b>Step 3:</b> Connect the Jetson to a display (HDMI or Type-C depending on your carrier board) and finish the initial configuration setup.</p> <p><b>Step 4 (optional):</b> Install the NVIDIA JetPack SDK on the device:</p> <div class="code-block">sudo apt update
+sudo apt install nvidia-jetpack</div> </div> </div> <!-- Resources --> <div class="flash-step-card"> <div></div> <div class="step-card-head"> <div class="left"> <div class="num" style="background: var(--fg-008); color: var(--text-primary);"><i class="ph ph-books" aria-hidden="true"></i></div> <div> <h3>Resources &amp; examples</h3> <span class="time"><i class="ph ph-clock" aria-hidden="true"></i> Keep learning</span> </div> </div> <div class="step-sticker" aria-hidden="true"> <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="25" y="20" width="50" height="60" rx="6" stroke="var(--accent)"></rect><path d="M35 35h30M35 45h30M35 55h20" stroke="var(--accent)" opacity=".6"></path><path d="M35 70h20" stroke="var(--fg-092)" opacity=".3"></path></svg> </div> </div> <div class="step-body"> <p>Continue exploring after flashing:</p> <div class="res-links"> <a href="https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners" target="_blank" rel="noopener noreferrer" class="res-link">Jetson-for-Beginners</a> <a href="https://github.com/Seeed-Projects/jetson-examples" target="_blank" rel="noopener noreferrer" class="res-link">Code examples</a> <a href="https://github.com/Seeed-Studio/Linux_for_Tegra" target="_blank" rel="noopener noreferrer" class="res-link">Seeed's L4T source</a> <a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer" class="res-link">Jetson Wiki</a> </div> </div> </div> </div> </div> </section>   </main> <footer>  <div class="container"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="footer-brand-logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio"> </a> <p class="footer-brand-tag">Open hardware for a better tomorrow</p> <div class="footer-social"> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a> <a href="https://www.facebook.com/groups/rebotarm" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a> <a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ph ph-discord-logo" aria-hidden="true"></i></a> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer" aria-label="Forum"><i class="ph ph-chats-circle" aria-hidden="true"></i></a> </div> </div> <div class="footer-col"> <h2>Seeed Jetson</h2> <a href="/">Overview</a><a href="/products">Products</a><a href="/projects">Projects</a><a href="/tutorials">Tutorials</a> </div><div class="footer-col"> <h2>Resources</h2> <a href="/solutions">Industry Cases</a><a href="/software">Dev Tools</a><a href="/resources">Support</a><a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">Wiki</a> </div><div class="footer-col"> <h2>Community</h2> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a><a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer">Discord</a> </div><div class="footer-col"> <h2>Support</h2> <a href="/faq">FAQ</a><a href="mailto:techsupport@seeedstudio.com">Email</a><a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact</a> </div> </div> <div class="footer-bottom"> <span>© 2026 Seeed Studio. NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> <span class="footer-legal"> <a href="https://www.seeedstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> <a href="https://www.seeedstudio.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms of Service</a> </span> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <script src="/nav.js"></script> <script src="/effects.js"></script>  <script src="/i18n-flash.js"></script> <script src="/flash-data.js"></script> <script>
+    const prodSelect = document.getElementById('productSelect');
+    const l4tSelect = document.getElementById('l4tSelect');
+    const dlCard = document.getElementById('dlCard');
+    const dlImg = document.getElementById('dlImg');
+    const dlPlaceholder = document.getElementById('dlPlaceholder');
+    const deviceCaption = document.getElementById('deviceCaption');
+
+    // A failed device photo falls back to the placeholder instead of an empty plate
+    dlImg.addEventListener('error', () => {
+      dlImg.style.display = 'none';
+      dlPlaceholder.style.display = 'block';
+    });
+
+    function renderProducts() {
+      prodSelect.innerHTML = FLASH_DATA.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      renderVersions();
+    }
+
+    // Re-localize the fragments these functions rebuild (i18n runtime caches
+    // the first paint; new nodes would otherwise stay in the page language).
+    function localize(el) {
+      if (el && typeof window.applyI18nTo === 'function') window.applyI18nTo(el);
+    }
+
+    function renderVersions() {
+      const p = FLASH_DATA.find(x => x.id === prodSelect.value);
+      l4tSelect.innerHTML = (p ? p.versions : []).map(v => {
+        const jp = v.l4t.startsWith('39') ? 'JetPack 7.2' : v.l4t.startsWith('36') ? 'JetPack 6.2' : 'JetPack 5';
+        return `<option value="${v.l4t}">R${v.l4t} (${jp})</option>`;
+      }).join('');
+      renderDownload();
+    }
+
+    function renderDownload() {
+      const p = FLASH_DATA.find(x => x.id === prodSelect.value);
+      const v = p ? p.versions.find(x => x.l4t === l4tSelect.value) || p.versions[p.versions.length - 1] : null;
+
+      if (p && p.img) {
+        dlImg.src = p.img;
+        dlImg.style.display = 'block';
+        dlPlaceholder.style.display = 'none';
+      } else {
+        dlImg.style.display = 'none';
+        dlImg.src = '';
+        dlPlaceholder.style.display = 'block';
+      }
+      deviceCaption.textContent = p ? p.name : 'No device selected';
+
+      if (!p || !v) {
+        dlCard.className = 'dl-card empty';
+        dlCard.innerHTML = '<div class="empty-state"><i class="ph ph-arrow-down" aria-hidden="true"></i><div>Choose a device and L4T build above to see the download package.</div></div>';
+        localize(dlCard);
+        return;
+      }
+
+      dlCard.className = 'dl-card';
+      dlCard.innerHTML = `
+        <div class="row-head">
+          <span class="arch">R${v.l4t}</span>
+          <span class="tagfill">Selected</span>
+        </div>
+        <div class="fname">${v.filename}</div>
+        <div class="actions">
+          <a href="${v.link}" target="_blank" rel="noopener noreferrer" class="btn-download"><i class="ph ph-download-simple" aria-hidden="true"></i> Download BSP</a>
+        </div>
+        <div class="sha">SHA256: <span style="color:var(--text-secondary)">${v.sha256 || 'TBD'}</span></div>
+        <div class="sha">Extract folder: <span style="color:var(--text-secondary)">${v.foldername || '—'}</span></div>
+        ${renderNote(p)}`;
+      localize(dlCard);
+    }
+
+    function renderNote(p) {
+      if (!p || (!p.gettingStarted && !p.hardwareInterfaces && !p.wiki)) return '';
+      const links = [
+        p.gettingStarted ? `<a href="${p.gettingStarted}" target="_blank" rel="noopener noreferrer" class="note-link">Getting Started</a>` : '',
+        p.hardwareInterfaces ? `<a href="${p.hardwareInterfaces}" target="_blank" rel="noopener noreferrer" class="note-link">Hardware Interfaces</a>` : '',
+        p.wiki ? `<a href="${p.wiki}" target="_blank" rel="noopener noreferrer" class="note-link">Wiki</a>` : ''
+      ].filter(Boolean).join(' · ');
+      return `<div class="note-box" style="margin-bottom:0;"><i class="ph ph-link" aria-hidden="true"></i><div><b>Links for this device:</b> ${links}</div></div>`;
+    }
+
+    prodSelect.addEventListener('change', renderVersions);
+    l4tSelect.addEventListener('change', renderDownload);
+
+    // Add copy buttons to all code blocks
+    document.querySelectorAll('.code-block').forEach(block => {
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.innerHTML = '<i class="ph ph-copy" aria-hidden="true"></i> ' +
+        (typeof window.i18nT === 'function' ? window.i18nT('Copy') : 'Copy');
+      block.appendChild(btn);
+    });
+
+    // Copy buttons
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const block = btn.parentElement;
+      const code = Array.from(block.childNodes)
+        .filter(n => n.nodeType === Node.TEXT_NODE || (n.nodeType === Node.ELEMENT_NODE && !n.classList.contains('copy-btn')))
+        .map(n => n.textContent).join('');
+      navigator.clipboard.writeText(code.trim());
+      btn.innerHTML = '<i class="ph ph-check" aria-hidden="true"></i> ' +
+        (typeof window.i18nT === 'function' ? window.i18nT('Copied') : 'Copied');
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerHTML = '<i class="ph ph-copy" aria-hidden="true"></i> ' +
+          (typeof window.i18nT === 'function' ? window.i18nT('Copy') : 'Copy');
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+
+    // Feature cards: 3D tilt + + parallax
+    document.querySelectorAll('.flash-feature').forEach(card => {
+      const visual = card.querySelector('.visual');
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotateX = (y - 0.5) * -8;
+        const rotateY = (x - 0.5) * 8;
+        card.style.setProperty('--x', x * 100 + '%');
+        card.style.setProperty('--y', y * 100 + '%');
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`;
+        if (visual) {
+          const px = (x - 0.5) * -12;
+          const py = (y - 0.5) * -12;
+          visual.style.transform = `translate(${px}px, ${py}px) scale(1.04)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+        if (visual) visual.style.transform = 'translate(0, 0) scale(1)';
+      });
+    });
+
+    // Spotlight effect for step cards
+    document.querySelectorAll('.flash-step-card.spotlight').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', ((e.clientX - rect.left) / rect.width) * 100 + '%');
+        card.style.setProperty('--y', ((e.clientY - rect.top) / rect.height) * 100 + '%');
+      });
+    });
+
+    // Stepper: scroll-spy (center-line) + click-to-jump + progress state
+    const steps = Array.from(document.querySelectorAll('.flash-step-card[data-step]'));
+    const stepperItems = Array.from(document.querySelectorAll('.sp-step'));
+    const stepperSection = document.querySelector('.flash-stepper-section');
+
+    function syncStepper() {
+      const mid = window.innerHeight * 0.42; // current step = card whose center is just above viewport middle
+      let current = 0;
+      steps.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top <= mid) current = i;
+      });
+      stepperItems.forEach((item, i) => {
+        item.classList.toggle('active', i === current);
+        item.classList.toggle('done', i < current);
+      });
+    }
+    document.addEventListener('jetson:langchange', () => {
+      localize(dlCard);
+      document.querySelectorAll('.copy-btn').forEach((b) => {
+        if (!b.classList.contains('copied')) {
+          b.innerHTML = '<i class="ph ph-copy" aria-hidden="true"></i> ' +
+            (typeof window.i18nT === 'function' ? window.i18nT('Copy') : 'Copy');
+        }
+      });
+    });
+    window.addEventListener('scroll', syncStepper, { passive: true });
+    window.addEventListener('resize', syncStepper);
+    syncStepper();
+
+    // Click stepper item → smooth scroll to that step card
+    stepperItems.forEach((item, i) => {
+      item.addEventListener('click', () => {
+        const target = steps[i];
+        if (!target) return;
+        const headerOffset = stepperSection ? stepperSection.offsetHeight + 76 : 140;
+        const y = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(y, 0), behavior: 'smooth' });
+      });
+    });
+
+    renderProducts();
+
+    // Hero metrics are derived from the data so they cannot drift
+    document.getElementById('metaDevices').textContent = FLASH_DATA.length;
+    document.getElementById('metaImages').textContent =
+      FLASH_DATA.reduce((n, p) => n + p.versions.length, 0);
+  </script>  <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>

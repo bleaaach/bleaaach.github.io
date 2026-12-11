@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="en" data-i18n="true"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><script src="/theme-init.js"></script><title>Hardware Resources - Seeed Jetson</title><meta name="description" content="Open-source hardware resources for Seeed Jetson carrier boards: schematics, layout sources, 3D models, datasheets and certifications."><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/phosphor/phosphor.css"> <script>document.documentElement.classList.add('dhub', 'res-page');</script> <link rel="stylesheet" href="/_astro/SiteLayout.BDDTuIGK.css"><link rel="stylesheet" href="/_astro/design-hub.DLfq2aJ3.css"><link rel="stylesheet" href="/_astro/resources.CHGnlHi_.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/" data-page="index">Overview</a><a href="/products" data-page="products">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/solutions" data-page="solutions">Industry Cases</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<i class="ph ph-caret-down" aria-hidden="true"></i> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content">   <section class="res-hero"> <div class="res-hero-content"> <h1 data-cn="每一块板子，<br/>每一份设计文件。">Every board,<br>every design file.</h1> <p class="res-lede">Schematics, PCB layout sources, 3D models, mechanical drawings, datasheets, firmware and certifications for 31 Seeed Jetson carrier boards — published under Apache-2.0.</p> <div class="res-stats"> <div class="res-stat"><b class="stat-number" data-count="31">0</b><span>products</span></div> <div class="res-stat"><b class="stat-number" data-count="654">0</b><span>files</span></div> <div class="res-stat"><b class="stat-number" data-count="8">0</b><span>resource types</span></div> <div class="res-stat res-license"><b>Apache-2.0</b><span>open source license</span></div> </div> <div class="res-hero-actions"> <a class="hub-btn hub-btn-primary" href="#library">Explore design files<span class="hub-arrow" aria-hidden="true">→</span></a> <a class="hub-btn" href="#board">View current board<span class="hub-arrow" aria-hidden="true">↗</span></a> </div> </div> </section> <div class="container"> <section class="hub-journey"> <div class="hub-journey-copy"> <small>● OPEN HARDWARE, BUILT TOGETHER</small> <h2>From inspiration to hardware, one design file away</h2> <p>Browse schematics, mechanical drawings and 3D models — start your next hardware build.</p> </div> <div class="hub-journey-steps"> <div class="hub-step"><i class="ph ph-cpu" aria-hidden="true"></i><span data-cn="找到你的<br/>开发板">Find your board</span></div> <div class="hub-step"><i class="ph ph-files" aria-hidden="true"></i><span data-cn="获取设计<br/>资源">Get design files</span></div> <div class="hub-step"><i class="ph ph-magic-wand" aria-hidden="true"></i><span data-cn="修改并<br/>创造">Modify &amp; create</span></div> </div> </section> </div> <section class="res-section"> <div class="container"> <div class="res-shortcuts"> <a href="/pinout" class="res-shortcut"> <span class="rs-n">01</span> <span class="rs-text"><b>Interactive 40-pin header</b><small>Clickable pin map for reComputer J401 carrier boards</small></span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i> </a> <a href="https://github.com/Seeed-Studio/OSHW-Jetson-Series" target="_blank" rel="noopener noreferrer" class="res-shortcut"> <span class="rs-n">02</span> <span class="rs-text"><b>OSHW-Jetson-Series</b><small>Full design sources on GitHub · Apache-2.0</small></span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i> </a> </div> <div class="res-layout" id="library"> <aside class="res-sidebar"> <h3 class="side-title"><i class="ph ph-stack"></i> Product catalog</h3> <div class="side-search" id="searchBox"> <input id="searchInput" type="text" placeholder="Search products…" autocomplete="off" aria-label="Search products"> <span class="kbd">/</span> <i class="ph ph-magnifying-glass"></i> </div> <div class="side-list" id="prodList" tabindex="0"></div> <a class="hub-forum" href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer"> <span class="hub-forum-title">Can't find your product?</span> <small>Ask the community — makers will help you track it down.</small> </a> </aside> <div class="res-main"> <div class="product-card" id="board"> <div class="product-photo" id="resPhoto"></div> <div class="product-info"> <div class="product-eyebrow" id="resPath"></div> <h2 id="resTitle">Select a product</h2> <p class="product-desc">Choose a carrier board to browse every file published for it.</p> <div class="product-tags" id="resTags"></div> </div> <div class="product-side"> <span class="license">Apache-2.0 Open Source</span> <div class="product-actions"> <a class="btn btn-secondary product-gh" id="resGh" href="#" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 16 16" aria-hidden="true" width="15" height="15" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+GitHub
+</a> <a class="btn btn-secondary" id="resPinout" href="/pinout">40-pin pinout</a> </div> </div> </div> <div class="res-tabs" id="resTabs" role="tablist" aria-label="Resource type"></div> <div id="resBody"></div> <div class="res-foot-note"> <i class="ph ph-info" aria-hidden="true"></i> <span>Files are served from the OSHW-Jetson-Series repository. Schematic and layout sources are Cadence Allegro design files (BRD / DSN), alongside rendered PDFs.</span> </div> <div class="viewer-modal" id="viewerModal" aria-hidden="true"> <div class="viewer-card"> <div class="viewer-head"> <span class="v-type" id="vType">PDF</span> <div class="viewer-title" id="vTitle"></div> <a class="v-btn v-dl" id="vDl" href="#" target="_blank" rel="noopener noreferrer">Download</a> <button class="v-btn v-close" id="vClose" type="button" aria-label="Close">&times;</button> </div> <div class="viewer-stage" id="vStage"> <div class="viewer-loading" id="vLoading"> <div class="viewer-spinner"></div> <div class="viewer-loading-text" id="vLoadingText">Loading…</div> </div> <div class="viewer-err" id="vErr"> <div class="viewer-err-text" id="vErrText"></div> <a class="v-btn v-dl" id="vErrDl" href="#" target="_blank" rel="noopener noreferrer">Download file</a> </div> </div> <div class="viewer-controls" id="vControls"> <button class="v-btn c-pdf" id="vPrev" type="button" disabled>← Prev</button> <span class="v-page c-pdf" id="vPage"></span> <button class="v-btn c-pdf" id="vNext" type="button" disabled>Next →</button> <span class="v-space"></span> <button class="v-btn c-pdf" id="vZoomOut" type="button" title="Zoom out">−</button> <button class="v-btn c-pdf" id="vZoomIn" type="button" title="Zoom in">+</button> <button class="v-btn c-pdf" id="vFit" type="button">Fit</button> <button class="v-btn c-3d" id="vReset" type="button">Reset View</button> <button class="v-btn c-3d" id="vWire" type="button">Wireframe</button> </div> </div> </div> </div> </div> </div> </section>   </main> <footer>  <div class="container"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="footer-brand-logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio"> </a> <p class="footer-brand-tag">Open hardware for a better tomorrow</p> <div class="footer-social"> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a> <a href="https://www.facebook.com/groups/rebotarm" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a> <a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ph ph-discord-logo" aria-hidden="true"></i></a> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer" aria-label="Forum"><i class="ph ph-chats-circle" aria-hidden="true"></i></a> </div> </div> <div class="footer-col"> <h2>Seeed Jetson</h2> <a href="/">Overview</a><a href="/products">Products</a><a href="/projects">Projects</a><a href="/tutorials">Tutorials</a> </div><div class="footer-col"> <h2>Resources</h2> <a href="/solutions">Industry Cases</a><a href="/software">Dev Tools</a><a href="/resources">Support</a><a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">Wiki</a> </div><div class="footer-col"> <h2>Community</h2> <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a><a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer">Discord</a> </div><div class="footer-col"> <h2>Support</h2> <a href="/faq">FAQ</a><a href="mailto:techsupport@seeedstudio.com">Email</a><a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact</a> </div> </div> <div class="footer-bottom"> <span>© 2026 Seeed Studio. NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> <span class="footer-legal"> <a href="https://www.seeedstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> <a href="https://www.seeedstudio.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms of Service</a> </span> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <script src="/nav.js"></script> <script src="/effects.js"></script>  <script src="/i18n-resources.js"></script> <script src="/res-photos.js"></script> <script src="/oshw-data.js"></script> <script>
+      const CAT_META = {
+        Datasheet: { art: 'datasheet', label: 'Datasheets' },
+        Schematic: { art: 'schematic', label: 'Schematics' },
+        Layout: { art: 'layout', label: 'Layout / BRD' },
+        '3D Model': { art: '3d', label: '3D Models' },
+        Mechanical: { art: 'mechanical', label: 'Mechanical (DXF)' },
+        Manual: { art: 'manual', label: 'Manuals' },
+        Firmware: { art: 'firmware', label: 'Firmware' },
+        Certificate: { art: 'certificate', label: 'Certificates' },
+      };
+      const CAT_ORDER = ['Datasheet', 'Schematic', 'Layout', '3D Model', 'Mechanical', 'Manual', 'Firmware', 'Certificate'];
+      const FAM_LABEL = { 'reComputer Jetson carrier board': 'Carrier Boards', 'reServer Jetson carrier board': 'reServer Series' };
+      const STORE_KEY = 'seeed-res-last';
+      const PHOTOS = window.RES_PHOTOS || {};
+
+      let state = { search: '', cat: 'All', product: null, focused: -1 };
+      let filteredProducts = [];
+
+      const families = [];
+      OSHW_PRODUCTS.forEach(p => {
+        const fam = p.path.split('/')[0].replace(/%20/g, ' ');
+        if (!families.includes(fam)) families.push(fam);
+      });
+
+      function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function extOf(name) { return name.includes('.') ? name.split('.').pop().toLowerCase() : ''; }
+      function githubTree(p) { return 'https://github.com/Seeed-Studio/OSHW-Jetson-Series/tree/main/' + p.path; }
+      function famOf(p) { return p.path.split('/')[0].replace(/%20/g, ' '); }
+      function monogram(name) {
+        const m = name.match(/(J\d{3}|A\d{3}|T\d{3}|SUB|H01)/i);
+        return m ? m[1].toUpperCase() : name.slice(0, 2).toUpperCase();
+      }
+
+      function filtered() {
+        const q = state.search.trim().toLowerCase();
+        return OSHW_PRODUCTS.filter(p => !q || p.name.toLowerCase().includes(q));
+      }
+
+      function localize(el) {
+        if (el && typeof window.applyI18nTo === 'function') window.applyI18nTo(el);
+      }
+
+      /* ---------------------------------------------------------------
+         File-type illustrations
+         One isometric sheet per resource type: a datasheet chip, a
+         schematic symbol, a routed board, a wireframe cube, a dimension
+         drawing, an open manual, firmware and a certification seal.
+         --------------------------------------------------------------- */
+      const ART = {
+        datasheet: `<g class="fa-ink">
+            <rect x="41.5" y="28.5" width="13" height="13" rx="1.6"/>
+            <path d="M39 32.5h2.5M39 35.5h2.5M39 38.5h2.5M54.5 32.5H57M54.5 35.5H57M54.5 38.5H57"/>
+            <path d="M42.5 46h11M42.5 49h8.5" class="fa-thin"/>
+          </g>`,
+        schematic: `<g class="fa-ink">
+            <path d="M36 33h5l2.5-3.5 4 7 4-7 2.5 3.5h5"/>
+            <circle cx="36" cy="33" r="1.4"/><circle cx="59" cy="33" r="1.4"/>
+            <path d="M47.5 39v6M44.5 45h6M45.8 47.6h3.4" class="fa-thin"/>
+            <circle cx="51.5" cy="33" r=".9" class="fa-accent-fill"/>
+          </g>`,
+        layout: `<g class="fa-ink">
+            <rect x="39" y="28.5" width="18" height="16" rx="1.4"/>
+            <path d="M42.5 33h5.5v4.5h5M40.5 41h4v3M52 31.5v3.5M55 38v4" class="fa-accent"/>
+            <circle cx="53" cy="37.5" r="1.2"/><circle cx="44.5" cy="44" r="1.2"/>
+          </g>`,
+        '3d': `<g class="fa-ink">
+            <path d="M48 27.5 58 33v11.5L48 50l-10-5.5V33z"/>
+            <path d="M48 27.5V38M38 33l10 5 10-5M48 38v12"/>
+          </g>`,
+        mechanical: `<g class="fa-ink">
+            <path d="M38 30.5v14h6"/>
+            <path d="M40 28.5v18" class="fa-thin"/>
+            <path d="M44 41h15M44 41l2-1.5M44 41l2 1.5M59 41l-2-1.5M59 41l-2 1.5" class="fa-accent"/>
+            <circle cx="54" cy="31.5" r="3.5" class="fa-thin"/>
+          </g>`,
+        manual: `<g class="fa-ink">
+            <path d="M48 30.5c-3-2-6.5-2-9.5-1v17c3-1 6.5-1 9.5 1 3-2 6.5-2 9.5-1v-17c-3-1-6.5-1-9.5 1z"/>
+            <path d="M48 30.5v17" class="fa-thin"/>
+            <path d="M42 34.5h3M42 38h3M51 34.5h3M51 38h3" class="fa-thin"/>
+          </g>`,
+        firmware: `<g class="fa-ink">
+            <rect x="41" y="29.5" width="14" height="14" rx="2"/>
+            <path d="M45 36l3-3 3 3M48 33v8" class="fa-accent"/>
+            <path d="M38.5 33.5h2.5M38.5 37.5h2.5M38.5 41.5h2.5M55 33.5h2.5M55 37.5h2.5M55 41.5h2.5" class="fa-thin"/>
+          </g>`,
+        certificate: `<g class="fa-ink">
+            <circle cx="48" cy="34.5" r="7"/>
+            <path d="M45 34.5l2.2 2.2 4-4.4" class="fa-accent"/>
+            <path d="M44.5 41 43 48.5l5-2 5 2L51.5 41"/>
+          </g>`,
+      };
+      const ART_LABEL = {
+        datasheet: 'DATASHEET', schematic: 'SCHEMATIC', layout: 'PCB SOURCE',
+        '3d': '3D MODEL', mechanical: 'DXF', manual: 'MANUAL', firmware: 'FIRMWARE', certificate: 'CERT',
+      };
+
+      function fileArt(type) {
+        const key = ART[type] ? type : 'datasheet';
+        return `<svg class="file-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <path class="fa-back" d="M30 22 70 12 70 68 30 78Z"/>
+            <path class="fa-sheet" d="M28 20 68 10 68 66 28 76Z"/>
+            <path class="fa-fold" d="M59.5 11.9 68 10 68 18.4Z"/>
+            <g transform="rotate(-14 48 40)">${ART[key]}</g>
+            <g class="fa-label">
+              <path d="M34 57.6 62 50.6 62 57.4 34 64.4Z"/>
+              <text x="48" y="59.6" transform="rotate(-14 48 59.6)">${ART_LABEL[key]}</text>
+            </g>
+          </svg>`;
+      }
+
+      /* ---------------------------------------------------------------
+         Sidebar
+         --------------------------------------------------------------- */
+      function renderList() {
+        const el = document.getElementById('prodList');
+        filteredProducts = filtered();
+        let html = '';
+        families.forEach(fam => {
+          const items = filteredProducts.filter(p => famOf(p) === fam);
+          if (!items.length) return;
+          html += `<div class="side-group-label">${esc(FAM_LABEL[fam] || fam)}</div>`;
+          html += items.map(p => {
+            const photo = PHOTOS[p.name];
+            const thumb = photo
+              ? `<img src="${esc(photo)}" alt="" width="480" height="480" loading="lazy">`
+              : `<span class="s-mono">${esc(monogram(p.name))}</span>`;
+            return `<button class="side-item${state.product === p.name ? ' active' : ''}" data-name="${esc(p.name)}">
+              <span class="s-photo${photo ? '' : ' is-mono'}">${thumb}</span>
+              <span class="s-info"><span class="s-name">${esc(p.name)}</span><span class="s-fam">${esc(FAM_LABEL[fam] || fam)}</span></span>
+              <span class="s-cnt">${p.total}</span>
+            </button>`;
+          }).join('');
+        });
+        el.innerHTML = html || '<div class="side-empty">No products match.</div>';
+        localize(el);
+        if (state.focused >= 0) {
+          const items = el.querySelectorAll('.side-item');
+          if (items[state.focused]) items[state.focused].classList.add('active');
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         Product header
+         --------------------------------------------------------------- */
+      function renderProduct(p) {
+        const photo = PHOTOS[p.name];
+        document.getElementById('resPhoto').innerHTML = photo
+          ? `<img src="${esc(photo)}" alt="" width="480" height="480">`
+          : `<span class="ph-mono">${esc(monogram(p.name))}</span>`;
+        document.getElementById('resTitle').textContent = p.name;
+        document.getElementById('resPath').textContent = p.path.replace(/%20/g, ' ');
+        const cats = CAT_ORDER.filter(c => p.cats[c] && p.cats[c].length);
+        document.getElementById('resTags').innerHTML = [
+          FAM_LABEL[famOf(p)] || famOf(p),
+          `${p.total} files`,
+          `${cats.length} resource types`,
+        ].map(t => `<span>${esc(t)}</span>`).join('');
+        document.getElementById('resGh').setAttribute('href', githubTree(p));
+        document.getElementById('resPinout').hidden = !/J401/i.test(p.name);
+        localize(document.getElementById('resTags'));
+      }
+
+      function renderTabs(p) {
+        const el = document.getElementById('resTabs');
+        const cats = CAT_ORDER.filter(c => p.cats[c] && p.cats[c].length);
+        const total = cats.reduce((sum, c) => sum + p.cats[c].length, 0);
+        el.innerHTML = [`<button class="res-tab${state.cat === 'All' ? ' active' : ''}" data-cat="All" role="tab" aria-selected="${state.cat === 'All'}">All <span class="t-cnt">${total}</span></button>`]
+          .concat(cats.map(c =>
+            `<button class="res-tab${state.cat === c ? ' active' : ''}" data-cat="${c}" role="tab" aria-selected="${state.cat === c}">${CAT_META[c].label} <span class="t-cnt">${p.cats[c].length}</span></button>`
+          )).join('');
+        localize(el);
+        if (state.cat !== 'All' && !cats.includes(state.cat)) state.cat = 'All';
+      }
+
+      /* ---------------------------------------------------------------
+         Files
+         --------------------------------------------------------------- */
+      const VIEWABLE_EXTS = ['pdf', 'stp', 'stl'];
+      const EYE_ICO = '<i class="ph ph-eye" aria-hidden="true"></i>';
+      const COPY_ICO = '<i class="ph ph-copy" aria-hidden="true"></i>';
+      const DOWN_ICO = '<i class="ph ph-download-simple" aria-hidden="true"></i>';
+
+      function fileCard(cat, f) {
+        const ext = extOf(f.name);
+        const viewable = VIEWABLE_EXTS.includes(ext);
+        return `<article class="file-card${viewable ? ' viewable' : ''}" data-url="${esc(f.url)}" data-name="${esc(f.name)}" data-ext="${esc(ext)}"${viewable ? ' data-viewable="1"' : ''}>
+            <div class="file-plate">${fileArt(CAT_META[cat].art)}</div>
+            <div class="file-body">
+              <div class="file-name" title="${esc(f.name)}">${esc(f.name)}</div>
+              <div class="file-foot">
+                <span class="file-ext">${esc(ext || 'file')}</span>
+                <div class="file-actions">
+                  ${viewable ? `<button class="f-btn f-view" type="button" title="Preview" aria-label="Preview ${esc(f.name)}">${EYE_ICO}</button>` : ''}
+                  <button class="f-btn f-copy" type="button" data-url="${esc(f.url)}" title="Copy link" aria-label="Copy link">${COPY_ICO}</button>
+                  <a class="f-btn f-dl" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" download title="Download" aria-label="Download ${esc(f.name)}">${DOWN_ICO}</a>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      /* 分类头图标（参考页 section-head 的装饰字形） */
+      const HEAD_GLYPH = {
+        Datasheet: 'ph-file-text', Schematic: 'ph-blueprint', Layout: 'ph-bounding-box', '3D Model': 'ph-cube',
+        Mechanical: 'ph-ruler', Manual: 'ph-book-open-text', Firmware: 'ph-file-code', Certificate: 'ph-certificate',
+      };
+
+      function renderFiles(p) {
+        const body = document.getElementById('resBody');
+        const cats = CAT_ORDER.filter(c => p.cats[c] && p.cats[c].length);
+        const shown = state.cat === 'All' ? cats : cats.filter(c => c === state.cat);
+        body.innerHTML = shown.map(cat => `
+            <section class="file-group">
+              <div class="hub-panel">
+                <button type="button" class="file-group-head" aria-expanded="true">
+                  <i aria-hidden="true" class="ph ${HEAD_GLYPH[cat] || 'ph-file-text'}"></i>
+                  <strong class="fgh-title">${CAT_META[cat].label}</strong>
+                  <span class="fgh-count">${p.cats[cat].length} files</span>
+                  <i class="ph ph-caret-down fgh-caret" aria-hidden="true"></i>
+                </button>
+                <div class="file-grid">${p.cats[cat].map(f => fileCard(cat, f)).join('')}</div>
+              </div>
+            </section>`).join('') || '<div class="res-empty">No files in this category yet.</div>';
+        wireFileGroupHeads();
+        localize(body);
+      }
+
+      function wireFileGroupHeads() {
+        document.querySelectorAll('.file-group-head').forEach(btn => {
+          if (btn.dataset.wired) return;
+          btn.dataset.wired = '1';
+          btn.addEventListener('click', () => {
+            const group = btn.closest('.file-group');
+            const collapsed = group.classList.toggle('collapsed');
+            btn.setAttribute('aria-expanded', String(!collapsed));
+          });
+          btn.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            btn.click();
+          });
+        });
+      }
+
+      function selectProduct(name, opts) {
+        const p = OSHW_PRODUCTS.find(x => x.name === name);
+        if (!p) return;
+        if (window.OSHWViewer) window.OSHWViewer.close();
+        state.product = p.name;
+        state.cat = 'All';
+        renderList();
+        renderProduct(p);
+        renderTabs(p);
+        renderFiles(p);
+        try { localStorage.setItem(STORE_KEY, p.name); } catch (e) {}
+        state.focused = filteredProducts.findIndex(x => x.name === p.name);
+        if (opts && opts.scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.addEventListener('jetson:langchange', () => {
+        const p = OSHW_PRODUCTS.find(x => x.name === state.product);
+        if (!p) return;
+        renderProduct(p);
+        renderTabs(p);
+        renderFiles(p);
+      });
+
+      /* ---------- events ---------- */
+      document.getElementById('prodList').addEventListener('click', e => {
+        const btn = e.target.closest('.side-item');
+        if (btn) selectProduct(btn.dataset.name);
+      });
+      document.getElementById('resTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.res-tab');
+        if (!btn || !state.product) return;
+        if (window.OSHWViewer) window.OSHWViewer.close();
+        state.cat = btn.dataset.cat;
+        const p = OSHW_PRODUCTS.find(x => x.name === state.product);
+        renderTabs(p);
+        renderFiles(p);
+      });
+      document.getElementById('resBody').addEventListener('click', async e => {
+        const card = e.target.closest('.file-card');
+        if (!card) return;
+        const copyBtn = e.target.closest('.f-copy');
+        if (copyBtn) {
+          const url = copyBtn.dataset.url;
+          try {
+            await navigator.clipboard.writeText(url);
+            copyBtn.classList.add('copied');
+            copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>';
+            setTimeout(() => { copyBtn.classList.remove('copied'); copyBtn.innerHTML = COPY_ICO; }, 1500);
+          } catch (err) { /* clipboard blocked */ }
+          return;
+        }
+        if (e.target.closest('a, button')) return;
+        if (!card.dataset.viewable) return;
+        e.preventDefault();
+        window.OSHWViewer && window.OSHWViewer.open(card.dataset.url, card.dataset.name, card.dataset.ext);
+      });
+      document.getElementById('resBody').addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.file-card.viewable');
+        if (!card) return;
+        e.preventDefault();
+        window.OSHWViewer && window.OSHWViewer.open(card.dataset.url, card.dataset.name, card.dataset.ext);
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const searchBox = document.getElementById('searchBox');
+      searchInput.addEventListener('input', e => { state.search = e.target.value; state.focused = -1; renderList(); });
+      searchInput.addEventListener('focus', () => searchBox.classList.add('focused'));
+      searchInput.addEventListener('blur', () => searchBox.classList.remove('focused'));
+
+      /* keyboard navigation */
+      document.addEventListener('keydown', e => {
+        const items = Array.from(document.querySelectorAll('.side-item'));
+        const isTyping = document.activeElement === searchInput || document.activeElement.tagName === 'INPUT';
+        if (e.key === '/' && !isTyping) { e.preventDefault(); searchInput.focus(); return; }
+        if (isTyping && e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          if (isTyping && e.key === 'ArrowDown' && filteredProducts.length === 0) return;
+          e.preventDefault();
+          let idx = state.focused < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1) : state.focused + (e.key === 'ArrowDown' ? 1 : -1);
+          if (idx >= items.length) idx = 0;
+          if (idx < 0) idx = items.length - 1;
+          state.focused = idx;
+          items.forEach((it, i) => it.classList.toggle('active', i === idx));
+          items[idx].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' && state.focused >= 0 && items[state.focused]) {
+          e.preventDefault();
+          selectProduct(items[state.focused].dataset.name);
+        }
+      });
+
+      renderList();
+      let initial = null;
+      try { initial = localStorage.getItem(STORE_KEY); } catch (e) {}
+      // Deep link from /products: /resources?product=<exact OSHW name>[&cat=Datasheet]
+      const urlParams = new URLSearchParams(window.location.search);
+      const deepName = urlParams.get('product');
+      const deepCat = urlParams.get('cat');
+      const first = OSHW_PRODUCTS.find(x => x.name === deepName)
+        || OSHW_PRODUCTS.find(x => x.name === initial)
+        || OSHW_PRODUCTS[0];
+      if (first) {
+        selectProduct(first.name);
+        if (deepName && deepCat && CAT_META[deepCat]) {
+          state.cat = deepCat;
+          renderTabs(first);
+          renderFiles(first);
+        }
+        if (deepName && OSHW_PRODUCTS.find(x => x.name === deepName)) {
+          history.replaceState(null, '', window.location.pathname);
+        }
+      }
+      if (typeof initEffects === 'function') initEffects();
+
+    /* ================= Viewer (PDF / STEP / STL) ================= */
+    const OSHWViewer = (() => {
+      const PREVIEW_EXTS = ['pdf', 'stp', 'stl'];
+      let current = null; // {url, name, ext}
+      // pdf state
+      let pdfDoc = null, pdfPageNum = 1, pdfScale = 1.25, pdfRenderSeq = 0;
+      // three state
+      let three = null; // {renderer, scene, camera, controls, group, rafId, home, wire}
+      let occtPromise = null;
+
+      const modal = document.getElementById('viewerModal');
+      const stage = document.getElementById('vStage');
+      const loading = document.getElementById('vLoading');
+      const loadingText = document.getElementById('vLoadingText');
+      const errBox = document.getElementById('vErr');
+      const errText = document.getElementById('vErrText');
+      const errDl = document.getElementById('vErrDl');
+      const titleEl = document.getElementById('vTitle');
+      const typeEl = document.getElementById('vType');
+      const dlBtn = document.getElementById('vDl');
+      const controlsEl = document.getElementById('vControls');
+      const vPrev = document.getElementById('vPrev');
+      const vNext = document.getElementById('vNext');
+      const vPage = document.getElementById('vPage');
+      const vZoomOut = document.getElementById('vZoomOut');
+      const vZoomIn = document.getElementById('vZoomIn');
+      const vFit = document.getElementById('vFit');
+      const vReset = document.getElementById('vReset');
+      const vWire = document.getElementById('vWire');
+
+      // oshw-data.js links point at github.com/.../raw/... which redirects
+      // without CORS headers; raw.githubusercontent.com serves with CORS.
+      function rawUrl(u) {
+        return u.replace('github.com/', 'raw.githubusercontent.com/').replace('/raw/', '/');
+      }
+      async function fetchFile(url) {
+        let res = await fetch(rawUrl(url));
+        if (!res.ok) res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' while fetching the file.');
+        return res.arrayBuffer();
+      }
+
+      function showModal(ext) {
+        titleEl.textContent = current.name;
+        typeEl.textContent = ext === 'pdf' ? 'PDF' : ext === 'stl' ? 'STL' : '3D';
+        dlBtn.href = current.url;
+        controlsEl.dataset.mode = ext === 'pdf' ? 'pdf' : '3d';
+        errBox.classList.remove('show');
+        loading.classList.remove('hide');
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const focusEl = document.getElementById('vClose') || modal;
+        if (focusEl && focusEl.focus) focusEl.focus();
+      }
+      function hideLoading() { loading.classList.add('hide'); }
+      function showLoadingText(t) { loadingText.textContent = t; loading.classList.remove('hide'); }
+      function showError(msg) {
+        hideLoading();
+        errText.textContent = msg;
+        errDl.href = current ? current.url : '#';
+        errBox.classList.add('show');
+      }
+
+      /* ---------- PDF ---------- */
+      async function renderPdfPage() {
+        if (!pdfDoc) return;
+        const seq = ++pdfRenderSeq;
+        const page = await pdfDoc.getPage(pdfPageNum);
+        if (seq !== pdfRenderSeq || !pdfDoc) return;
+        const dpr = window.devicePixelRatio || 1;
+        const viewport = page.getViewport({ scale: pdfScale });
+        let canvas = stage.querySelector('canvas.pdf-canvas');
+        if (!canvas) {
+          canvas = document.createElement('canvas');
+          canvas.className = 'pdf-canvas';
+          stage.appendChild(canvas);
+        }
+        const cssW = Math.max(1, Math.floor(viewport.width));
+        const cssH = Math.max(1, Math.floor(viewport.height));
+        canvas.width = Math.round(viewport.width * dpr);
+        canvas.height = Math.round(viewport.height * dpr);
+        canvas.style.width = cssW + 'px';
+        canvas.style.height = cssH + 'px';
+        const ctx = canvas.getContext('2d');
+        try {
+          await page.render({
+            canvasContext: ctx,
+            viewport,
+            transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+          }).promise;
+        } catch (e) { /* cancelled / superseded render */ }
+        if (seq !== pdfRenderSeq || !pdfDoc) return;
+        hideLoading();
+        updatePdfControls();
+      }
+      function updatePdfControls() {
+        vPage.textContent = pdfDoc ? `${pdfPageNum} / ${pdfDoc.numPages}` : '';
+        vPrev.disabled = !pdfDoc || pdfPageNum <= 1;
+        vNext.disabled = !pdfDoc || pdfPageNum >= pdfDoc.numPages;
+      }
+      async function openPdf() {
+        showLoadingText('Loading PDF…');
+        try {
+          if (!window.pdfjsLib) throw new Error('PDF.js library failed to load.');
+          if (pdfjsLib.GlobalWorkerOptions && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          }
+          const buf = await fetchFile(current.url);
+          showLoadingText('Rendering page…');
+          pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+          await renderPdfPage();
+        } catch (err) {
+          showError('Could not preview this PDF: ' + err.message);
+        }
+      }
+      async function pdfPrev() { if (pdfDoc && pdfPageNum > 1) { pdfPageNum--; await renderPdfPage(); } }
+      async function pdfNext() { if (pdfDoc && pdfPageNum < pdfDoc.numPages) { pdfPageNum++; await renderPdfPage(); } }
+      async function pdfZoomIn() { if (pdfDoc) { pdfScale = Math.min(8, pdfScale * 1.2); await renderPdfPage(); } }
+      async function pdfZoomOut() { if (pdfDoc) { pdfScale = Math.max(0.2, pdfScale / 1.2); await renderPdfPage(); } }
+      async function pdfFit() {
+        if (!pdfDoc) return;
+        try {
+          const page = await pdfDoc.getPage(pdfPageNum);
+          const base = page.getViewport({ scale: 1 });
+          const avail = Math.max(80, stage.clientWidth - 32);
+          pdfScale = Math.max(0.15, avail / base.width);
+          await renderPdfPage();
+        } catch (e) { /* page lookup raced with close */ }
+      }
+
+      /* ---------- 3D ---------- */
+      function buildStepGroup(result) {
+        const group = new THREE.Group();
+        (result.meshes || []).forEach(m => {
+          const attrs = m.attributes || {};
+          const pos = attrs.position && attrs.position.array;
+          if (!pos || !pos.length) return;
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+          if (attrs.normal && attrs.normal.array && attrs.normal.array.length) {
+            geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(attrs.normal.array), 3));
+          }
+          if (m.index && m.index.array && m.index.array.length) {
+            const idx = m.index.array;
+            const idxTyped = new (idx.length > 65535 ? Uint32Array : Uint16Array)(idx);
+            // r128's setIndex() assigns raw typed arrays directly, and the WebGL
+            // upload path then calls .onUploadCallback() on them → wrap explicitly.
+            geo.setIndex(new THREE.BufferAttribute(idxTyped, 1));
+          }
+          if (!geo.getAttribute('normal')) geo.computeVertexNormals();
+          let color = 0x76b900;
+          if (m.color && m.color.length >= 3) {
+            color = new THREE.Color(m.color[0], m.color[1], m.color[2]);
+          }
+          const mat = new THREE.MeshStandardMaterial({ color, metalness: 0.3, roughness: 0.4, side: THREE.DoubleSide });
+          group.add(new THREE.Mesh(geo, mat));
+        });
+        return group;
+      }
+      function frameCamera(group, camera, controls) {
+        const box = new THREE.Box3().setFromObject(group);
+        if (box.isEmpty()) return null;
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z, 1);
+        const dist = maxDim * 1.6;
+        camera.near = maxDim / 100;
+        camera.far = maxDim * 100;
+        camera.position.set(center.x + dist * 0.8, center.y + dist * 0.6, center.z + dist);
+        camera.lookAt(center);
+        controls.target.copy(center);
+        controls.update();
+        return { center: center.clone(), dist, minY: box.min.y };
+      }
+      function teardownThree() {
+        if (!three) return;
+        cancelAnimationFrame(three.rafId);
+        three.controls.dispose();
+        three.renderer.dispose();
+        three.renderer.domElement.remove();
+        three = null;
+        vWire.textContent = 'Wireframe';
+      }
+      function initThree(group) {
+        teardownThree();
+        const w = stage.clientWidth || 640;
+        const h = stage.clientHeight || 480;
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+        } catch (e) {
+          showError('WebGL is not available in this browser. Use the Download button instead.');
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.setClearColor(0x0b0e12, 1);
+        stage.appendChild(renderer.domElement);
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+
+        const scene = new THREE.Scene();
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+        dir.position.set(120, 200, 160);
+        scene.add(dir);
+        const grid = new THREE.GridHelper(300, 24, 0x333a44, 0x22262d);
+        scene.add(grid);
+
+        const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 10000);
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+
+        const sceneGroup = group || new THREE.Group();
+        scene.add(sceneGroup);
+        const home = frameCamera(sceneGroup, camera, controls);
+        if (home) {
+          grid.position.y = home.minY - home.dist * 0.02;
+          grid.material.transparent = true;
+          grid.material.opacity = 0.5;
+        }
+        const rafId = requestAnimationFrame(function loop() {
+          controls.update();
+          renderer.render(scene, camera);
+          if (three && three.rafId) three.rafId = requestAnimationFrame(loop);
+        });
+        three = { renderer, scene, camera, controls, group: sceneGroup, rafId, home, wire: false };
+        hideLoading();
+      }
+      async function openStep() {
+        showLoadingText('Parsing STEP geometry…');
+        try {
+          if (!window.occtimportjs) throw new Error('3D library (occt-import-js) failed to load.');
+          if (!occtPromise) occtPromise = window.occtimportjs().catch(() => { occtPromise = null; throw new Error('occt-import-js failed to initialize (WASM).'); });
+          const occt = await occtPromise;
+          const buf = await fetchFile(current.url);
+          const result = occt.ReadStepFile(new Uint8Array(buf), null);
+          if (!result || !result.meshes || !result.meshes.length) throw new Error('No meshes found in this STEP file.');
+          showLoadingText('Building 3D view…');
+          const group = buildStepGroup(result);
+          if (!group.children.length) throw new Error('No renderable geometry in this STEP file.');
+          initThree(group);
+        } catch (err) {
+          showError('Could not preview this 3D model: ' + err.message);
+        }
+      }
+      async function openStl() {
+        showLoadingText('Loading STL…');
+        try {
+          if (!window.STLLoader) throw new Error('3D library (STLLoader) failed to load.');
+          const buf = await fetchFile(current.url);
+          const geo = new window.STLLoader().parse(buf);
+          const group = new THREE.Group();
+          group.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+            color: 0x76b900, metalness: 0.3, roughness: 0.4, side: THREE.DoubleSide,
+          })));
+          initThree(group);
+        } catch (err) {
+          showError('Could not preview this STL: ' + err.message);
+        }
+      }
+
+      /* ---------- open / close ---------- */
+      function open(url, name, ext) {
+        close();
+        const extNorm = (ext || extOf(name) || '').toLowerCase();
+        if (!PREVIEW_EXTS.includes(extNorm)) return;
+        current = { url, name, ext: extNorm };
+        showModal(extNorm);
+        if (extNorm === 'pdf') openPdf();
+        else if (extNorm === 'stp') openStep();
+        else if (extNorm === 'stl') openStl();
+      }
+      function close() {
+        pdfRenderSeq++;
+        if (pdfDoc) { try { pdfDoc.destroy(); } catch (e) {} pdfDoc = null; }
+        teardownThree();
+        const c = stage.querySelector('canvas.pdf-canvas');
+        if (c) c.remove();
+        errBox.classList.remove('show');
+        loading.classList.add('hide');
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        current = null;
+      }
+
+      /* ---------- wiring ---------- */
+      document.getElementById('vClose').addEventListener('click', close);
+      modal.addEventListener('click', e => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('show')) close();
+      });
+      vPrev.addEventListener('click', pdfPrev);
+      vNext.addEventListener('click', pdfNext);
+      vZoomIn.addEventListener('click', pdfZoomIn);
+      vZoomOut.addEventListener('click', pdfZoomOut);
+      vFit.addEventListener('click', pdfFit);
+      vReset.addEventListener('click', () => {
+        if (!three || !three.home) return;
+        const { center, dist } = three.home;
+        three.camera.position.set(center.x + dist * 0.8, center.y + dist * 0.6, center.z + dist);
+        three.camera.lookAt(center);
+        three.controls.target.copy(center);
+        three.controls.update();
+      });
+      vWire.addEventListener('click', () => {
+        if (!three || !three.group) return;
+        three.wire = !three.wire;
+        three.group.traverse(o => { if (o.isMesh && o.material) o.material.wireframe = three.wire; });
+        vWire.textContent = three.wire ? 'Solid' : 'Wireframe';
+      });
+      window.addEventListener('resize', () => {
+        if (!three) return;
+        const w = stage.clientWidth || 640;
+        const h = stage.clientHeight || 480;
+        three.camera.aspect = w / h;
+        three.camera.updateProjectionMatrix();
+        three.renderer.setSize(w, h);
+      });
+
+      return { open, close };
+    })();
+    window.OSHWViewer = OSHWViewer;
+    </script> <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script> <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script> <script src="https://unpkg.com/occt-import-js@0.0.23/dist/occt-import-js.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script> <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>  <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>

@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects 重设计原型 v1 · Seeed Jetson</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/phosphor.css">
+<style>
+/* ============ tokens(教程页同款语言) ============ */
+html{zoom:1.1}
+:root{
+  --navy:#1B2147; --navy-2:#2B3257; --body:#6B6B85; --body-2:#3A3F63;
+  --olive:#8DB10E; --olive-bright:#96B61A; --olive-line:#8EB403; --olive-ink:#77931F;
+  --pale:#EDF2DE; --pale-2:#E5EECE; --numeral:#C3CFA8; --bg:#F7FAF7; --card:#FCFDFB;
+  --line:#DCE3D2; --line-2:#E6E9EF;
+  --f:'Montserrat','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --f-mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:var(--f);background:var(--bg);color:var(--navy);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+
+/* ============ Nav ============ */
+.nav{position:sticky;top:0;z-index:50;height:72px;display:flex;align-items:center;gap:36px;padding:0 32px;background:rgba(252,253,250,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(120,140,90,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--olive-line)}
+.nav-links{display:flex;align-items:center;gap:28px;margin-left:auto}
+.nav-links a{font-size:13.5px;font-weight:600;color:var(--navy);opacity:.88;transition:opacity .18s}
+.nav-links a:hover{opacity:.55}
+.nav-links a.active{position:relative;color:var(--olive-ink)}
+.nav-links a.active::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:3px;border-radius:2px;background:var(--olive-line)}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* ============ 通用 ============ */
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--olive-ink)}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.022em;line-height:1.12;color:var(--navy);margin-top:10px}
+.mono-tag{font-family:var(--f-mono);font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--olive-ink)}
+.sec-head{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head .mono-tag{margin-left:auto;align-self:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 26px;border-radius:999px;font-size:14.5px;font-weight:700;transition:transform .18s,box-shadow .18s,background .18s}
+.btn-solid{background:var(--olive-bright);color:#16203F;box-shadow:0 10px 24px rgba(141,177,26,.30)}
+.btn-solid:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.55);border:2px solid var(--olive);color:var(--navy)}
+.btn-ghost:hover{transform:translateY(-2px);background:#fff}
+.ring{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);display:inline-flex;align-items:center;justify-content:center;color:var(--navy);transition:background .18s,color .18s;flex:0 0 auto}
+.ring:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gpill{display:inline-flex;align-items:center;gap:6px;background:#E9EFD8;color:var(--olive-ink);font-family:var(--f-mono);font-weight:700;font-size:10.5px;letter-spacing:.08em;padding:5px 11px;border-radius:999px;white-space:nowrap}
+
+/* ============ Hero ============ */
+.hero{position:relative;overflow:hidden;padding:76px 0 70px}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(27,33,71,.10),transparent)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:48px;align-items:start}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--pale-2);color:#85A900;font-size:13.5px;font-weight:600;letter-spacing:.10em;padding:7px 16px;border-radius:999px}
+.hero h1{font-size:clamp(34px,4.2vw,54px);font-weight:800;line-height:1.09;letter-spacing:-.03em;color:var(--navy);margin-top:20px}
+.hero-sub{font-size:16px;line-height:1.72;color:var(--body-2);max-width:500px;margin-top:18px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:38px}
+.hero-stats b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+.hero-stats span{display:block;margin-top:4px;font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--body)}
+
+/* 贴纸墙(三赛道卡,错落独立,无任何连线) */
+.sticker-wall{position:relative;min-height:470px}
+.sticker-card{
+  position:absolute;width:266px;background:#fff;border:1px solid var(--line-2);border-radius:20px;
+  box-shadow:0 18px 38px rgba(24,34,74,.09);padding:18px 18px 16px;text-align:left;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.sticker-card:hover{transform:translateY(-4px) rotate(0deg) !important;box-shadow:0 24px 46px rgba(24,34,74,.14)}
+.sticker-card .tile{width:86px;height:86px;border-radius:16px;background:#F3F7EC;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.sticker-card .tile img{width:72%;height:72%;object-fit:contain}
+.sticker-card .tile .star{position:absolute;top:-9px;right:-9px;width:30px;height:30px}
+.sticker-card .num{position:absolute;right:16px;top:12px;font-family:var(--f-mono);font-weight:700;font-size:40px;letter-spacing:-.02em;color:var(--numeral);line-height:1}
+.sticker-card h3{font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:var(--navy);margin-top:14px}
+.sticker-card p{font-size:12px;line-height:1.55;color:var(--body);margin-top:6px}
+.sticker-card .foot{display:flex;align-items:center;gap:10px;margin-top:14px}
+.sticker-card .foot .ring{width:38px;height:38px}
+.sc-1{top:0;right:14px;transform:rotate(-2.4deg)}
+.sc-2{top:178px;left:6px;transform:rotate(1.8deg)}
+.sc-3{top:330px;right:64px;transform:rotate(-1.2deg)}
+.wall-dot{position:absolute;border-radius:50%;background:var(--pale-2)}
+.dot-1{width:16px;height:16px;top:30px;left:152px;opacity:.9}
+.dot-2{width:11px;height:11px;top:150px;right:-6px;background:var(--olive);opacity:.55}
+.dot-3{width:9px;height:9px;top:296px;left:44px;background:var(--numeral)}
+.spark{position:absolute;color:var(--olive);font-size:15px;opacity:.85}
+.spark-1{top:-6px;left:120px;transform:rotate(-14deg)}
+.spark-2{top:120px;right:300px;font-size:12px}
+.spark-3{top:430px;left:300px;font-size:13px;transform:rotate(12deg);color:var(--numeral)}
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .sticker-wall{min-height:560px;max-width:560px}
+  .sc-1{top:0;right:auto;left:8px}
+  .sc-2{top:186px;left:120px}
+  .sc-3{top:372px;left:16px}
+}
+
+/* ============ Toolbar ============ */
+.toolbar{position:sticky;top:72px;z-index:40;background:rgba(247,250,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2);padding:16px 0}
+.toolbar.is-stuck{box-shadow:0 10px 26px rgba(24,34,74,.06)}
+.toolbar-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.xp-seg{display:flex;gap:8px;flex-wrap:wrap}
+.xp-tab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font-size:12.5px;font-weight:700;color:var(--body-2);transition:all .18s;white-space:nowrap}
+.xp-tab i{font-size:13px;color:var(--olive)}
+.xp-tab .xp-tab-n{font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--body);background:rgba(24,34,79,.05);border-radius:999px;padding:1px 7px}
+.xp-tab[aria-selected="true"]{background:var(--olive-bright);border-color:var(--olive-bright);color:#16203F;box-shadow:0 6px 16px rgba(141,177,26,.28)}
+.xp-tab[aria-selected="true"] .xp-tab-n{background:rgba(22,32,63,.12);color:#16203F}
+.search{position:relative;margin-left:auto;display:flex;align-items:center}
+.search i{position:absolute;left:14px;color:var(--body);font-size:14px}
+.search input{width:264px;height:36px;border-radius:999px;border:1px solid var(--line-2);background:#fff;padding:0 40px 0 36px;font:inherit;font-size:12.5px;color:var(--navy);outline:none;transition:border-color .18s,box-shadow .18s}
+.search input:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(141,177,26,.14)}
+.search .xp-kbd{position:absolute;right:12px;font-family:var(--f-mono);font-size:10.5px;color:var(--body);background:var(--bg);border:1px solid var(--line-2);border-radius:5px;padding:1px 6px}
+.xp-count{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--olive-ink);white-space:nowrap}
+.xp-count b{color:var(--navy);font-size:14px}
+.sources{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sources-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--body)}
+.xp-source-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font-size:11.5px;font-weight:700;color:var(--body-2);transition:all .18s;white-space:nowrap}
+.xp-source-chip i{font-size:12px;color:var(--olive)}
+.xp-source-chip .n{font-family:var(--f-mono);font-size:10px;font-weight:700;color:var(--body);background:rgba(24,34,79,.05);border-radius:999px;padding:1px 6px}
+.xp-source-chip:hover{color:var(--navy);border-color:#9aa4bb}
+.xp-source-chip[aria-pressed="true"]{color:var(--olive-ink);border-color:rgba(141,177,14,.55);background:rgba(141,177,14,.10)}
+.xp-source-chip[aria-pressed="true"] .n{background:rgba(141,177,14,.16);color:var(--olive-ink)}
+@media(max-width:820px){.search{margin-left:0;width:100%}.search input{width:100%}}
+
+/* ============ Feed 墙 ============ */
+.feed{padding:44px 0 30px}
+.wall{columns:3;column-gap:24px}
+.xp-card{
+  break-inside:avoid;margin:0 0 24px;background:#fff;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 12px 30px rgba(26,39,77,.06);
+  transition:transform .25s,box-shadow .25s;
+}
+.xp-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(26,39,77,.12)}
+.xp-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#EFF3E8,#F7FAF3);display:block}
+.xp-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.xp-card:hover .xp-media img{transform:scale(1.05)}
+.xp-media.is-empty{display:grid;place-items:center;background-image:radial-gradient(rgba(24,34,79,.10) 1px,transparent 1px);background-size:15px 15px}
+.xp-media.is-empty i{font-size:28px;color:rgba(82,107,145,.5)}
+.xp-card-body{display:flex;flex-direction:column;gap:9px;padding:15px 17px 16px;flex:1}
+.xp-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xp-cat-chip{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:var(--olive-ink);background:var(--pale-2);white-space:nowrap}
+.xp-cat-chip i{font-size:11px}
+.xp-date{font-size:11px;font-weight:600;color:var(--body);white-space:nowrap;font-variant-numeric:tabular-nums}
+.xp-card-body h3{font-size:15px;line-height:1.45;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.xp-card-desc{font-size:12.5px;line-height:1.6;color:var(--body)}
+.xp-card-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+.xp-source-line{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--body)}
+.xp-source-line b{color:var(--navy);font-weight:700}
+.xp-link{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:12.5px;font-weight:700;color:var(--olive-ink)}
+.xp-link i{font-size:13px}
+.xp-more{display:flex;justify-content:center;padding:14px 0 8px}
+.xp-empty{text-align:center;padding:70px 20px;color:var(--body)}
+.xp-empty i{font-size:34px;color:var(--numeral)}
+.xp-empty h3{color:var(--navy);margin-top:14px;font-size:17px}
+.xp-empty p{font-size:13px;margin-top:6px}
+.xp-empty .btn{margin-top:18px}
+@media(max-width:1080px){.wall{columns:2}}
+@media(max-width:680px){.wall{columns:1}}
+
+/* reveal 入场(滚动进视口) */
+.xp-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.xp-reveal.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.xp-reveal{opacity:1;transform:none;transition:none}.xp-card:hover{transform:none}}
+
+/* ============ New to Jetson? ============ */
+.ntj{padding:64px 0 30px}
+.ntj-outer{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:0;background:#fff;border:1px solid var(--line-2);border-radius:24px;overflow:hidden;box-shadow:0 16px 40px rgba(26,39,77,.07)}
+.ntj-panel{background:var(--pale);padding:44px 42px;position:relative}
+.ntj-panel .eyebrow{display:flex;align-items:center;gap:8px}
+.ntj-panel .eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--olive-line)}
+.ntj-panel h2{margin-top:14px;font-size:clamp(26px,2.8vw,36px)}
+.ntj-lead{font-size:14.5px;line-height:1.75;color:var(--body-2);margin-top:14px;max-width:44ch}
+.ntj-lead a{color:var(--olive-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ntj-panel .btn-solid{margin-top:26px}
+.ntj-doodle{padding:30px 26px 0;display:flex;align-items:center;justify-content:center}
+.ntj-doodle svg{width:100%;height:auto}
+.ntj-res{display:flex;flex-direction:column;gap:12px;padding:28px 30px 30px;border-left:1px solid var(--line-2)}
+.ntj-res-head{font-family:var(--f-mono);font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--body);text-transform:uppercase;margin-bottom:2px}
+.ntj-res-row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.ntj-res-row:hover{transform:translateY(-2px);border-color:var(--olive);box-shadow:0 10px 22px rgba(26,39,77,.08)}
+.ntj-res-row > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ntj-res-row b{font-size:13.5px;font-weight:800;color:var(--navy)}
+.ntj-res-row small{font-size:11.5px;color:var(--body)}
+.ntj-res-row .ring{margin-left:auto;width:36px;height:36px;border-color:var(--line-2);border-width:1.5px}
+.ntj-res-row .ring i{font-size:14px}
+.ntj-res-row:hover .ring{border-color:var(--olive)}
+@media(max-width:1080px){.ntj-outer{grid-template-columns:1fr}.ntj-res{border-left:0;border-top:1px solid var(--line-2)}}
+
+/* ============ Share ============ */
+.share{padding:60px 0 20px}
+.share-frame{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;box-shadow:0 16px 40px rgba(26,39,77,.07)}
+.share-copy{padding:46px 48px;position:relative;z-index:2}
+.share-tag{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--olive-ink)}
+.share-tag img{width:24px;height:22px}
+.share-copy h2{margin-top:16px;font-size:clamp(26px,3vw,40px)}
+.share-copy p{margin-top:12px;font-size:14.5px;line-height:1.7;color:var(--body-2);max-width:46ch}
+.share-copy p.sharekit-sub{color:var(--body);font-size:13.5px}
+.share-btns{display:flex;flex-direction:column;gap:12px;margin-top:26px;max-width:280px}
+.share-btns img{width:100%;transition:transform .18s}
+.share-btns a:hover img{transform:translateY(-2px)}
+.share-art{position:relative;width:300px;min-height:260px}
+.share-art .blob{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.9}
+.share-art .group{position:absolute;left:36px;top:44px;width:74%;height:auto;filter:drop-shadow(0 12px 22px rgba(24,34,74,.10))}
+@media(max-width:1080px){.share-frame{grid-template-columns:1fr}.share-art{width:100%;min-height:220px}.share-art .group{left:50%;transform:translateX(-50%);top:20px}}
+
+/* ============ More projects ============ */
+.more{padding:64px 0 26px}
+.more-rows{margin-top:8px}
+.mp-row{display:grid;grid-template-columns:54px auto 1fr 44px;gap:22px;align-items:center;padding:24px 8px;border-bottom:1px solid var(--line-2);transition:background .18s}
+.mp-row:hover{background:rgba(141,177,14,.045)}
+.mp-row:last-child{border-bottom:0}
+.mp-icc{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.icc-g{background:var(--olive)}.icc-b{background:#5B9BD5}.icc-k{background:var(--navy)}.icc-l{background:#2E6DA4}
+.mp-t2{font-size:16px;font-weight:800;letter-spacing:-.015em;color:var(--navy)}
+.mp-d2{font-size:13px;color:var(--body);line-height:1.6;max-width:56ch}
+.mp-row .ring{width:40px;height:40px;border-color:var(--line-2);border-width:1.5px;color:var(--olive-ink)}
+.mp-row:hover .ring{border-color:var(--olive)}
+@media(max-width:900px){.mp-row{grid-template-columns:48px 1fr 40px;gap:16px}.mp-d2{display:none}}
+
+/* ============ Footer ============ */
+.xtut-footer{border-top:1px solid var(--line-2);margin-top:40px;padding:36px 32px;display:flex;align-items:center;gap:24px;color:var(--body);font-size:13px}
+.xtut-footer b{color:var(--navy)}
+.xtut-footer .links{margin-left:auto;display:flex;gap:22px}
+.xtut-footer a:hover{color:var(--olive-ink)}
+</style>
+</head>
+<body>
+<!-- ================= Nav ================= -->
+<header class="nav">
+  <a class="brand" href="/"><i></i>Seeed Jetson</a>
+  <nav class="nav-links">
+    <a href="#">Overview</a><a href="#">Products</a>
+    <a class="active" href="/projects">Projects</a>
+    <a href="/tutorials">Tutorials</a>
+    <a href="#">Industry Cases</a><a href="#">DevTools</a><a href="#">Support</a>
+  </nav>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-pill">COMMUNITY PROJECTS</span>
+        <h1>See what people<br>build with Jetson.</h1>
+        <p class="hero-sub">Curated builds and Seeed blog posts in three tracks — developer demos, industrial edge AI and robotics &amp; physical AI. Every card links to the original source.</p>
+        <div class="hero-btns">
+          <a class="btn btn-solid" href="#explore">Explore projects <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn-ghost" href="/tutorials">Browse wiki guides <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="xpStatBuilds">0</b><span>COMMUNITY BUILDS</span></div>
+          <div><b id="xpStatPosts">0</b><span>BLOG POSTS</span></div>
+          <div><b>3</b><span>TRACKS</span></div>
+        </div>
+      </div>
+
+      <!-- 贴纸墙:三赛道卡,错落独立,无任何连线 -->
+      <div class="sticker-wall" id="xpHeroCats">
+        <span class="wall-dot dot-1"></span><span class="wall-dot dot-2"></span><span class="wall-dot dot-3"></span>
+        <i class="ph ph-sparkle spark spark-1" aria-hidden="true"></i>
+        <i class="ph ph-sparkle spark spark-2" aria-hidden="true"></i>
+        <i class="ph ph-sun-dim spark spark-3" aria-hidden="true"></i>
+
+        <button type="button" class="sticker-card sc-1" data-cat="developer">
+          <span class="tile"><img src="/img/xp-ui/hardware/jetson_board_green_edge.png" alt=""><img class="star" src="/img/tutorials/badge_star.png" alt=""></span>
+          <span class="num">01</span>
+          <h3>For Developer</h3>
+          <p>Hands-on demos, learning tracks and LLM apps for the edge.</p>
+          <span class="foot">
+            <span class="gpill"><b data-xp-count="developer">0</b>&nbsp;STORIES</span>
+            <span class="ring"><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+          </span>
+        </button>
+
+        <button type="button" class="sticker-card sc-2" data-cat="industrial">
+          <span class="tile"><img src="/img/xp-ui/hardware/robotic_arm.png" alt=""><img class="star" src="/img/tutorials/badge_star.png" alt=""></span>
+          <span class="num">02</span>
+          <h3>For Industrial</h3>
+          <p>Inspection, surveillance, retail and rugged edge systems.</p>
+          <span class="foot">
+            <span class="gpill"><b data-xp-count="industrial">0</b>&nbsp;STORIES</span>
+            <span class="ring"><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+          </span>
+        </button>
+
+        <button type="button" class="sticker-card sc-3" data-cat="robotics">
+          <span class="tile"><img src="/img/xp-ui/hardware/robot_rover.png" alt=""><img class="star" src="/img/tutorials/badge_star.png" alt=""></span>
+          <span class="num">03</span>
+          <h3>For Robotics &amp; Physical AI</h3>
+          <p>Robots, drones, AGVs, VLA and sim-to-real in the wild.</p>
+          <span class="foot">
+            <span class="gpill"><b data-xp-count="robotics">0</b>&nbsp;STORIES</span>
+            <span class="ring"><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Toolbar ================= -->
+<div class="xp-sentinel" id="xpSentinel" aria-hidden="true"></div>
+<div class="toolbar" id="xpToolbar">
+  <div class="wrap">
+    <div class="toolbar-top">
+      <div class="xp-seg" id="xpCats" role="tablist" aria-label="Tracks"></div>
+      <label class="search">
+        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+        <input id="xpSearch" type="search" placeholder="Search builds and posts…" autocomplete="off" aria-label="Search">
+        <kbd class="xp-kbd">/</kbd>
+        <button type="button" id="xpSearchClear" aria-label="Clear search" hidden><i class="ph ph-x" aria-hidden="true"></i></button>
+      </label>
+      <p class="xp-count"><b id="xpCount">0</b>&nbsp;<span>stories</span></p>
+    </div>
+    <div class="sources">
+      <span class="sources-label">Source</span>
+      <div class="xp-chipgroup" id="xpSourceChips" role="group" aria-label="Source"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Feed ================= -->
+<section class="feed" id="explore">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Feed</p>
+        <h2>Browse the feed</h2>
+      </div>
+      <span class="mono-tag">261 STORIES</span>
+    </div>
+    <div id="xpWall" class="wall"></div>
+    <div class="xp-more" id="xpMoreWrap" hidden>
+      <button type="button" class="btn btn-ghost" id="xpMore">Load more stories</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= New to Jetson? ================= -->
+<section class="ntj">
+  <div class="wrap">
+    <div class="ntj-outer">
+      <div class="ntj-panel">
+        <p class="eyebrow">Community</p>
+        <h2>New to Jetson?</h2>
+        <p class="ntj-lead">Start your edge AI journey with step-by-step guides on
+          <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">GitHub</a>,
+          or browse the <a href="/tutorials#wiki">wiki</a>.</p>
+        <a class="btn btn-solid" href="/tutorials">Explore Learning Resources <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="ntj-doodle" aria-hidden="true">
+        <svg viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 210 C120 160 200 150 290 180 C360 205 400 175 425 130" stroke="#8EB403" stroke-width="10" stroke-linecap="round"/>
+          <path d="M40 250 C110 205 210 200 300 235 C360 258 400 230 432 190" stroke="#BCE192" stroke-width="10" stroke-linecap="round"/>
+          <path d="M120 80 C170 55 230 52 280 70 C330 88 360 60 385 40" stroke="#8EB403" stroke-width="9" stroke-linecap="round"/>
+          <path d="M60 100 C90 85 130 88 155 105 C180 122 210 118 235 96" stroke="#BCE192" stroke-width="8" stroke-linecap="round"/>
+          <path d="M70 60 C100 90 130 120 150 165 C165 200 155 235 130 268 C120 285 128 293 142 296" stroke="#8EB403" stroke-width="9" stroke-linecap="round"/>
+          <rect x="120" y="120" width="180" height="86" rx="20" fill="#1B2147"/>
+          <path d="M150 122 C170 190 220 230 290 205" stroke="#96B61A" stroke-width="12" stroke-linecap="round"/>
+          <rect x="180" y="205" width="205" height="62" rx="18" fill="#E5EECE"/>
+          <path d="M340 225 C380 215 408 235 424 268" stroke="#8EB403" stroke-width="11" stroke-linecap="round"/>
+          <text x="332" y="112" font-family="ui-monospace,monospace" font-size="30" font-weight="800" fill="#96B61A" opacity=".85">01</text>
+          <text x="292" y="252" font-family="ui-monospace,monospace" font-size="30" font-weight="800" fill="#77931F" opacity=".9">02</text>
+          <text x="352" y="286" font-family="ui-monospace,monospace" font-size="30" font-weight="800" fill="#77931F" opacity=".9">03</text>
+        </svg>
+      </div>
+      <aside class="ntj-res">
+        <div class="ntj-res-head">Learning resources</div>
+        <a class="ntj-res-row" href="https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners" target="_blank" rel="noopener noreferrer">
+          <div><b>reComputer for Beginners</b><small>从第一次开机到跑通 AI Demo</small></div>
+          <span class="ring"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="ntj-res-row" href="https://github.com/Seeed-Projects/mobile-robot-full-stack-course" target="_blank" rel="noopener noreferrer">
+          <div><b>Mobile Robot Full-Stack</b><small>ROS 2 · 多相机 · SLAM · 导航</small></div>
+          <span class="ring"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="ntj-res-row" href="/tutorials#wiki">
+          <div><b>Seeed Wiki</b><small>全部 Jetson 指南 · 持续维护</small></div>
+          <span class="ring"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Share ================= -->
+<section class="share">
+  <div class="wrap">
+    <div class="share-frame">
+      <div class="share-copy">
+        <div class="share-tag"><img src="/img/sharekit/图标/S-15-tag-diamond.png" alt="">Community</div>
+        <h2>Share your project.</h2>
+        <p>Made something cool with Seeed? We'd love to see it.</p>
+        <p class="sharekit-sub">Share your build, exchange ideas, and inspire the next generation.</p>
+        <div class="share-btns">
+          <a href="https://discord.gg/etG7YrAaz" target="_blank" rel="noopener noreferrer"><img class="sharekit-btn" src="/img/sharekit/组件/S-17-discord-button.png" alt="Share on Discord"></a>
+          <a href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer"><img class="sharekit-btn" src="/img/sharekit/组件/S-18-github-button.png" alt="Contribute on GitHub"></a>
+        </div>
+      </div>
+      <div class="share-art" aria-hidden="true">
+        <img class="blob" src="/img/sharekit/背景/S-19-green-blob.png" alt="">
+        <img class="group" src="/img/sharekit/插画/S-10-megaphone-group.png" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= More projects ================= -->
+<section class="more">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">More</p>
+        <h2>More projects</h2>
+      </div>
+      <span class="mono-tag">04 LINKS</span>
+    </div>
+    <div class="more-rows">
+      <a class="mp-row" href="https://www.seeedstudio.com/blog/tag/nvidia-jetson/" target="_blank" rel="noopener noreferrer">
+        <span class="mp-icc icc-g"><i class="ph ph-newspaper" aria-hidden="true"></i></span>
+        <div><div class="mp-t2">Seeed Jetson Blog</div><div class="mp-d2">Stories, tutorials and updates from the edge AI world.</div></div>
+        <span class="ring"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="mp-row" href="https://www.jetson-ai-lab.com/projects/" target="_blank" rel="noopener noreferrer">
+        <span class="mp-icc icc-b"><i class="ph ph-lightbulb" aria-hidden="true"></i></span>
+        <div><div class="mp-t2">NVIDIA Jetson AI Lab</div><div class="mp-d2">Explore AI projects, demos and technical deep dives.</div></div>
+        <span class="ring"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="mp-row" href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">
+        <span class="mp-icc icc-k"><i class="ph ph-github-logo" aria-hidden="true"></i></span>
+        <div><div class="mp-t2">Seeed Projects on GitHub</div><div class="mp-d2">Open-source libraries and tools for makers.</div></div>
+        <span class="ring"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="mp-row" href="https://www.linkedin.com/company/seeedstudio/" target="_blank" rel="noopener noreferrer">
+        <span class="mp-icc icc-l"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></span>
+        <div><div class="mp-t2">LinkedIn</div><div class="mp-d2">Project updates, community news and career opportunities.</div></div>
+        <span class="ring"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="xtut-footer">
+  <b>Seeed Jetson</b><span>Community-built resources for NVIDIA Jetson edge AI.</span>
+  <div class="links"><a href="#">Overview</a><a href="#">GitHub</a><a href="#">Support</a></div>
+</footer>
+
+<script src="/blog-data.js"></script>
+<script src="/projects-data.js"></script>
+<script>
+(function () {
+'use strict';
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
+'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const iso = (value) => {
+if (!value) return '';
+if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+const d = new Date(value);
+if (isNaN(d)) return '';
+return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const fmtDate = (value) => {
+if (!value) return '';
+const d = new Date(value + 'T00:00:00');
+return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
+const ms = (value) => (value ? new Date(value + 'T00:00:00').getTime() : 0);
+
+/* ---------------------------------------------------------------
+ Category classifier — keyword scoring over title/desc/tags.
+ Canonical tags carry a strong signal; tier-1 keywords (robotics /
+ industrial) outweigh generic developer terms so a tagged robot
+ project is not demoted by "llm/voice/demo". Default: developer.
+ --------------------------------------------------------------- */
+const TAG_SIG = {
+'Robotics': 'robotics', 'Physical AI': 'robotics', 'Simulation': 'robotics',
+'Industrial': 'industrial',
+'Getting Started': 'developer', 'Education': 'developer',
+'LLM & Agents': 'developer', 'Speech': 'developer'
+};
+const T1 = {
+robotics: [
+  /\brobotics?\b/i, /robot /i, /\buav\b/i, /\bagv\b/i, /\bamr\b/i, /autonomous/i,
+  /\bgmsl\b/i, /\bvla\b/i, /\bmanipulat/i, /\bgrasp/i, /\bdrone/i, /\bquadruped/i,
+  /\blegged/i, /humanoid/i, /locomotion/i, /\bisaac\b/i, /\blerobot\b/i, /\bros\b/i,
+  /\bslam\b/i, /navigation/i, /\bnav ?stack/i, /microduck/i, /\bso-?101\b/i,
+  /\barm101\b/i, /\bgr00t/i, /mujoco/i, /waypoint/i, /gripper/i, /end[- ]?effector/i,
+  /unmanned/i, /digital twin/i, /bipedal/i, /sim-to-real/i, /sim to real/i,
+  /robot (learning|arm|dog|brain)/i, /mobile (robot|manipulator)/i, /open ?manipulator/i,
+  /gazebo/i, /act imitation/i, /\brebot/i, /\bjetbot\b/i, /\bjetracer\b/i, /r2g2/i,
+  /motion (planning|control)/i
+],
+industrial: [
+  /\bindustrial\b/i, /factor/i, /manufactur/i, /inspect/i, /surveillance/i, /\brugged/i,
+  /smart ?(city|factory|building|retail|agriculture)/i, /vending/i, /traffic/i,
+  /machine vision/i, /quality (control|check)/i, /defect/i, /asset tracking/i,
+  /warehouse/i, /logistic/i, /retail/i, /kiosk/i, /access control/i, /analytics/i,
+  /predictive maintenance/i, /condition monitoring/i, /\bipc\b/i, /panel ?pc/i,
+  /edge ?box/i, /\bpoe\b/i, /onvif/i, /field (deploy|device|proven)/i, /smart camera/i,
+  /digital signage/i, /number plate/i, /license plate/i, /ip6\d/i, /metal housing/i,
+  /conveyor/i, /opc ?ua/i, /modbus/i
+]
+};
+const DEV_TERMS = [
+/learning/i, /hands-?on/i, /getting started/i, /education/i, /\bcourse\b/i, /\bdemo/i,
+/starter/i, /beginner/i, /\bintro/i, /tutorial/i, /workshop/i, /hello ?ai/i,
+/jetson-inference/i, /jetson ai lab/i, /\bllm\b/i, /chatbot/i, /voice/i, /\briva\b/i,
+/stable diffusion/i, /image generation/i, /\brag\b/i, /agentic/i, /docker/i,
+/quickstart/i, /setup/i, /install/i, /python/i, /\bapi\b/i, /\bvlm\b/i,
+/text ?generation/i, /generative/i, /yolo/i, /classification/i, /object detection/i,
+/segment/i, /ai demo/i, /codec/i, /easy ?edge ai/i, /run ai/i, /ecosystem/i,
+/release/i, /announce/i, /meet the/i, /benchmark/i, /performance/i
+];
+function classify(item) {
+const tags = item.tags || item.topics || [];
+const hay = [
+  item.title, item.desc, tags.join(' '),
+  (item.devices || item.device || []).join(' ')
+].join(' ').toLowerCase();
+const score = { robotics: 0, industrial: 0, developer: 0 };
+tags.forEach((t) => {
+  const sig = TAG_SIG[t];
+  if (sig) score[sig] += 100;
+});
+const hit = (list, weight, key) => list.forEach((re) => { if (re.test(hay)) score[key] += weight; });
+hit(T1.robotics, 5, 'robotics');
+hit(T1.industrial, 4, 'industrial');
+hit(DEV_TERMS, 1, 'developer');
+let best = 'developer';
+['robotics', 'industrial', 'developer'].forEach((k) => { if (score[k] > score[best]) best = k; });
+return best;
+}
+
+/* ---------------------------------------------------------------
+ Data
+ --------------------------------------------------------------- */
+const blog = Array.isArray(window.BLOG_ARTICLES) ? window.BLOG_ARTICLES : [];
+// Only Seeed/NVIDIA-published channels belong in this board: Seeed blog,
+// LinkedIn, X, NVIDIA Jetson AI Lab, Seeed content and GitHub. Community-
+// hosted posts (Hackster, YouTube) and wiki tutorials (→ /tutorials) are
+// out.
+const ALLOWED_SOURCES = ['Blog', 'GitHub', 'Course', 'LinkedIn', 'X', 'Twitter', 'AI Lab', 'Jetson AI Lab', 'NVIDIA', 'Seeed', 'Seeed Studio'];
+const community = (typeof REAL_PROJECTS !== 'undefined' && Array.isArray(REAL_PROJECTS))
+? REAL_PROJECTS.filter((p) => ALLOWED_SOURCES.indexOf(p.source) !== -1)
+: [];
+
+const items = [
+...blog.map((a) => ({
+  id: 'post:' + (a.slug || a.url),
+  kind: 'blog',
+  title: a.title,
+  desc: a.desc,
+  url: a.url,
+  cover: a.cover,
+  date: iso(a.date),
+  author: a.author || 'Seeed Studio',
+  source: 'Blog',
+  tags: a.topics || [],
+  devices: a.devices || []
+})),
+...community.map((p) => ({
+  id: 'build:' + p.url,
+  kind: 'build',
+  title: p.title,
+  desc: p.desc,
+  url: p.url,
+  cover: p.img,
+  date: iso(p.date),
+  author: p.author,
+  source: p.source || 'Community',
+  tags: p.tags || [],
+  devices: p.device || []
+}))
+].sort((a, b) => ms(b.date) - ms(a.date));
+
+items.forEach((item) => { item.cat = classify(item); });
+const itemCats = { developer: [], industrial: [], robotics: [] };
+items.forEach((item) => itemCats[item.cat].push(item));
+
+const CATS = { developer: 'For Developer', industrial: 'For Industrial', robotics: 'For Robotics & Physical AI' };
+const CAT_CLASS = { developer: 'dev', industrial: 'ind', robotics: 'rob' };
+const CAT_ICON = { developer: 'ph-code', industrial: 'ph-factory', robotics: 'ph-robot' };
+// chips only for sources that actually exist in the filtered board
+const SRCS = ALLOWED_SOURCES.filter((s) => items.some((i) => i.source === s));
+const SRCS_ICON = {
+Blog: 'ph-pen-nib', GitHub: 'ph-github-logo', Course: 'ph-graduation-cap',
+LinkedIn: 'ph-linkedin-logo', X: 'ph-x-logo', Twitter: 'ph-x-logo',
+'AI Lab': 'ph-lightbulb', 'Jetson AI Lab': 'ph-lightbulb',
+NVIDIA: 'ph-cpu', Seeed: 'ph-leaf', 'Seeed Studio': 'ph-leaf'
+};
+
+const state = { cat: 'developer', source: 'all', q: '', limit: 24 };
+
+/* ---------------------------------------------------------------
+ Hero numbers
+ --------------------------------------------------------------- */
+const statBuilds = $('#xpStatBuilds');
+if (statBuilds) statBuilds.textContent = String(community.length);
+const statPosts = $('#xpStatPosts');
+if (statPosts) statPosts.textContent = String(blog.length);
+// NOTE: attribute deliberately NOT named data-count — site-wide
+// effects.js animates every [data-count] element as a number counter.
+document.querySelectorAll('#xpHeroCats [data-xp-count]').forEach((el) => {
+el.textContent = String(itemCats[el.dataset.xpCount] ? itemCats[el.dataset.xpCount].length : 0);
+});
+
+/* ---------------------------------------------------------------
+ Tabs + source chips
+ --------------------------------------------------------------- */
+function renderCats() {
+const wrap = $('#xpCats');
+if (!wrap) return;
+const order = ['developer', 'industrial', 'robotics'];
+wrap.innerHTML = order.map((key) => `
+  <button type="button" class="xp-tab"
+    role="tab" aria-selected="${state.cat === key}"
+    data-cat="${key}" aria-controls="xpWall">
+    <i class="ph ${CAT_ICON[key]}" aria-hidden="true"></i>
+    <span>${esc(CATS[key])}</span>
+    <b class="xp-tab-n">${itemCats[key].length}</b>
+  </button>`).join('');
+wrap.querySelectorAll('.xp-tab').forEach((btn) => {
+  btn.addEventListener('click', () => setCat(btn.dataset.cat));
+});
+if (window.applyI18nTo) window.applyI18nTo(wrap);
+}
+
+function renderSourceChips() {
+const wrap = $('#xpSourceChips');
+if (!wrap) return;
+const countOf = (src) => items.filter((i) => i.source === src).length;
+const chips = [
+  `<button type="button" class="xp-source-chip" data-source="all" aria-pressed="${state.source === 'all'}">
+    <i class="ph ph-squares-four" aria-hidden="true"></i><span>All</span><span class="n">${items.length}</span></button>`
+].concat(SRCS.map((src) => `
+  <button type="button" class="xp-source-chip" data-source="${esc(src)}" aria-pressed="${state.source === src}">
+    <i class="ph ${SRCS_ICON[src]}" aria-hidden="true"></i><span>${esc(src)}</span><span class="n">${countOf(src)}</span></button>`));
+wrap.innerHTML = chips.join('');
+wrap.querySelectorAll('.xp-source-chip').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.source = btn.dataset.source;
+    state.limit = 24;
+    renderChips();
+    render();
+    writeUrl();
+  });
+});
+if (window.applyI18nTo) window.applyI18nTo(wrap);
+}
+
+const renderChips = () => { renderCats(); renderSourceChips(); };
+
+function setCat(cat) {
+if (!CATS[cat]) return;
+state.cat = cat;
+state.limit = 24;
+renderCats();
+render();
+writeUrl();
+}
+
+document.addEventListener('click', (event) => {
+const catCard = event.target.closest('#xpHeroCats [data-cat]');
+if (catCard) {
+  const target = $('#explore');
+  if (target) target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+  setCat(catCard.dataset.cat);
+}
+});
+
+/* ---------------------------------------------------------------
+ Filtering
+ --------------------------------------------------------------- */
+function filtered() {
+const q = state.q.trim().toLowerCase();
+return items.filter((item) => {
+  if (item.cat !== state.cat) return false;
+  if (state.source !== 'all' && item.source !== state.source) return false;
+  if (q) {
+    const hay = (item.title + ' ' + item.desc + ' ' + item.tags.join(' ') + ' ' + item.author).toLowerCase();
+    if (hay.indexOf(q) === -1) return false;
+  }
+  return true;
+});
+}
+
+/* ---------------------------------------------------------------
+ Cards
+ --------------------------------------------------------------- */
+function catChip(item) {
+return `<span class="xp-cat-chip ${CAT_CLASS[item.cat]}"><i class="ph ${CAT_ICON[item.cat]}" aria-hidden="true"></i>${esc(CATS[item.cat]).replace(/^For /, '')}</span>`;
+}
+function metaBits(item) {
+return [fmtDate(item.date)].filter(Boolean).join('');
+}
+
+function card(item, index) {
+const media = item.cover
+  ? `<a class="xp-media" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${esc(item.cover)}" alt="" width="800" height="500" loading="lazy" decoding="async"></a>`
+  : `<div class="xp-media is-empty"><i class="ph ph-cube" aria-hidden="true"></i></div>`;
+const cta = item.kind === 'blog' ? 'Open post' : 'Open project';
+const byLine = item.author ? `by <b>${esc(item.author)}</b>` : '';
+return `
+  <article class="xp-card xp-reveal" data-id="${esc(item.id)}" style="transition-delay:${(index % 6) * 45}ms">
+    ${media}
+    <div class="xp-card-body">
+      <div class="xp-card-top">${catChip(item)}<span class="xp-date">${esc(metaBits(item))}</span></div>
+      <h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
+      <p class="xp-card-desc">${esc(item.desc)}</p>
+      <div class="xp-card-foot">
+        <span class="xp-source-line"><i class="ph ${SRCS_ICON[item.source] || 'ph-link'}" aria-hidden="true"></i>${byLine}</span>
+        <a class="xp-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${cta} <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function emptyState() {
+return `<div class="xp-empty xp-reveal">
+  <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+  <h3>Nothing matches that filter.</h3>
+  <p>Try another category or clear the search.</p>
+  <button type="button" class="x-btn x-btn-ghost" id="xpClear">Clear filters</button>
+</div>`;
+}
+
+/* ---------------------------------------------------------------
+ Render
+ --------------------------------------------------------------- */
+const wall = $('#xpWall');
+const moreWrap = $('#xpMoreWrap');
+const moreBtn = $('#xpMore');
+const countEl = $('#xpCount');
+
+let revealer = null;
+if ('IntersectionObserver' in window && !reducedMotion()) {
+revealer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-in');
+    revealer.unobserve(entry.target);
+  });
+}, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+}
+
+function reveal(root) {
+const nodes = root.querySelectorAll('.xp-reveal:not(.is-in)');
+nodes.forEach((node) => {
+  if (!revealer) { node.classList.add('is-in'); return; }
+  revealer.observe(node);
+});
+}
+
+function imageFallbacks(root) {
+root.querySelectorAll('img').forEach((img) => {
+  if (img.dataset.guard) return;
+  img.dataset.guard = '1';
+  img.addEventListener('error', () => {
+    const media = img.closest('.xp-media');
+    if (media) { media.classList.add('is-empty'); img.remove(); }
+  });
+});
+}
+
+function writeUrl() {
+const url = new URL(location.href);
+const set = (key, value, keep) => {
+  if (!keep || value === 'all' || value === '') url.searchParams.delete(key);
+  else url.searchParams.set(key, value);
+};
+set('cat', state.cat, state.cat !== 'developer');
+set('source', state.source, state.source !== 'all');
+set('q', state.q.trim(), state.q.trim() !== '');
+history.replaceState(history.state, '', url);
+}
+
+function render() {
+const list = filtered();
+if (countEl) countEl.textContent = String(list.length);
+wall.innerHTML = list.length ? list.slice(0, state.limit).map(card).join('') : emptyState();
+const more = list.length > state.limit;
+moreWrap.hidden = !more;
+if (more && moreBtn) moreBtn.textContent = 'Load more stories';
+imageFallbacks(wall);
+reveal(wall);
+if (window.applyI18nTo) {
+  window.applyI18nTo(wall);
+  window.applyI18nTo(moreWrap);
+}
+}
+
+document.addEventListener('click', (event) => {
+if (event.target.closest('#xpClear')) {
+  state.source = 'all';
+  state.q = '';
+  state.limit = 24;
+  const search = $('#xpSearch');
+  if (search) search.value = '';
+  renderChips();
+  render();
+  writeUrl();
+  return;
+}
+if (event.target.closest('#xpMore')) {
+  state.limit += 18;
+  render();
+}
+});
+
+/* ---------------------------------------------------------------
+ Search + sticky toolbar
+ --------------------------------------------------------------- */
+const search = $('#xpSearch');
+const searchClear = $('#xpSearchClear');
+// The phone toolbar has one row; the verbose prompt does not fit there.
+const narrow = window.matchMedia('(max-width: 700px)');
+const setSearchPlaceholder = () => {
+const label = narrow.matches ? 'Search…' : 'Search builds and posts…';
+search.placeholder = window.i18nT ? window.i18nT(label) : label;
+};
+setSearchPlaceholder();
+if (narrow.addEventListener) narrow.addEventListener('change', setSearchPlaceholder);
+let searchTimer = 0;
+const syncSearchClear = () => { if (searchClear) searchClear.hidden = search.value === ''; };
+syncSearchClear();
+search.addEventListener('input', () => {
+syncSearchClear();
+clearTimeout(searchTimer);
+searchTimer = setTimeout(() => {
+  state.q = search.value;
+  state.limit = 24;
+  render();
+  writeUrl();
+}, 120);
+});
+if (searchClear) searchClear.addEventListener('click', () => {
+search.value = '';
+state.q = '';
+state.limit = 24;
+syncSearchClear();
+render();
+writeUrl();
+search.focus();
+});
+document.addEventListener('keydown', (event) => {
+if ((event.key === '/' || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')) && document.activeElement !== search) {
+  event.preventDefault();
+  search.focus();
+  search.select();
+}
+if (event.key === 'Escape' && document.activeElement === search && search.value) {
+  search.value = '';
+  state.q = '';
+  state.limit = 24;
+  syncSearchClear();
+  render();
+  writeUrl();
+}
+});
+
+const sentinel = $('#xpSentinel');
+const toolbar = $('#xpToolbar');
+if ('IntersectionObserver' in window && sentinel && toolbar) {
+new IntersectionObserver(([entry]) => {
+  toolbar.classList.toggle('is-stuck', !entry.isIntersecting);
+}, { threshold: 0 }).observe(sentinel);
+}
+
+/* ---------------------------------------------------------------
+ Language switch repaints dynamic content
+ --------------------------------------------------------------- */
+document.addEventListener('jetson:langchange', () => {
+setSearchPlaceholder();
+renderChips();
+render();
+});
+
+/* ---------------------------------------------------------------
+ Boot
+ --------------------------------------------------------------- */
+(function readUrlState() {
+const url = new URL(location.href);
+const cat = url.searchParams.get('cat');
+if (cat && CATS[cat]) state.cat = cat;
+const source = url.searchParams.get('source');
+if (source && SRCS.indexOf(source) !== -1) state.source = source;
+state.q = url.searchParams.get('q') || '';
+if (state.q) { search.value = state.q; syncSearchClear(); }
+})();
+
+window.addEventListener('popstate', () => {
+const url = new URL(location.href);
+const cat = url.searchParams.get('cat');
+const source = url.searchParams.get('source');
+const q = url.searchParams.get('q') || '';
+state.cat = cat && CATS[cat] ? cat : 'developer';
+state.source = source && SRCS.indexOf(source) !== -1 ? source : 'all';
+state.q = q;
+state.limit = 24;
+search.value = q;
+syncSearchClear();
+renderChips();
+render();
+});
+
+renderChips();
+render();
+})();
+</script>
+</body>
+</html>

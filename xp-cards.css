@@ -1,0 +1,203 @@
+/* ============================================================================
+   xp-cards.css — 共享卡片组件（/projects 的 xp-card 语言，2026-12-09 抽取）
+   供 /projects 与 /tutorials（wiki guides 卡）等页面复用。
+   依赖：页面 html 需带 xp-projects 类（--xp-* 变量定义于 site-tokens.css 兼容层）。
+   ========================================================================== */
+.xp-wall {
+  column-count: 3;
+  column-gap: 20px;
+}
+
+.xp-card {
+  display: flex;
+  flex-direction: column;
+  break-inside: avoid;
+  margin: 0 0 20px;
+  background: var(--xp-card);
+  border: 1px solid var(--xp-border);
+  border-radius: var(--xp-radius);
+  overflow: hidden;
+  box-shadow: var(--xp-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.xp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--xp-shadow-hover);
+  border-color: color-mix(in srgb, var(--xp-btn) 45%, var(--xp-border));
+}
+
+.xp-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, #eef2f7, #f4f7f4);
+}
+.xp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.xp-card:hover .xp-media img { transform: scale(1.05); }
+.xp-media.is-empty {
+  display: grid;
+  place-items: center;
+  background-image: radial-gradient(rgba(24, 34, 79, 0.1) 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.xp-media.is-empty i {
+  font-size: 30px;
+  color: rgba(82, 107, 145, 0.45);
+  background: var(--xp-card);
+  border: 1px solid var(--xp-border);
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+}
+
+.xp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 16px 18px 16px;
+}
+
+.xp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.xp-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  min-width: 0;
+}
+.xp-cat-chip i { font-size: 12px; }
+.xp-cat-chip.dev {
+  color: var(--xp-dev);
+  background: color-mix(in srgb, var(--xp-dev) 9%, transparent);
+  border-color: color-mix(in srgb, var(--xp-dev) 30%, transparent);
+}
+.xp-cat-chip.ind {
+  color: var(--xp-ind);
+  background: color-mix(in srgb, var(--xp-ind) 9%, transparent);
+  border-color: color-mix(in srgb, var(--xp-ind) 30%, transparent);
+}
+.xp-cat-chip.rob {
+  color: var(--xp-rob-ink);
+  background: color-mix(in srgb, var(--xp-rob) 12%, transparent);
+  border-color: color-mix(in srgb, var(--xp-rob) 40%, transparent);
+}
+/* 通用中性分类章（教程/blog 等非三受众分类） */
+.xp-cat-chip.generic {
+  color: var(--xp-green-ink);
+  background: var(--xp-soft);
+  border-color: color-mix(in srgb, var(--xp-btn) 30%, transparent);
+}
+
+.xp-date {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--xp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+  color: var(--xp-ink);
+}
+.xp-card h3 a {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+}
+.xp-card h3 a:hover { color: var(--xp-btn-hover); }
+
+.xp-card-desc {
+  margin: 0;
+  color: var(--xp-body);
+  font-size: 13.5px;
+  line-height: 1.62;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.xp-source-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--xp-muted);
+}
+.xp-source-line i { font-size: 13px; }
+.xp-source-line b {
+  color: var(--xp-body);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--xp-border);
+}
+
+.xp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--xp-green-ink);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+.xp-link:hover { gap: 9px; color: var(--xp-btn-hover); }
+.xp-link i { font-size: 13px; }
+
+/* ---- reveal ---- */
+.xp-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.xp-reveal.is-in { opacity: 1; transform: none; }
+/* ---- responsive masonry ---- */
+@media (max-width: 1100px) {
+  .xp-wall { column-count: 2; }
+}
+@media (max-width: 680px) {
+  .xp-wall { column-count: 1; }
+}

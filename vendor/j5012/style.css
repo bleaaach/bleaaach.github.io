@@ -1,0 +1,197 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --text: #102b2c;
+  --muted: #49615b;
+  --green: #3e650e;
+  --line: #c7d4ca;
+  --surface: #f3f6f2;
+  --header: #fff;
+  --faint: #dfe8df;
+  --chip: #d4e0d5;
+  --wash: #fff9;
+  --leader: #648e65;
+  --action: #143d34;
+  --action-text: #fff;
+  --preference-hover: #e9f1df;
+  font: 15px/1.5 system-ui, "Noto Sans CJK SC", sans-serif;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --text: #e9f1eb;
+  --muted: #b8c8bd;
+  --green: #b8db76;
+  --line: #3f514a;
+  --surface: #11191a;
+  --header: #000;
+  --faint: #2d3c37;
+  --chip: #41534a;
+  --wash: #37514970;
+  --leader: #8bb49b;
+  --action: #b8db76;
+  --action-text: #162614;
+  --preference-hover: #263b30;
+}
+body { margin: 0; color: var(--text); background: var(--surface); }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 64px; padding: 14px max(5vw, 22px);
+  gap: 18px; background: var(--header); border-bottom: 1px solid var(--faint);
+}
+header img { display: block; height: 17px; width: auto; }
+.brand img:nth-child(2), [data-theme=dark] .brand img:first-child { display: none; }
+[data-theme=dark] .brand img:nth-child(2) { display: block; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.preferences { display: flex; gap: 6px; font-size: 13px; }
+.preferences button {
+  border: 1px solid var(--chip); border-radius: 6px; background: transparent;
+  color: var(--text); min-height: 36px; padding: 5px 9px; white-space: nowrap;
+}
+.preferences button:hover { background: var(--preference-hover); }
+#theme { min-width: 52px; }
+#language { min-width: 64px; }
+main { width: min(1480px, 90%); margin: auto; }
+.heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; padding-top: 26px; }
+.heading p { margin: 0; color: var(--muted); font-weight: 650; }
+h1 { font-size: clamp(48px, 6vw, 82px); line-height: .98; margin: 4px 0 0; letter-spacing: -.075em; }
+.controls { display: flex; align-items: center; gap: 10px; }
+#shape { color: var(--muted); font-size: 12px; }
+#switch { border: 0; background: var(--action); color: var(--action-text); white-space: nowrap; padding: 9px 16px; border-radius: 7px; font-weight: 650; }
+#switch:disabled { opacity: .55; }
+.composition { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(306px, 34%); gap: 22px; align-items: center; }
+#stage { position: relative; height: clamp(530px, 73vh, 820px); }
+#viewport, #viewport canvas, #leaders, #layers { position: absolute; inset: 0; width: 100%; height: 100%; }
+#viewport canvas { display: block; touch-action: none; }
+#viewport { background: radial-gradient(ellipse, var(--wash), transparent 68%); }
+#leaders, #layers { pointer-events: none; }
+#leaders { z-index: 1; overflow: visible; }
+#leaders path { stroke: var(--leader); stroke-width: 1.1; fill: none; }
+#leaders circle { fill: var(--leader); }
+#layers span { position: absolute; left: 0; transform: translateY(-50%); color: var(--muted); font-size: 12px; font-weight: 650; max-width: 8em; }
+#message { position: absolute; inset: 45% 12% auto; text-align: center; color: var(--muted); }
+[hidden] { display: none !important; }
+aside { position: relative; z-index: 2; display: grid; gap: clamp(26px, 5vh, 55px); padding: 28px 0; }
+.overview-section { border-top: 1px solid var(--line); padding-top: 12px; }
+h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.model-name { margin: 3px 0 13px; color: var(--muted); font-size: 13px; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 0; }
+.specs div { border-bottom: 1px solid var(--faint); padding: 7px 0; min-width: 0; }
+dt { color: var(--muted); font-size: 12px; }
+dd { margin: 1px 0 0; font-size: 14px; font-weight: 650; }
+.specs div:nth-child(-n+2) dd { color: var(--green); font-size: 20px; }
+.interfaces { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 0; list-style: none; }
+.interfaces li { padding: 3px 8px; border: 1px solid var(--chip); border-radius: 4px; font-size: 12px; }
+.source { justify-self: start; color: var(--green); font-size: 12px; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  header img { height: 14px; }
+  main { width: 92%; }
+  .heading { padding-top: 20px; }
+  .controls { flex-direction: column-reverse; align-items: end; gap: 4px; }
+  .composition { display: block; }
+  #stage { height: clamp(420px, 66svh, 560px); }
+  #layers span { max-width: 6em; font-size: 10px; }
+  aside { padding: 0 0 24px; gap: 22px; }
+  h2 { font-size: 19px; }
+}
+
+/* Glass controls use a tinted surface and a specular highlight over the page. */
+:root {
+  --glass-top: #ffffffea;
+  --glass-base: #e3eee8b0;
+  --glass-edge: #779e8a65;
+  --glass-highlight: #fff;
+  --glass-shadow: #263d3224;
+}
+[data-theme=dark] {
+  --glass-top: #516d61af;
+  --glass-base: #263a32bd;
+  --glass-edge: #afceab59;
+  --glass-highlight: #edffe354;
+  --glass-shadow: #02070675;
+}
+.glass, .preferences button {
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  color: var(--text);
+  background: radial-gradient(ellipse at 39% -12%, var(--glass-highlight), transparent 68%),
+    linear-gradient(155deg, var(--glass-top), var(--glass-base));
+  box-shadow: inset 0 1px 1px var(--glass-highlight), 0 3px 9px var(--glass-shadow);
+  backdrop-filter: blur(14px) saturate(150%);
+  font-weight: 650;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+#switch {
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  color: var(--text);
+  background: radial-gradient(ellipse at 34% -9%, var(--glass-highlight), transparent 70%),
+    linear-gradient(150deg, var(--glass-top), var(--glass-base));
+}
+.glass:hover, .preferences button:hover {
+  background: linear-gradient(155deg,var(--glass-top),var(--glass-base));
+  box-shadow: inset 0 1px 2px var(--glass-highlight), 0 5px 13px var(--glass-shadow);
+  transform: translateY(-1px);
+}
+.glass:active, .preferences button:active { transform: translateY(1px); }
+.glass:disabled { opacity: .55; cursor: wait; }
+.links { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+#selector { padding:7px 12px; text-decoration:none; font-size:13px; }
+@media (prefers-reduced-motion: reduce) {
+  .glass, .preferences button { transition: none; }
+}
+
+/* --- embed mode: the compare page mounts this page as Fig. 1 (/vendor/j5012/index.html?embed=1) --- */
+/* The figure supplies its own paper background, so the page chrome is dropped and the
+   original composition (labels left, model centre, spec panels right) fills the frame.
+   Type comes from the site's own Inter files so the frame makes no third-party requests. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/Inter-400.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Inter-500.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600 900; font-display: swap; src: url('/fonts/Inter-600.woff2') format('woff2'); }
+html.embed, html.embed body { background: transparent; }
+html.embed body { overflow: hidden; font-family: Inter, system-ui, "Noto Sans CJK SC", sans-serif; }
+html.embed header, html.embed .heading { display: none; }
+html.embed main { width: 100%; height: 100vh; padding: 0 28px; display: grid; }
+html.embed .composition { height: 100%; grid-template-columns: minmax(0,1fr) minmax(266px, 30%); gap: 24px; }
+html.embed #stage { height: 100%; }
+html.embed aside { gap: clamp(20px, 4vh, 42px); padding: 0; }
+html.embed .model-name { margin: 2px 0 10px; font-size: 12px; }
+html.embed .specs div { padding: 6px 0; }
+html.embed dt { font-size: 11px; }
+html.embed dd { font-size: 13px; }
+html.embed .specs div:nth-child(-n+2) dd { font-size: 18px; }
+html.embed .interfaces { gap: 5px; margin-top: 8px; }
+html.embed .interfaces li { padding: 2px 7px; font-size: 11px; }
+html.embed .links { gap: 10px; }
+html.embed #selector { padding: 6px 11px; font-size: 12px; }
+html.embed .source { font-size: 11px; }
+
+/* Assembled / exploded chips replace the standalone heading controls, in the empty
+   top-right corner of the stage. They stay out of the way of labels and spec panels. */
+.seg { display: none; }
+html.embed .seg {
+  position: absolute; top: 10px; right: 0; z-index: 5;
+  display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--glass-edge); border-radius: 999px;
+  background: rgba(255,255,255,.7); box-shadow: inset 0 1px 1px var(--glass-highlight), 0 3px 9px var(--glass-shadow);
+  backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+html.embed .seg button {
+  border: 0; background: none; padding: 5px 12px; border-radius: 999px;
+  color: var(--muted); font-size: 12px; font-weight: 650;
+}
+html.embed .seg button[aria-pressed="true"] { background: var(--action); color: var(--action-text); }
+html.embed .seg button:disabled { opacity: .5; cursor: wait; }
+html.embed .seg button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+
+@media (max-width: 900px) {
+  /* Below this width the spec column would squeeze the model, so only the 3D stage stays.
+     The canvas keeps a left gutter so the layer labels never sit on top of the parts. */
+  html.embed main { padding: 0 18px; }
+  html.embed .composition { display: block; }
+  html.embed aside { display: none; }
+  html.embed #viewport { inset: 0 0 0 86px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.embed .seg { transition: none; }
+}
