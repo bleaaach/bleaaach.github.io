@@ -1,0 +1,242 @@
+@font-face {
+  font-family: "Phosphor";
+  src:
+    url("/phosphor/Phosphor.woff2") format("woff2"),
+    ;
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-arrow-down:before {
+  content: "\e03e";
+}
+.ph.ph-arrow-right:before {
+  content: "\e06c";
+}
+.ph.ph-arrow-up-right:before {
+  content: "\e092";
+}
+.ph.ph-blueprint:before {
+  content: "\eda0";
+}
+.ph.ph-book-open:before {
+  content: "\e0e6";
+}
+.ph.ph-book-open-text:before {
+  content: "\e8f2";
+}
+.ph.ph-bounding-box:before {
+  content: "\e6ce";
+}
+.ph.ph-brain:before {
+  content: "\e74e";
+}
+.ph.ph-camera:before {
+  content: "\e10e";
+}
+.ph.ph-car:before {
+  content: "\e112";
+}
+.ph.ph-cards:before {
+  content: "\e0f8";
+}
+.ph.ph-caret-down:before {
+  content: "\e136";
+}
+.ph.ph-certificate:before {
+  content: "\e766";
+}
+.ph.ph-check:before {
+  content: "\e182";
+}
+.ph.ph-circuitry:before {
+  content: "\e9c2";
+}
+.ph.ph-clock:before {
+  content: "\e19a";
+}
+.ph.ph-cloud:before {
+  content: "\e1aa";
+}
+.ph.ph-cloud-arrow-up:before {
+  content: "\e1ae";
+}
+.ph.ph-code:before {
+  content: "\e1bc";
+}
+.ph.ph-copy:before {
+  content: "\e1ca";
+}
+.ph.ph-cpu:before {
+  content: "\e610";
+}
+.ph.ph-cube:before {
+  content: "\e1da";
+}
+.ph.ph-discord-logo:before {
+  content: "\e61a";
+}
+.ph.ph-download-simple:before {
+  content: "\e20c";
+}
+.ph.ph-eye:before {
+  content: "\e220";
+}
+.ph.ph-facebook-logo:before {
+  content: "\e226";
+}
+.ph.ph-factory:before {
+  content: "\e760";
+}
+.ph.ph-fan:before {
+  content: "\e9f2";
+}
+.ph.ph-file-code:before {
+  content: "\e914";
+}
+.ph.ph-file-text:before {
+  content: "\e23a";
+}
+.ph.ph-github-logo:before {
+  content: "\e576";
+}
+.ph.ph-graduation-cap:before {
+  content: "\e62c";
+}
+.ph.ph-hard-drive:before {
+  content: "\e29e";
+}
+.ph.ph-instagram-logo:before {
+  content: "\e2d0";
+}
+.ph.ph-leaf:before {
+  content: "\e2da";
+}
+.ph.ph-lightbulb:before {
+  content: "\e2dc";
+}
+.ph.ph-link:before {
+  content: "\e2e2";
+}
+.ph.ph-linkedin-logo:before {
+  content: "\e2ee";
+}
+.ph.ph-list-bullets:before {
+  content: "\e2f2";
+}
+.ph.ph-magnifying-glass:before {
+  content: "\e30c";
+}
+.ph.ph-memory:before {
+  content: "\e9c4";
+}
+.ph.ph-monitor:before {
+  content: "\e32e";
+}
+.ph.ph-moon:before {
+  content: "\e330";
+}
+.ph.ph-network:before {
+  content: "\edde";
+}
+.ph.ph-newspaper:before {
+  content: "\e344";
+}
+.ph.ph-pen-nib:before {
+  content: "\e3ac";
+}
+.ph.ph-plug:before {
+  content: "\e946";
+}
+.ph.ph-reddit-logo:before {
+  content: "\e59c";
+}
+.ph.ph-robot:before {
+  content: "\e762";
+}
+.ph.ph-rocket:before {
+  content: "\e3fc";
+}
+.ph.ph-ruler:before {
+  content: "\e6b8";
+}
+.ph.ph-shield-check:before {
+  content: "\e40c";
+}
+.ph.ph-sim-card:before {
+  content: "\e664";
+}
+.ph.ph-sparkle:before {
+  content: "\e6a2";
+}
+.ph.ph-speaker-high:before {
+  content: "\e44a";
+}
+.ph.ph-squares-four:before {
+  content: "\e464";
+}
+.ph.ph-star:before {
+  content: "\e46a";
+}
+.ph.ph-sun:before {
+  content: "\e472";
+}
+.ph.ph-sun-dim:before {
+  content: "\e474";
+}
+.ph.ph-twitter-logo:before {
+  content: "\e4ba";
+}
+.ph.ph-usb:before {
+  content: "\e956";
+}
+.ph.ph-user:before {
+  content: "\e4c2";
+}
+.ph.ph-video-camera:before {
+  content: "\e4da";
+}
+.ph.ph-waveform:before {
+  content: "\e802";
+}
+.ph.ph-wechat-logo:before {
+  content: "\e8d2";
+}
+.ph.ph-wifi-high:before {
+  content: "\e4ea";
+}
+.ph.ph-x:before {
+  content: "\e4f6";
+}
+.ph.ph-x-logo:before {
+  content: "\e4bc";
+}
+.ph.ph-youtube-logo:before {
+  content: "\e4fc";
+}

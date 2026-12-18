@@ -1,0 +1,389 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tutorials 设计稿·像素级还原 v5 · Seeed Jetson</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/phosphor/phosphor.css">
+<style>
+/* ============ design tokens ============ */
+:root{
+  --navy:#1A1F3A;        /* 深海军蓝：主文字 */
+  --navy2:#1e2d5f;
+  --ink:#0A1428;
+  --lime:#A4C639;        /* 黄绿主色 */
+  --lime-2:#C8E650;
+  --lime-soft:#D4E89E;
+  --green-deep:#7A9B2E;  /* 橄榄绿：小标签/计数器 */
+  --bg:#F5F3EF;          /* 奶白米色背景 */
+  --bg2:#F5F5F0;
+  --white:#fff;
+  --gray:#4A4A4A;
+  --gray2:#6B7280;
+  --line:#E8E6E1;
+  --radius:16px;
+  --shadow:0 4px 16px rgba(10,20,40,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--navy);-webkit-font-smoothing:antialiased}
+
+/* ============ header ============ */
+.site-header{position:sticky;top:0;z-index:60;height:72px;padding:0 clamp(20px,5%,60px);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:40px}
+.logo{font-size:20px;font-weight:600;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.logo::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--lime-2);box-shadow:0 0 8px rgba(200,230,80,.8)}
+.nav{display:flex;gap:36px;margin:0 auto 0 4%;margin-left:auto}
+@media(min-width:900px){.nav{margin-left:auto}}
+.nav a{color:#333;font-size:15px;font-weight:500;text-decoration:none}
+.nav a:hover{color:var(--navy)}
+.search{margin-left:0;display:flex;align-items:center;gap:8px;width:210px;height:40px;padding:0 16px;background:#F8F8F6;border:1px solid var(--line);border-radius:20px;color:#9a9a9a;font-size:14px;cursor:pointer}
+.search i{font-size:16px;color:#666}
+@media(max-width:820px){.nav{display:none}.search{width:130px}}
+
+/* ============ hero ============ */
+.hero{position:relative;overflow:hidden;padding:72px clamp(20px,5%,60px) 88px;background:var(--bg2)}
+.hero::before{content:'';position:absolute;width:760px;height:760px;left:-260px;top:-240px;background:radial-gradient(circle,rgba(200,230,100,.4),transparent 58%);pointer-events:none}
+.hero::after{content:'';position:absolute;width:900px;height:900px;right:-330px;bottom:-430px;background:radial-gradient(circle,rgba(150,200,240,.32),transparent 60%);pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:7fr 9fr;gap:40px;align-items:center}
+@media(max-width:980px){.hero-in{grid-template-columns:1fr}}
+
+.hero-copy{padding:20px 0 30px}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 22px;border-radius:18px;background:#E8F5C8;color:#5d7d2f;font-size:12.5px;font-weight:600;letter-spacing:1.6px;margin-bottom:26px}
+h1{font-size:clamp(46px,5.6vw,74px);font-weight:800;line-height:1.04;letter-spacing:-.015em;color:var(--navy2);margin:0 0 4px}
+.underline{display:block;width:150px;height:6px;border-radius:3px;background:var(--lime-2);margin:22px 0 26px}
+.lead{font-size:17px;line-height:1.65;color:var(--gray);max-width:520px;margin-bottom:40px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 36px;border-radius:28px;font-size:16px;font-weight:600;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn i{font-size:18px;transition:transform .2s}
+.btn:hover i{transform:translateX(4px)}
+.btn-main{background:linear-gradient(135deg,#a8d84e,#8fc92f);color:#2d4015;box-shadow:0 4px 14px rgba(164,198,57,.35)}
+.btn-ghost{background:transparent;border:2px solid var(--lime);color:#2d4d2d}
+.btn-ghost:hover{border-color:var(--green-deep)}
+
+/* hero visual: step cards + art */
+.hero-visual{position:relative;min-height:600px}
+.h-robot{position:absolute;left:-14px;bottom:-10px;width:min(400px,64%);z-index:1;pointer-events:none}
+.h-robot img{width:100%;height:auto}
+.h-code{position:absolute;right:0;top:-14px;width:240px;z-index:3;transform:rotate(-2deg);box-shadow:0 14px 34px rgba(10,20,40,.16);border-radius:14px;overflow:hidden}
+.h-code img{display:block;width:100%;height:auto}
+.steps{position:relative;z-index:2;display:flex;flex-direction:column;gap:24px;width:min(500px,78%);margin-top:36px}
+.steps::before{content:'';position:absolute;left:24px;top:16px;bottom:16px;border-left:3px dashed #b8d84e}
+.step{position:relative;display:flex;align-items:center;gap:16px;background:var(--white);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);width:100%;max-width:420px;transition:transform .2s,box-shadow .2s}
+.step:nth-child(2){transform:translateX(8%)}
+.step:nth-child(3){transform:translateX(16%)}
+.step:hover{transform:translateX(0) translateY(-3px);box-shadow:0 10px 28px rgba(10,20,40,.12)}
+.step .n{position:absolute;left:-14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--lime);border:3px solid #fff;box-shadow:0 0 0 2px var(--lime);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2}
+.step .bc{font-size:38px;font-weight:700;color:var(--lime);min-width:64px;line-height:1}
+.step .tx h3{font-size:23px;font-weight:700;color:var(--navy2);margin-bottom:3px}
+.step .tx p{font-size:14px;color:#555;line-height:1.4}
+.step .ic{margin-left:auto;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.step.s1 .ic{background:#4fc3c3}
+.step.s2 .ic{background:#8fcce5;color:#1f4e66}
+.step.s3 .ic{background:#2d2d2d}
+/* watercolor decorations */
+.h-leaf{position:absolute;left:-16px;bottom:40px;font-size:64px;color:rgba(164,198,57,.5);z-index:1}
+@media(max-width:980px){.hero-visual{min-height:440px}.h-robot{width:70%}}
+
+/* ============ courses ============ */
+.courses{position:relative;overflow:hidden;padding:100px clamp(20px,5%,60px) 110px;background:#E8EBE8}
+.courses::before{content:'';position:absolute;width:640px;height:640px;left:-260px;top:8%;background:radial-gradient(circle,rgba(184,217,70,.5),transparent 55%);pointer-events:none}
+.courses::after{content:'';position:absolute;width:760px;height:760px;right:-300px;top:22%;background:radial-gradient(circle,rgba(123,197,232,.45),transparent 55%);pointer-events:none}
+.in{position:relative;z-index:2;max-width:1200px;margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:52px}
+.k{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green-deep);margin-bottom:10px}
+.sec-head h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;line-height:1.1;color:var(--navy2);margin:0}
+.sec-head a.all{font-size:16px;font-weight:600;color:var(--navy2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:2px solid transparent;transition:border-color .2s}
+.sec-head a.all:hover{border-bottom-color:var(--navy2)}
+.sec-head a.all i{font-size:18px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;position:relative;margin-top:26px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.new-tag{position:absolute;top:-16px;left:50%;margin-left:-46px;z-index:5;background:#9AC130;color:#fff;font-size:13px;font-weight:700;letter-spacing:1.5px;padding:10px 26px;border-radius:10px;box-shadow:0 6px 16px rgba(154,193,48,.38);text-transform:uppercase}
+.new-tag::after{content:'';position:absolute;left:12px;right:12px;bottom:-9px;height:10px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 7px,transparent 7px 14px);border-radius:0 0 6px 6px}
+.course{position:relative;background:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 26px rgba(26,29,58,.09);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.course:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(26,29,58,.13)}
+.cover{position:relative;height:190px;border-radius:18px;overflow:hidden;margin-bottom:22px;display:flex;align-items:center;justify-content:center}
+.cover img{width:100%;height:100%;object-fit:cover}
+.level{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;background:#E8F3CD;color:var(--green-deep);padding:7px 14px;border-radius:7px;margin-bottom:14px;align-self:flex-start}
+.course h3{font-size:26px;font-weight:700;line-height:1.25;color:var(--navy2);margin-bottom:10px}
+.course .desc{font-size:15.5px;color:#4a4a6a;line-height:1.6;margin-bottom:18px}
+.course .meta{font-size:13px;font-weight:600;letter-spacing:.8px;color:var(--green-deep);margin-bottom:22px;text-transform:uppercase}
+.course .go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 30px;border-radius:26px;background:#9AC130;color:#fff;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(154,193,48,.28);transition:transform .2s}
+.course .go i{transition:transform .2s}
+.course:hover .go i{transform:translateX(4px)}
+.course .go:hover{transform:translateY(-2px)}
+.cover1{background:#E8F3D8}
+.cover2{background:#E8F3D8}
+
+/* ============ topics (专题卡片区-2 最终版) ============ */
+.topics{position:relative;overflow:hidden;padding:100px clamp(20px,5%,60px) 104px;background:var(--bg)}
+.topics::before{content:'';position:absolute;width:620px;height:620px;right:-220px;top:-160px;background:radial-gradient(circle,rgba(168,213,255,.5),transparent 55%);pointer-events:none}
+.topics::after{content:'';position:absolute;width:520px;height:520px;left:-200px;bottom:-160px;background:radial-gradient(circle,rgba(212,232,158,.65),transparent 55%);pointer-events:none}
+.topics .in{max-width:1200px}
+.topics-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:54px;position:relative;z-index:2}
+.topics-head-left{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.topics-head h2{font-size:clamp(40px,5.4vw,66px);font-weight:800;line-height:1.05;color:var(--navy)}
+.topics-head h2 .hl{background:var(--lime);border-radius:10px;padding:0 10px;color:var(--navy)}
+.topics-head .sub{font-size:19px;color:var(--navy);font-weight:400;margin:0 0 10px}
+.topics-count{font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,monospace;font-size:14px;font-weight:600;letter-spacing:1px;color:var(--green-deep);white-space:nowrap}
+.rule{margin:0 0 42px;border:none;border-top:2px solid #E6E4DD;position:relative;z-index:2}
+
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;position:relative;z-index:2}
+@media(min-width:1000px){.tgrid{grid-template-columns:repeat(4,1fr)}}
+.tcard-big{grid-column:span 2}
+@media(max-width:999px){.tcard-big{grid-column:span 2}}
+.big{position:relative;overflow:hidden;min-height:236px;background:linear-gradient(135deg,#B8D647,#8FB84E);border-radius:var(--radius);padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 26px rgba(122,155,46,.3);transition:transform .3s,box-shadow .3s}
+.big:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(122,155,46,.38)}
+.big h3{font-size:clamp(30px,3vw,42px);font-weight:800;color:var(--navy);margin-bottom:10px;position:relative;z-index:2}
+.big p{font-size:16px;color:var(--navy);opacity:.92;max-width:260px;line-height:1.5;position:relative;z-index:2}
+.big .badge{display:inline-flex;height:34px;padding:0 18px;border-radius:17px;background:#fff;color:var(--green-deep);font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px;font-weight:600;letter-spacing:.8px;align-items:center;margin-top:26px;position:relative;z-index:2}
+.big .chip-art{position:absolute;right:-18px;bottom:-14px;width:62%;pointer-events:none}
+.big .chip-art img{width:100%;height:auto;filter:brightness(0) invert(1) opacity(.94)}
+.big::after{content:'';position:absolute;right:26px;top:22px;width:44px;height:44px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(26,31,58,.25)}
+.big::after{content:'★';color:#fff;font-size:19px;line-height:44px;text-align:center}
+
+.tcard{position:relative;background:#fff;border-radius:var(--radius);padding:22px 20px 18px;box-shadow:0 4px 16px rgba(10,20,40,.07);display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s;overflow:hidden}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(10,20,40,.12)}
+.tcard .num{position:absolute;right:12px;top:-18px;font-size:82px;font-weight:800;color:#D8E5C8;line-height:1;pointer-events:none;font-family:'Montserrat',system-ui,sans-serif}
+.tcard .toprow{display:flex;align-items:flex-start;gap:14px;position:relative}
+.tcard .tile{width:58px;height:58px;border-radius:13px;background:#EEF2E6;display:flex;align-items:center;justify-content:center;font-size:27px;color:var(--navy);position:relative;flex-shrink:0}
+.tcard .star{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(164,198,57,.5)}
+.tcard h4{font-size:25px;font-weight:700;color:var(--navy);margin:6px 0 0}
+.tcard .gcount{display:inline-flex;height:28px;padding:0 12px;border-radius:14px;background:#F0F5E8;color:var(--green-deep);font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.8px;align-items:center}
+.tcard .arrows{margin-top:auto;padding-top:14px}
+.tcard .arrow{width:38px;height:38px;border:1px solid var(--navy);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--navy);font-size:15px;cursor:pointer;background:#fff;transition:background .2s,color .2s}
+.tcard .arrow:hover{background:var(--navy);color:#fff}
+
+/* ============ wiki (知识库墙区-2 最终版) ============ */
+.wiki{position:relative;overflow:hidden;padding:100px clamp(20px,5%,60px) 110px;background:var(--bg)}
+.wiki::before{content:'';position:absolute;width:800px;height:800px;left:-300px;top:-120px;background:radial-gradient(circle,rgba(212,225,87,.35),transparent 55%);pointer-events:none}
+.wiki::after{content:'';position:absolute;width:700px;height:700px;right:-260px;bottom:-300px;background:radial-gradient(circle,rgba(180,215,250,.4),transparent 55%);pointer-events:none}
+.wiki-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:44px;position:relative;z-index:2}
+.wiki-head-left{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.wiki-head h2{font-size:clamp(34px,4.4vw,54px);font-weight:800;line-height:1.05;color:var(--navy)}
+.wiki-head h2 .hl{background:var(--lime);border-radius:10px;padding:0 10px;color:var(--navy)}
+.wiki-head .sub{font-size:18px;color:#424242;font-weight:400;margin-bottom:8px}
+.wiki-entries{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:14px;font-weight:700;letter-spacing:1px;color:var(--green-deep);white-space:nowrap}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:36px;position:relative;z-index:2}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{height:46px;padding:0 24px;border-radius:23px;border:1px solid var(--line);font-size:15px;font-family:inherit;font-weight:500;cursor:pointer;background:#fff;color:#424242;display:inline-flex;align-items:center;gap:9px;box-shadow:0 1px 4px rgba(0,0,0,.05);transition:all .2s;min-width:0}
+.chip:hover{transform:translateY(-1px)}
+.chip small{font-size:10.5px;color:#9e9e9e;font-weight:600;font-family:ui-monospace,monospace}
+.chip.on{background:var(--lime);border-color:transparent;color:#2e2e2e;box-shadow:0 3px 10px rgba(156,204,101,.35)}
+.chip.on small{color:#3c4a12}
+.sort{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:#424242;white-space:nowrap}
+.sort b{font-weight:700;color:var(--navy)}
+.sort i{color:#9e9e9e;font-size:14px}
+
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;z-index:2}
+@media(max-width:1199px){.wgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:899px){.wgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:599px){.wgrid{grid-template-columns:1fr}}
+.wcard{position:relative;background:#fff;border-radius:var(--radius);padding:26px 22px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;min-height:172px;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.wcard:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(10,20,40,.12)}
+.wcard .wnum{position:absolute;right:10px;top:-16px;font-size:96px;font-weight:800;color:rgba(232,245,233,.95);line-height:1;pointer-events:none;font-family:'Montserrat',system-ui,sans-serif}
+.wcat{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.1px;padding:5px 10px;border-radius:5px;margin-bottom:14px;align-self:flex-start;position:relative}
+.c-jetson{background:#F1F8E9;color:#5f8f2e}
+.c-ros2{background:#E0F2F1;color:#0f766e}
+.c-edgeai{background:#E0F7FA;color:#0288a8}
+.c-robotics{background:#EDE7F6;color:#5e4a9e}
+.c-sensors{background:#FFF9C4;color:#a8861e}
+.wcard h3{font-size:19px;font-weight:700;line-height:1.35;color:var(--navy);margin-bottom:14px;position:relative}
+.wcard .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;position:relative;padding-top:6px}
+.read{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.8px;color:#616161;text-transform:uppercase}
+.read i{font-size:14px;color:var(--green-deep)}
+.warrow{width:38px;height:38px;border:1px solid #E0E0E0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#616161;font-size:15px}
+.wcard:hover .warrow{border-color:var(--navy);color:var(--navy)}
+.popular{position:absolute;top:-12px;right:18px;background:#8BC34A;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:6px 6px 6px 6px;box-shadow:0 4px 10px rgba(139,195,74,.4);z-index:3}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<!-- ===== 头部（照设计稿） ===== -->
+<header class="site-header">
+  <a class="logo" href="/">seeed studio</a>
+  <nav class="nav">
+    <a href="#courses">Tutorials</a>
+    <a href="/products">Products</a>
+    <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a>
+    <a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">Docs</a>
+  </nav>
+  <div class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i> Search tutorials...</div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="pill">Tutorials</span>
+      <h1>From Flash<br>to Robot</h1>
+      <span class="underline" aria-hidden="true"></span>
+      <p class="lead">Learn edge AI step by step, from first flash to a working robot.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#courses">Start Learning <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-ghost" href="#wiki">Browse All <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="h-code"><img src="/prototype/tutorials/hero-code.png" alt=""></div>
+      <div class="steps">
+        <div class="step s1">
+          <span class="n">01</span>
+          <span class="bc">01</span>
+          <div class="tx"><h3>Flash</h3><p>Flash your first image</p></div>
+          <div class="ic"><i class="ph ph-chips" aria-hidden="true"></i></div>
+        </div>
+        <div class="step s2">
+          <span class="n">02</span>
+          <span class="bc">02</span>
+          <div class="tx"><h3>Deploy</h3><p>Deploy AI models</p></div>
+          <div class="ic"><i class="ph ph-cloud" aria-hidden="true"></i></div>
+        </div>
+        <div class="step s3">
+          <span class="n">03</span>
+          <span class="bc">03</span>
+          <div class="tx"><h3>Build</h3><p>Build a mobile robot</p></div>
+          <div class="ic"><i class="ph ph-robot" aria-hidden="true"></i></div>
+        </div>
+      </div>
+      <div class="h-robot"><img src="/prototype/tutorials/hero-robot.png" alt=""></div>
+      <div class="h-leaf"><i class="ph ph-leaf" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 课程卡区 ===== -->
+<section class="courses" id="courses">
+  <div class="in">
+    <div class="sec-head">
+      <div>
+        <p class="k">Learning Paths</p>
+        <h2>Start with a course</h2>
+      </div>
+      <a class="all" href="https://github.com/Seeed-Projects" target="_blank" rel="noopener noreferrer">View all courses <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid">
+      <span class="new-tag">NEW</span>
+      <a class="course" href="https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners" target="_blank" rel="noopener noreferrer">
+        <div class="cover cover1"><img src="/prototype/tutorials/course1.png" alt=""></div>
+        <span class="level">Beginner</span>
+        <h3>reComputer for Beginners</h3>
+        <p class="desc">Flash, configure and run your first edge AI device.</p>
+        <div class="meta">12 Lessons · 3h 20m</div>
+        <span class="go">Start Course <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="course" href="https://github.com/Seeed-Projects/mobile-robot-full-stack-course" target="_blank" rel="noopener noreferrer">
+        <div class="cover cover2"><img src="/prototype/tutorials/course2.png" alt=""></div>
+        <span class="level">Full-Stack</span>
+        <h3>Mobile Robot Full-Stack</h3>
+        <p class="desc">Build, simulate and deploy a ROS 2 mobile robot.</p>
+        <div class="meta">24 Lessons · 8h 45m</div>
+        <span class="go">Start Course <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 专题卡片区（最终版：大卡+编号卡） ===== -->
+<section class="topics" id="topics">
+  <div class="in">
+    <div class="topics-head">
+      <div class="topics-head-left">
+        <div>
+          <p class="k">Topics</p>
+          <h2>Browse by <span class="hl">topic</span></h2>
+        </div>
+        <p class="sub">Pick a topic and start building.</p>
+      </div>
+      <span class="topics-count">07 TOPICS</span>
+    </div>
+    <hr class="rule">
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<!-- ===== 知识库墙区（最终版：带编号/热门标签/排序） ===== -->
+<section class="wiki" id="wiki">
+  <div class="in">
+    <div class="wiki-head">
+      <div class="wiki-head-left">
+        <div>
+          <p class="k">Wiki</p>
+          <h2>Wiki &amp; <span class="hl">guides</span></h2>
+        </div>
+        <p class="sub">Short, practical how-tos.</p>
+      </div>
+      <span class="wiki-entries" id="entriesCount"></span>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <span class="sort">Sort: <b>Latest</b> <i class="ph ph-caret-down" aria-hidden="true"></i></span>
+    </div>
+    <div class="wgrid" id="wgrid"></div>
+  </div>
+</section>
+
+<script>
+// ===== 专题区数据（照最终版设计稿） =====
+const TOPICS = [
+  { n:'01', name:'Edge AI', desc:'From first flash to on-device inference.', guides:'24', icon:'ph-cpu', big:true },
+  { n:'02', name:'Jetson', guides:'18', icon:'ph-memory' },
+  { n:'03', name:'Robotics', guides:'31', icon:'ph-robot' },
+  { n:'04', name:'Sensors', guides:'12', icon:'ph-waveform' },
+  { n:'05', name:'ROS 2', guides:'16', icon:'ph-code' },
+  { n:'06', name:'Deployment', guides:'9', icon:'ph-cloud-arrow-up' },
+  { n:'07', name:'Computer Vision', guides:'14', icon:'ph-video-camera' },
+];
+document.getElementById('tgrid').innerHTML = TOPICS.map(t => t.big ? `
+  <a class="tcard-big" href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">
+    <div class="big">
+      <div>
+        <h3>${t.name}</h3>
+        <p>${t.desc}</p>
+        <span class="badge">${t.guides} GUIDES</span>
+      </div>
+      <span class="chip-art"><img src="/prototype/tutorials/topic-edgeai.png" alt=""></span>
+    </div>
+  </a>` : `
+  <a class="tcard" href="https://wiki.seeedstudio.com/NVIDIA_Jetson/" target="_blank" rel="noopener noreferrer">
+    <span class="num">${t.n}</span>
+    <div class="toprow">
+      <span class="tile"><i class="ph ${t.icon}" aria-hidden="true"></i><span class="star">★</span></span>
+      <div>
+        <h4>${t.name}</h4>
+        <span class="gcount">${t.guides} GUIDES</span>
+      </div>
+    </div>
+    <div class="arrows"><span class="arrow"><i class="ph ph-arrow-right" aria-hidden="true"></i></span></div>
+  </a>`).join('');
+
+// ===== 知识库墙区数据 =====
+const CATS = [
+  ['All', null, null], ['Jetson', 18, 'jetson'], ['reComputer', 14, 'ros2'],
+  ['Robotics', 20, 'robotics'], ['Edge AI', 26, 'edgeai'], ['Sensors', 16, 'sensors'], ['ROS 2', 14, 'ros2']
+];
+const WIKI_ARTICLES = [
+  ['Flash JetPack to reComputer','jetson','8','#'], ['Set up ROS 2 on Jetson','ros2','5','#'],
+  ['Deploy YOLO at the edge','edgeai','5','#',1], ['Build a line-following robot','robotics','5','#'],
+  ['Connect I2C sensors','sensors','8','#'], ['Run an LLM on Jetson Orin','edgeai','5','#'],
+  ['Calibrate the camera module','robotics','5','#'], ['Remote control over SSH','jetson','8','#']
+];
+// categories (7: All + 6) — total entries shown as olive counter
+document.getElementById('entriesCount').textContent = '128 ENTRIES';
+const chipsEl = document.getElementById('chips');
+chipsEl.innerHTML = CATS.map(([name, n, key], i) =>
+  `<button class="chip ${i === 0 ? 'on' : ''}" data-key="${key || 'all'}">${name}${n != null ? `<small>${n}</small>` : ''}</button>`).join('');
+chipsEl.addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  chipsEl.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  chip.classList.add('on');
+  // prototype: keep all cards
+});
+const cls = c => ({jetson:'c-jetson', ros2:'c-ros2', edgeai:'c-edgeai', robotics:'c-robotics', sensors:'c-sensors'})[c] || 'c-jetson';
+document.getElementById('wgrid').innerHTML = WIKI_ARTICLES.map((a, i) => `
+  <a class="wcard" href="${a[3]}" target="_blank" rel="noopener noreferrer">
+    ${a[4] ? '<span class="popular">POPULAR</span>' : ''}
+    <span class="wnum">${String(i + 1).padStart(2, '0')}</span>
+    <span class="wcat ${cls(a[1])}">${a[1].replace('ros2', 'ROS 2').replace('edgeai', 'Edge AI').replace('jetson', 'Jetson').replace('robotics', 'Robotics').replace('sensors', 'Sensors')}</span>
+    <h3>${a[0]}</h3>
+    <div class="foot"><span class="read"><i class="ph ph-file-text" aria-hidden="true"></i> ${a[2]} MIN READ</span><span class="warrow"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></div>
+  </a>`).join('');
+</script>
+</body></html>

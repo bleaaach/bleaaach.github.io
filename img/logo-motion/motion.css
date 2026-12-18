@@ -1,0 +1,95 @@
+/*
+ * Seeed Jetson star logo — motion.css
+ * Choreography: staging hold -> anticipation -> draw-on -> fill pop with overshoot -> settle -> idle pulse
+ * Golden ratio: anticipation 20% : action 50% : follow-through 30% of total 1800ms.
+ */
+:root {
+  --p2m-duration: 1800ms;
+  --p2m-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --p2m-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --p2m-ease-anticipate: cubic-bezier(0.6, 0, 0.8, 0.4);
+  --p2m-draw-span: 0.5; /* draw-on occupies 50% of the clock */
+}
+
+/* ---- main reveal: single shared clock for ?t= seeking ---- */
+#star-outline { transform-origin: 60px 60px; transform-box: fill-box; }
+
+#star-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: p2m-draw 1800ms both;
+  /* literal easing per skill rule — tokens are not resolved inside keyframes */
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#star-fill {
+  animation: p2m-fill 1800ms both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#star-core {
+  animation: p2m-core 1800ms both;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes p2m-draw {
+  0%   { stroke-dashoffset: 1; }
+  50%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes p2m-fill {
+  0%, 40%  { opacity: 0; }
+  62%      { opacity: 1; transform: scale(0.92); }
+  78%      { opacity: 1; transform: scale(1.04); }
+  90%, 100%{ opacity: 1; transform: scale(1); }
+}
+
+@keyframes p2m-core {
+  0%, 55%  { opacity: 0; transform: scale(0); }
+  70%      { opacity: 1; transform: scale(1.4); }
+  80%, 100%{ opacity: 1; transform: scale(1); }
+}
+
+/* ---- idle pulse after reveal (seamless loop: 100% state == 0% state) ---- */
+#logo-root.pulse #star-outline {
+  animation: p2m-draw 1800ms both, p2m-idle-pulse 3200ms 1800ms infinite;
+}
+#logo-root.pulse #star-fill {
+  animation: p2m-fill 1800ms both, p2m-idle-glow 3200ms 1800ms infinite;
+}
+
+/* The header mark is now the official "Elite NVIDIA Partner" logo image; the
+   draw-on reveal is re-choreographed as a wipe-and-settle on the image. */
+#logo-root.pulse img {
+  display: block;
+  animation: p2m-logo-in 1800ms both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes p2m-logo-in {
+  0%   { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(6px); }
+  55%  { opacity: 1; clip-path: inset(0 0 0 0); }
+  82%  { transform: translateY(-1px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+@keyframes p2m-idle-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+
+@keyframes p2m-idle-glow {
+  0%, 100% { opacity: 0.9; }
+  50%      { opacity: 1; }
+}
+
+/* Reduced motion: the mark draws and fills instantly, and never pulses. */
+@media (prefers-reduced-motion: reduce) {
+  #star-path,
+  #star-fill,
+  #star-core,
+  #logo-root.pulse #star-outline,
+  #logo-root.pulse #star-fill,
+  #logo-root.pulse img { animation: none !important; }
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en" data-i18n="true"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><!-- 主题/语言在首屏渲染前内联执行：不依赖外部 js 加载、路径或缓存 --><script>/* Theme / language bootstrap.
+   Loaded synchronously in <head> by every page so the theme is applied before
+   first paint (no light flash on a dark page).
+
+   Order of preference: saved preference → OS colour scheme → light (the brand
+   default). The visual system ships both palettes: light "Xiao" paper and the
+   deep navy night palette defined in theme-dark.css.
+
+   The saved preference is mirrored to three stores because the site is opened
+   in contexts that block some of them (in-app webviews, sandboxed previews,
+   storage-partitioned iframes). localStorage is the primary store; the cookie
+   survives when only localStorage is blocked, and window.name survives a
+   same-tab page switch even when both storage and cookies are unavailable. */
+(function () {
+  var root = document.documentElement;
+  var KEY = 'jetson-theme';
+  var ONE_YEAR = 60 * 60 * 24 * 365;
+
+  // Progressive enhancement hook: scroll-reveal states only apply when JS runs.
+  root.classList.add('js');
+
+  function valid(value) {
+    return value === 'light' || value === 'dark' ? value : null;
+  }
+  function readCookie() {
+    var m = document.cookie.match(/(?:^|;\s*)jetson-theme=(dark|light)(?:;|$)/);
+    return m ? m[1] : null;
+  }
+  function readName() {
+    var m = /(?:^|;)jetson-theme=(dark|light)(?:;|$)/.exec(window.name || '');
+    return m ? m[1] : null;
+  }
+  function readSaved() {
+    try {
+      var stored = valid(localStorage.getItem(KEY));
+      if (stored) return stored;
+    } catch (e) {}
+    return readCookie() || readName();
+  }
+
+  // Shared writer: nav.js calls this so every store stays in step.
+  window.jetsonPersistTheme = function (next) {
+    if (!valid(next)) return;
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    try { document.cookie = KEY + '=' + next + '; path=/; max-age=' + ONE_YEAR + '; SameSite=Lax'; } catch (e) {}
+    try {
+      var rest = String(window.name || '')
+        .replace(/(?:^|;)jetson-theme=(?:dark|light)(?:;|$)/g, ';')
+        .replace(/^;+|;+$/g, '');
+      window.name = (rest ? rest + ';' : '') + KEY + '=' + next;
+    } catch (e) {}
+  };
+
+  var theme = readSaved();
+  if (theme) {
+    // Coming from the cookie/window.name fallback (blocked storage, or a moved
+    // origin): seed the primary store so the next tab starts where this one is.
+    try {
+      if (localStorage.getItem(KEY) !== theme) window.jetsonPersistTheme(theme);
+    } catch (e) {
+      window.jetsonPersistTheme(theme);
+    }
+  } else {
+    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  root.setAttribute('data-theme', theme);
+  root.style.colorScheme = theme;
+
+  // Only pages that ship a CN dictionary can honour a saved language.
+  if (root.hasAttribute('data-i18n')) {
+    try {
+      var lang = localStorage.getItem('jetson-lang');
+      if (lang === 'cn' || lang === 'en') root.setAttribute('lang', lang === 'cn' ? 'zh-CN' : 'en');
+    } catch (e) {}
+  }
+
+  // Keep the browser chrome in step with the page surface.
+  window.jetsonThemeMeta = function (next) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0b122e' : '#f7faf7');
+  };
+  window.jetsonThemeMeta(theme);
+
+  function paint(next) {
+    if (!valid(next) || root.getAttribute('data-theme') === next) return;
+    root.setAttribute('data-theme', next);
+    root.style.colorScheme = next;
+    window.jetsonThemeMeta(next);
+    document.dispatchEvent(new CustomEvent('jetson:themechange', { detail: { theme: next } }));
+  }
+
+  // Another tab flipped the theme: follow it without a reload.
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) paint(e.newValue);
+  });
+
+  // Tab switching / wake / bfcache restore: re-read the shared preference in
+  // case the storage event was missed while this tab was frozen or hidden.
+  function syncSaved() {
+    var saved = readSaved();
+    if (saved) paint(saved);
+  }
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) syncSaved();
+  });
+  window.addEventListener('focus', syncSaved);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) syncSaved();
+  });
+
+  // Some browser extensions / forced-light helpers rewrite <html data-theme>
+  // after page scripts run (observed: data-theme/style.colorScheme reset to
+  // light while our saved preference is dark). Re-assert the saved preference
+  // whenever anything external touches theme attributes. Frozen design boards
+  // opt out via data-theme-locked.
+  function enforceSaved() {
+    if (root.hasAttribute('data-theme-locked')) return;
+    var saved = readSaved();
+    if (!saved) return;
+    if (root.getAttribute('data-theme') !== saved) root.setAttribute('data-theme', saved);
+    if (root.style.colorScheme !== saved) root.style.colorScheme = saved;
+    window.jetsonThemeMeta(saved);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(enforceSaved).observe(root, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'style', 'data-theme-locked']
+    });
+  }
+  document.addEventListener('DOMContentLoaded', enforceSaved);
+  window.addEventListener('load', enforceSaved);
+  setTimeout(enforceSaved, 0);
+  setTimeout(enforceSaved, 400);
+  setTimeout(enforceSaved, 1500);
+})();
+</script><!-- 悬停/点按导航链接时预取目标页 HTML（支持 Speculation Rules 的浏览器），换页更跟手 --><script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script><!-- 首帧底色：在外部 CSS 到达前就锁定主题底色，避免暗色页闪白/看起来像切回日间 --><style>
+      html { background: #f7faf7; }
+      html[data-theme="dark"] { background: #0b122e; color: #eef1fa; }
+    </style><!-- 客户端动态渲染用的线性图标（sjIcon）。放在 head：页面里立即执行的
+         内联脚本（Wiki 卡片、筛选器等）也会用到它，必须早于所有页面脚本。 --><script src="/sj-icons.js"></script><title>Seeed Jetson — Solutions</title><meta name="description" content="SenseCraft 行业方案"><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- 正文 / UI 全站用 Montserrat；产品与技术页的标题用 Sora；眉标 / 型号 / 元信息用 JetBrains Mono。
+         浏览器只会下载页面实际用到的字族，xiao 系页面不会加载 Sora 字体文件。 --><!-- Google Fonts 异步加载：不阻塞首屏渲染（网络不可达时退回系统字体） --><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript><link rel="stylesheet" href="/phosphor/phosphor.css"><link rel="stylesheet" href="/_astro/SiteLayout.S3mDMLVU.css"><link rel="stylesheet" href="/_astro/overview.B7dlil0w.css"><link rel="stylesheet" href="/_astro/Selector.C599w15A.css"><link rel="stylesheet" href="/_astro/_id_.Cf2Wfc0D.css"><link rel="stylesheet" href="/_astro/xiao.Zg_-_Rxl.css"><link rel="stylesheet" href="/_astro/tutorials.DmbZvM8u.css"><link rel="stylesheet" href="/_astro/Docs.B988SMps.css"><link rel="stylesheet" href="/_astro/SjPage.BuhMdTBZ.css"><link rel="stylesheet" href="/_astro/Body.uglvkHGs.css"><link rel="stylesheet" href="/_astro/Body.C_ItQFLV.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/tag/nvidia.html" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/tag/nvidia.html" data-page="index">Home</a><a href="/products" data-page="products" data-cn="产品选型">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content"> <div class="design-page"> <script>(function(){const page = "solutions";
+const dark = false;
+
+  document.documentElement.setAttribute('data-sj-page', page);
+  if (dark) document.documentElement.classList.add('sj-dark');
+})();</script> <div class="sjf">  <div class="wrap"> <!-- ===== 视图：首屏 Hero ===== --> <div class="hero-panel"> <div class="deco dots"></div> <div class="deco dots2"></div> <svg class="deco wires" viewBox="0 0 1180 600" fill="none" aria-hidden="true"> <g stroke="var(--sj-lime-line)" stroke-width="1.4"> <path d="M0 86h352l38 44h132"></path> <path d="M0 520h148l42 48h230"></path> <path d="M452 600 742 244"></path> <path d="M1040 96h140"></path> <path d="M986 468h96l34-40h64"></path> </g> <g fill="var(--sj-lime-tint)" stroke="var(--sj-lime-line)" stroke-width="1.6"> <circle cx="352" cy="86" r="5"></circle> <circle cx="522" cy="130" r="5"></circle> <circle cx="148" cy="520" r="5"></circle> <circle cx="420" cy="568" r="5"></circle> <circle cx="742" cy="244" r="5"></circle> <circle cx="1040" cy="96" r="5"></circle> <circle cx="1116" cy="428" r="5"></circle> </g> </svg> <svg class="deco gear-tr" viewBox="0 0 200 200" fill="none" aria-hidden="true"> <circle cx="100" cy="100" r="60" stroke="var(--sj-lime-line)" stroke-width="9"></circle> <circle cx="100" cy="100" r="25" stroke="var(--sj-lime-line)" stroke-width="7"></circle> <g stroke="var(--sj-lime-line)" stroke-width="14" stroke-linecap="round"> <path d="M100 16v15M100 169v15M16 100h15M169 100h15M41 41l11 11M148 148l11 11M159 41l-11 11M52 148l-11 11"></path> </g> </svg> <svg class="deco gear-br" viewBox="0 0 200 200" fill="none" aria-hidden="true"> <circle cx="100" cy="100" r="60" stroke="var(--sj-lime-line)" stroke-width="9"></circle> <circle cx="100" cy="100" r="25" stroke="var(--sj-lime-line)" stroke-width="7"></circle> <g stroke="var(--sj-lime-line)" stroke-width="14" stroke-linecap="round"> <path d="M100 16v15M100 169v15M16 100h15M169 100h15M41 41l11 11M148 148l11 11M159 41l-11 11M52 148l-11 11"></path> </g> </svg> <svg class="deco gear-mid" viewBox="0 0 200 200" fill="none" aria-hidden="true"> <circle cx="100" cy="100" r="60" stroke="var(--sj-lime-line)" stroke-width="10"></circle> <circle cx="100" cy="100" r="25" stroke="var(--sj-lime-line)" stroke-width="8"></circle> <g stroke="var(--sj-lime-line)" stroke-width="15" stroke-linecap="round"> <path d="M100 16v15M100 169v15M16 100h15M169 100h15M41 41l11 11M148 148l11 11M159 41l-11 11M52 148l-11 11"></path> </g> </svg> <div class="hero-left"> <span class="tag"><span>SenseCraft Solution</span></span> <h1>Industrial Solutions,<br>Ready Out of the Box</h1> <p class="hero-sub">The Agent-Native Industrial Edge Solution Deployment Platform</p> <div class="cmd-bar"> <span class="s">$ npx @seeed-studio/solution-cli install</span> <button class="copy" data-cmd="npx @seeed-studio/solution-cli install" type="button">Copy</button> </div> <div class="hero-actions"> <a class="btn lime" href="#solutions"><span>Explore 40+ Solutions</span><span aria-hidden="true">→</span></a> <a class="btn ghost ink-line" href="#cta"><span>Download desktop app</span><span aria-hidden="true">↓</span></a> </div> </div> <div class="hero-art"> <img src="/design-assets/da-b65171c77202.webp" alt="Industrial edge hardware with robotic arm and analytics dashboards"> </div> </div> <div class="stats"> <div class="stat"><b>40+</b><span>Solutions</span></div> <div class="stat"><b>15</b><span>Mins Fastest Deploy</span></div> <div class="stat"><b>200+</b><span>Edge Gotchas</span></div> <div class="stat"><b>100</b><span>TOPS Max Compute</span></div> </div> </div> <section id="advantage"> <div class="wrap adv"> <div class="adv-text"> <div class="eyebrow"><i></i><span>01 / 04 Core Advantages</span></div> <h2>Prompt Your Needs, Let Agent Deploy</h2> <p>Natural language driven workflow. No manual configs or CLI chaining — prechecks and container orchestration done in one command.</p> <div class="adv-points"> <span class="pill"><i></i><span>Natural Language Driven</span></span> <span class="pill"><i></i><span>Zero Manual Configs</span></span> <span class="pill"><i></i><span>One Command Deploy</span></span> </div> </div> <div class="term"> <div class="term-bar"><i></i><i></i><i></i><span>solution-cli — edge deploy</span></div> <div class="term-body"> <span class="ln"><span class="p">$</span> <span class="in">/solution-cli</span></span> <span class="ln"><span class="pr">&gt;</span> <span class="in">"Deploy assembly inspection on shopfloor J4012 and connect to local MQTT"</span></span> <span class="ln dim">Target: NVIDIA Jetson Orin NX (16GB) · JetPack 6.0</span> <span class="ln ok">✓ Hardware Ready</span> <span class="ln dim">[1/4] Dependency self-check &amp; TensorRT kernel compile</span> <span class="ln dim">[2/4] Pull industrial inspection image (assembly-defect-v2)</span> <span class="ln dim">[3/4] Initialize 4x RTSP video feeds &amp; defect pipeline</span> <span class="ln dim">[4/4] Bridge local MQTT Broker (192.168.1.10:1883)</span> </div> </div> </div> </section> <section id="solutions" style="padding-top:0"> <div class="wrap"> <div class="sec-head"> <div class="eyebrow"><i></i><span>02 / 04 Solutions</span></div> <h2>40+ Production-Ready Industrial Solutions</h2> <p class="sec-sub">Spanning quality inspection, logistics, security, and embodied AI. Pick and deliver directly.</p> </div> <div class="filters" id="filters"> <button class="filter on" data-filter="all" type="button">All Solutions</button> <button class="filter" data-filter="Manufacturing & QC" type="button">Manufacturing &amp; QC</button> <button class="filter" data-filter="Warehouse & Logistics" type="button">Warehouse &amp; Logistics</button> <button class="filter" data-filter="Campus & Safety" type="button">Campus &amp; Safety</button> <button class="filter" data-filter="Embodied AI & Voice" type="button">Embodied AI &amp; Voice</button> <button class="filter" data-filter="Agriculture & Environment" type="button">Agriculture &amp; Environment</button> </div> <div class="sol-grid" id="solGrid"> <article class="sol" data-cat="Manufacturing & QC"> <div class="thumb"><img src="/design-assets/da-4fab50b89bd7.webp" alt="Assembly verification and dimension QC illustration"></div> <div class="body"> <div class="meta"><span class="cat">Manufacturing &amp; QC</span><span class="time"><i></i><span>15 Mins Deploy</span></span></div> <h3>Assembly Verification &amp; Dimension QC</h3> </div> </article> <article class="sol" data-cat="Manufacturing & QC"> <div class="thumb"><img src="/design-assets/da-4e0299c43796.webp" alt="Surface defect and scratch inspection illustration"></div> <div class="body"> <div class="meta"><span class="cat">Manufacturing &amp; QC</span><span class="time"><i></i><span>20 Mins Deploy</span></span></div> <h3>Surface Defect &amp; Scratch Inspection</h3> </div> </article> <article class="sol" data-cat="Manufacturing & QC"> <div class="thumb"><img src="/design-assets/da-e4743aa9b53d.webp" alt="Multi-protocol industrial gateway illustration"></div> <div class="body"> <div class="meta"><span class="cat">Manufacturing &amp; QC</span><span class="time"><i></i><span>10 Mins Deploy</span></span></div> <h3>Multi-Protocol Industrial Gateway</h3> </div> </article> <article class="sol" data-cat="Warehouse & Logistics"> <div class="thumb"><img src="/design-assets/da-838c6cda11dc.webp" alt="Voice-controlled smart warehouse illustration"></div> <div class="body"> <div class="meta"><span class="cat">Warehouse &amp; Logistics</span><span class="time"><i></i><span>20 Mins Deploy</span></span></div> <h3>Voice-Controlled Smart Warehouse</h3> </div> </article> <article class="sol" data-cat="Warehouse & Logistics"> <div class="thumb"><img src="/design-assets/da-cfa04d9e8284.webp" alt="Multi-camera parking and ANPR illustration"></div> <div class="body"> <div class="meta"><span class="cat">Warehouse &amp; Logistics</span><span class="time"><i></i><span>25 Mins Deploy</span></span></div> <h3>Multi-Camera Parking &amp; ANPR</h3> </div> </article> <article class="sol" data-cat="Campus & Safety"> <div class="thumb"><img src="/design-assets/da-b59378b3518f.webp" alt="Worker fall and hazardous zone alert illustration"></div> <div class="body"> <div class="meta"><span class="cat">Campus &amp; Safety</span><span class="time"><i></i><span>10 Mins Deploy</span></span></div> <h3>Worker Fall &amp; Hazardous Zone Alert</h3> </div> </article> <article class="sol" data-cat="Campus & Safety"> <div class="thumb"><img src="/design-assets/da-fe9c8297cb56.webp" alt="Perimeter intrusion and loitering alert illustration"></div> <div class="body"> <div class="meta"><span class="cat">Campus &amp; Safety</span><span class="time"><i></i><span>15 Mins Deploy</span></span></div> <h3>Perimeter Intrusion &amp; Loitering Alert</h3> </div> </article> <article class="sol" data-cat="Embodied AI & Voice"> <div class="thumb"><img src="/design-assets/da-dff05b07bf35.webp" alt="Voice-directed robotic arm sorting illustration"></div> <div class="body"> <div class="meta"><span class="cat">Embodied AI &amp; Voice</span><span class="time"><i></i><span>30 Mins Deploy</span></span></div> <h3>Voice-Directed Robotic Arm Sorting</h3> </div> </article> <article class="sol" data-cat="Embodied AI & Voice"> <div class="thumb"><img src="/design-assets/da-cb2753b93a37.webp" alt="Offline industrial voice assistant illustration"></div> <div class="body"> <div class="meta"><span class="cat">Embodied AI &amp; Voice</span><span class="time"><i></i><span>25 Mins Deploy</span></span></div> <h3>Offline Industrial Voice Assistant</h3> </div> </article> <article class="sol" data-cat="Agriculture & Environment"> <div class="thumb"><img src="/design-assets/da-fb983ba263ef.webp" alt="Automated agriculture and climate loop illustration"></div> <div class="body"> <div class="meta"><span class="cat">Agriculture &amp; Environment</span><span class="time"><i></i><span>15 Mins Deploy</span></span></div> <h3>Automated Agriculture &amp; Climate Loop</h3> </div> </article> </div> <div class="more"> <a class="btn ink" href="#cta"><span>View all solutions</span><span aria-hidden="true">→</span></a> </div> </div> </section> <section id="workflow" class="flow"> <div class="wrap"> <div class="sec-head"> <div class="eyebrow"><i></i><span>03 / 04 Workflow</span></div> <h2>Full-Lifecycle Industrial Solution Workflow</h2> <p class="sec-sub">Far beyond code repositories, SenseCraft Solution guides you through consultation, generation, deployment, and ongoing operations</p> </div> <div class="steps"> <article class="step"> <div class="no"><b>01</b><span>STEP 01</span></div> <h3>Consultation &amp; Sizing</h3> <div class="kicker">Requirement Breakdown · Hardware Sizing</div> <p>Input camera count and accuracy needs. Search 40+ solutions and verify accessory BOM.</p> <div class="code"><span class="s">$</span> /solution-cli hub search "fall detection"</div> <div class="chips"><span>40+ Solutions</span><span>BOM Sizing</span></div> </article> <article class="step"> <div class="no"><b>02</b><span>STEP 02</span></div> <h3>One-Click Deployment</h3> <div class="kicker">Automated Precheck · Instant Demo</div> <p>Push to edge IPCs or cameras with prechecks and model loading for instant client demos.</p> <div class="code"><span class="s">$</span> /solutionctl deploy fall_detection --preset local</div> <div class="chips"><span>Env Precheck</span><span>Quick Demo</span></div> </article> <article class="step"> <div class="no"><b>03</b><span>STEP 03</span></div> <h3>Tuning &amp; System Ingestion</h3> <div class="kicker">Parameter Tuning · Seamless Integration</div> <p>Adjust thresholds and ROI online. Export standard MQTT &amp; REST data schemas in one click to connect to MES.</p> <div class="code"><span class="s">$</span> /solutionctl schema fall_detection --outputs</div> <div class="chips"><span>ROI Tuning</span><span>MES Bridge</span></div> </article> <article class="step"> <div class="no"><b>04</b><span>STEP 04</span></div> <h3>Diagnostics &amp; Healing</h3> <div class="kicker">Health Monitoring · 200+ Edge Gotchas</div> <p>Built-in doctor tool and 200+ hardware gotchas DB to pinpoint root causes and heal crashes.</p> <div class="code"><span class="s">$</span> /solution-cli gotchas --chip rk3588</div> <div class="chips"><span>App Monitor</span><span>Self-Healing</span></div> </article> </div> </div> </section> <section id="devices"> <div class="wrap"> <div class="sec-head"> <div class="eyebrow"><i></i><span>04 / 04 Devices</span></div> <h2>Broad Compatibility Across Seeed Edge Devices</h2> <p class="sec-sub">Supporting not only high-compute Jetson &amp; Rockchip NPU IPCs, but also deeply tuned for reCamera smart cameras, ReSpeaker voice audio kits, and Watcher embodied terminals</p> </div> <div class="dev-grid"> <article class="dev"> <div class="pic"><img src="/design-assets/da-c9418e1ce574.webp" alt="reComputer J4012 / J4011"></div> <span class="badge">Deep Tuned</span> <h3>reComputer J4012 / J4011</h3> <p class="spec">NVIDIA Jetson Orin NX (16GB/8GB)</p> <span class="cap"><i></i><span>Up to 100 TOPS Compute</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-e46d7620c6eb.webp" alt="reComputer J3011 / J3010"></div> <span class="badge">Plug &amp; Play</span> <h3>reComputer J3011 / J3010</h3> <p class="spec">NVIDIA Jetson Orin Nano (8GB/4GB)</p> <span class="cap"><i></i><span>Up to 40 TOPS Compute</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-748c8cb5b24e.webp" alt="reComputer R21 / R11 Industrial"></div> <span class="badge">Industrial Certified</span> <h3>reComputer R21 / R11 Industrial</h3> <p class="spec">Raspberry Pi 5 / CM4 + Hailo-8 (26 TOPS)</p> <span class="cap"><i></i><span>High-Efficiency Fanless</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-d5295c6bc259.webp" alt="reComputer RK3588"></div> <span class="badge">RKNN Accelerated</span> <h3>reComputer RK3588</h3> <p class="spec">Rockchip High-Performance NPU</p> <span class="cap"><i></i><span>6 TOPS NPU + 8K Decode</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-5c3a9f7d7d9f.webp" alt="reComputer RK3576"></div> <span class="badge">Ultra-Low Power</span> <h3>reComputer RK3576</h3> <p class="spec">Rockchip Energy-Efficient NPU</p> <span class="cap"><i></i><span>Energy-Efficient Edge Box</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-00d920dbdd06.webp" alt="reCamera Series"></div> <span class="badge">Instant Recognition</span> <h3>reCamera Series</h3> <p class="spec">Open-Source Smart AI Camera</p> <span class="cap"><i></i><span>In-Sensor Intelligence</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-c7529a9564fa.webp" alt="ReSpeaker Voice Series"></div> <span class="badge">Acoustic AI</span> <h3>ReSpeaker Voice Series</h3> <p class="spec">Audio Front-End &amp; Mic Array</p> <span class="cap"><i></i><span>Far-Field Voice &amp; DOA</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-a304c98fe674.webp" alt="SenseCAP Watcher"></div> <span class="badge">Embodied AI</span> <h3>SenseCAP Watcher</h3> <p class="spec">Embodied Voice &amp; Vision Terminal</p> <span class="cap"><i></i><span>On-Device Sensing</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-2acb9b2fb5dd.webp" alt="SenseCAP T1000-E"></div> <span class="badge">Slim Tracker</span> <h3>SenseCAP T1000-E</h3> <p class="spec">Semtech LR1110 + Nordic nRF52840</p> <span class="cap"><i></i><span>Card Tracker (LoRaWAN / Meshtastic)</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-a6d6a203f9a0.webp" alt="reTerminal DM"></div> <span class="badge">Industrial Panel PC</span> <h3>reTerminal DM</h3> <p class="spec">Raspberry Pi CM4 (10.1" Touch Screen)</p> <span class="cap"><i></i><span>IP65 Rugged · Industrial Fieldbus</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-88be8b0bef97.webp" alt="reTerminal D1001"></div> <span class="badge">Next-Gen RISC-V HMI</span> <h3>reTerminal D1001</h3> <p class="spec">ESP32-P4 + ESP32-C6 (8" Touch Screen)</p> <span class="cap"><i></i><span>Dual-Core RISC-V + Dual Mic Array</span></span> </article> <article class="dev"> <div class="pic"><img src="/design-assets/da-f01b2639e054.webp" alt="reTerminal E Series"></div> <span class="badge">Low-Power ePaper</span> <h3>reTerminal E Series</h3> <p class="spec">Industrial Ultra-Low Power ePaper</p> <span class="cap"><i></i><span>Zero Static Power · Sunlight-Readable</span></span> </article> </div> </div> </section> <section id="cta" style="padding-top:0"> <div class="wrap"> <div class="cta"> <div class="dots-in"></div> <div class="cta-text"> <span class="tag"><span class="dot"></span><span>Get Started</span></span> <h2>Industrial Solutions, Ready Out of the Box</h2> <p>Deeply co-optimized with Seeed edge hardware. Deploy with AI agents in one sentence, fully open source, and seamlessly integrate into your own systems.</p> <div class="cmd-row"> <span class="cmd"><span class="s">$</span><span>npx @seeed-studio/solution-cli install</span><button class="copy" data-cmd="npx @seeed-studio/solution-cli install" type="button">Copy</button></span> </div> <div class="actions"> <a class="btn lime" href="#solutions"><span>Explore 40+ Solutions</span><span aria-hidden="true">→</span></a> <a class="btn ghost" href="#top"><span>Download desktop app</span></a> </div> </div> <div class="art"> <img src="/design-assets/da-0f2dc95955c8.webp" alt="Seeed edge box with robotic arm"> </div> </div> </div> </section> <script>
+(function () {
+  // 方案筛选
+  var filters = document.querySelectorAll('#filters .filter');
+  var cards = document.querySelectorAll('#solGrid .sol');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-filter');
+      filters.forEach(function (b) { b.classList.toggle('on', b === btn); });
+      cards.forEach(function (card) {
+        var show = key === 'all' || card.getAttribute('data-cat') === key;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // 命令一键复制
+  document.querySelectorAll('.copy[data-cmd]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-cmd');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+})();
+</script>  </div> <script src="/sj-motion.js"></script> <!-- cross-page hash router:#compare / #products 等无页内目标时跳到站点路由 --> <script>
+(function () {
+  var ROUTES = { overview: '/tag/nvidia.html', compare: '/compare', products: '/products', projects: '/projects',
+    tutorials: '/tutorials', software: '/software', faq: '/faq',
+    resources: '/resources', support: '/support', ecosystem: '/ecosystem', flash: '/flash',
+    pinout: '/pinout', editor: '/editor' };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (!h || document.getElementById(h)) return;
+    if (ROUTES[h]) { e.preventDefault(); location.href = ROUTES[h]; }
+  }, true);
+})();
+</script> </div>   </main> <footer>  <div class="container"> <div class="footer-columns"> <div class="footer-col"> <h2 class="footer-col-title">Company</h2> <ul> <li> <a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact Us</a> </li><li> <a href="https://www.seeedstudio.com/about-us/" target="_blank" rel="noopener noreferrer">About Us</a> </li><li> <a href="https://www.seeedstudio.com/distributors.html" target="_blank" rel="noopener noreferrer">Become Distributor</a> </li><li> <a href="https://www.seeedstudio.com/join_us/" target="_blank" rel="noopener noreferrer">Join Us</a> </li><li> <a href="https://www.seeedstudio.com/community_events" target="_blank" rel="noopener noreferrer">Community Events</a> </li><li> <a href="https://www.seeedstudio.com/design-system" target="_blank" rel="noopener noreferrer">Seeedstudio Design System</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Products &amp; Solutions</h2> <ul> <li> <a href="https://www.seeedstudio.com/catalog.html" target="_blank" rel="noopener noreferrer">Product catalog</a> </li><li> <a href="https://www.seeedstudio.com/solutions-by-scenarios" target="_blank" rel="noopener noreferrer">Solution</a> </li><li> <a href="https://www.seeedstudio.com/fusion.html" target="_blank" rel="noopener noreferrer">Customization</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Customer Service</h2> <ul> <li> <a href="https://www.seeedstudio.com/get_help/ShippingOrder" target="_blank" rel="noopener noreferrer">Shipping &amp; Order</a> </li><li> <a href="https://www.seeedstudio.com/get_help/ReturnsRefund" target="_blank" rel="noopener noreferrer">Warranty &amp; Returns</a> </li><li> <a href="https://www.seeedstudio.com/get_help/PaymentInformation" target="_blank" rel="noopener noreferrer">Payment Information</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Support</h2> <ul> <li> <a href="https://aftersale.seeedstudio.com/home" target="_blank" rel="noopener noreferrer">Tech support</a> </li><li> <a href="https://support.seeed.cc/portal/en/kb/bazaar-service" target="_blank" rel="noopener noreferrer">FAQ</a> </li><li> <a href="https://www.seeedstudio.com/ranger-program" target="_blank" rel="noopener noreferrer">Wiki</a> </li><li> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a> </li> </ul> </div> <div class="footer-stay"> <h2 class="footer-col-title">Stay Tuned</h2> <form class="footer-newsletter-form" action="https://seeedstudio.us11.list-manage.com/subscribe/post?u=0c272aa6642cc5d058579205f&id=4b071a49e3" method="post" target="_blank"> <div class="footer-newsletter-field"> <input class="footer-newsletter-input" type="email" name="EMAIL" placeholder="Enter Email Address" autocomplete="email" aria-label="Enter Email Address" required> <button class="footer-newsletter-btn" type="submit" aria-label="Subscribe"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M9 5l7 7-7 7"></path> </svg> </button> </div> </form> <p class="footer-follow-tip">Stay up to date with the latest products, news and offers</p> <div class="footer-social" aria-label="Follow Seeed Studio"> <a href="https://www.reddit.com/r/Seeed_Studio/" target="_blank" rel="noopener noreferrer" aria-label="Reddit"> <i class="ph ph-reddit-logo" aria-hidden="true"></i> </a><a href="https://twitter.com/seeedstudio" target="_blank" rel="noopener noreferrer" aria-label="Twitter"> <i class="ph ph-twitter-logo" aria-hidden="true"></i> </a><a href="https://www.linkedin.com/company/seeedstudio" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"> <i class="ph ph-linkedin-logo" aria-hidden="true"></i> </a><a href="https://www.hackster.io/seeed" target="_blank" rel="noopener noreferrer" aria-label="Hackster"> <span class="footer-social-letter" aria-hidden="true">H</span> </a><a href="https://discord.com/invite/QqMgVwHT3X" target="_blank" rel="noopener noreferrer" aria-label="Discord"> <i class="ph ph-discord-logo" aria-hidden="true"></i> </a><a href="https://www.youtube.com/c/SeeedStudioSZ-" target="_blank" rel="noopener noreferrer" aria-label="YouTube"> <i class="ph ph-youtube-logo" aria-hidden="true"></i> </a><a href="https://github.com/Seeed-Studio" target="_blank" rel="noopener noreferrer" aria-label="GitHub"> <i class="ph ph-github-logo" aria-hidden="true"></i> </a><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"> <i class="ph ph-facebook-logo" aria-hidden="true"></i> </a><a href="https://www.instagram.com/seeedstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"> <i class="ph ph-instagram-logo" aria-hidden="true"></i> </a> </div> <a class="footer-google-badge" href="https://google.com/preferences/source?q=seeedstudio.com" target="_blank" rel="noopener noreferrer"> <svg class="footer-google-g" viewBox="0 0 24 24" aria-hidden="true"> <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.58v3h3.88c2.27-2.09 3.54-5.17 3.54-8.82z"></path> <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path> <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.79.14-1.56.38-2.29V6.62H1.29A11.96 11.96 0 0 0 0 12c0 1.94.47 3.77 1.29 5.38l3.98-3.09z"></path> <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"></path> </svg> <span>Add as a preferred source on Google</span> </a> </div> </div> <div class="footer-bottom"> <div class="footer-bottom-info"> <div class="footer-copyright"> <span>© 2008-2026 Seeed Technology Co.,Ltd. All rights reserved.</span> <span class="footer-trademark">NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> </div> <nav class="footer-legal" aria-label="Legal"> <a href="https://www.seeedstudio.com/sitemap.html/" target="_blank" rel="noopener noreferrer">Site Map</a><a href="https://www.seeedstudio.com/privacy_policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="https://www.seeedstudio.com/export_compliance/" target="_blank" rel="noopener noreferrer">Export Control Compliance</a><a href="https://www.seeedstudio.com/cvd-policy.html" target="_blank" rel="noopener noreferrer">Security Policy</a> </nav> <div class="footer-payments" aria-label="Accepted payment methods"> <span class="footer-payment" role="img" aria-label="Mastercard"> <svg viewBox="0 0 40 26" aria-hidden="true"> <circle cx="15" cy="13" r="10" fill="currentColor"></circle> <circle cx="25" cy="13" r="10" fill="currentColor" opacity=".55"></circle> </svg> </span> <span class="footer-payment" role="img" aria-label="Visa"> <svg viewBox="0 0 48 26" aria-hidden="true"> <text x="24" y="19" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="800" font-style="italic" fill="currentColor">VISA</text> </svg> </span> <span class="footer-payment" role="img" aria-label="McAfee"> <svg viewBox="0 0 62 26" aria-hidden="true"> <path d="M8 2l7 2.6v8.2c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V4.6L8 2z" fill="currentColor"></path> <path d="M5 8.5l3 3 3.5-4" fill="none" stroke="var(--x-chrome-bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path> <text x="19" y="17.5" font-family="Montserrat, Arial, sans-serif" font-size="10" font-weight="700" fill="currentColor">McAfee</text> </svg> </span> <span class="footer-payment" role="img" aria-label="PayPal"> <svg viewBox="0 0 62 26" aria-hidden="true"> <text x="31" y="19" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="800" font-style="italic" fill="currentColor">Pay<tspan opacity=".55">Pal</tspan></text> </svg> </span> </div> </div> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <!-- 客户端动态渲染用的线性图标（sjIcon），须先于页面脚本（已移至 head） --> <script src="/nav.js"></script> <script src="/effects.js"></script> <script src="/i18n-solutions.js"></script> <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>

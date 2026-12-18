@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jetson 新手引导区块 · HTML 还原</title>
+<style>
+  :root { --nb-bg:#f4f2ef; --nb-ink:#0b172c; --nb-sub:#56524c; --nb-green:#aec35d; --nb-btn:#97ab2f; --nb-btn-h:#86a024; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#191b20; color:#e6e9ee; font:14px/1.6 system-ui; padding:28px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .note { color:#8b93a1; margin:0 0 28px; }
+  .stage { margin:0 auto 56px; max-width:1280px; }
+  .stage h2 { color:#aeb6c2; font-size:14px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin:0 0 14px; }
+  .card { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+
+  /* ===== 区块 A:左 CTA + 右内容 ===== */
+  .nb-a { position:relative; background:var(--nb-bg); padding:64px 64px 72px; }
+  .nb-a .corner { position:absolute; right:24px; top:24px; display:flex; align-items:center; gap:10px; background:linear-gradient(135deg,#b9cf6b,#a2b951); color:#24300e; font:800 15px Montserrat,sans-serif; letter-spacing:.02em; padding:18px 26px; border-radius:14px; box-shadow:0 10px 24px rgba(122,142,55,.25); }
+  .nb-a .corner svg { width:20px; height:20px; }
+  .nb-copy { max-width:640px; }
+  .nb-pill { display:inline-flex; align-items:center; gap:8px; font:700 12px Montserrat,sans-serif; letter-spacing:.14em; color:var(--nb-btn); text-transform:uppercase; margin-bottom:18px; }
+  .nb-pill::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--nb-btn); box-shadow:0 0 0 4px rgba(151,171,47,.15); }
+  .nb-a h3 { font:800 clamp(34px,4vw,52px)/1.06 Montserrat,sans-serif; color:var(--nb-ink); letter-spacing:-.02em; margin:0 0 16px; }
+  .nb-a .lede { font:15.5px/1.7 Montserrat,sans-serif; color:var(--nb-sub); max-width:52ch; margin:0 0 30px; }
+  .nb-btn { display:inline-flex; align-items:center; gap:12px; background:var(--nb-btn); color:#fff; font:700 15px Montserrat,sans-serif; padding:17px 32px; border-radius:999px; text-decoration:none; box-shadow:0 12px 26px rgba(151,171,47,.3); transition:.2s; }
+  .nb-btn:hover { background:var(--nb-btn-h); transform:translateY(-1px); }
+  .nb-btn small { font-size:11px; font-weight:700; letter-spacing:.16em; opacity:.85; }
+  .nb-rows { margin-top:44px; display:grid; gap:20px; }
+  .nb-row { display:flex; gap:16px; align-items:center; background:#fff; border:1px solid #eae6df; border-radius:14px; padding:16px 20px; box-shadow:0 6px 18px rgba(11,23,44,.06); }
+  .nb-no { flex:none; width:40px; height:40px; border-radius:50%; background:#eff4dd; color:var(--nb-btn); font:800 14px Montserrat,sans-serif; display:flex; align-items:center; justify-content:center; }
+  .nb-row b { display:block; font:700 15px Montserrat,sans-serif; color:var(--nb-ink); margin-bottom:2px; }
+  .nb-row span { font:13px/1.5 Montserrat,sans-serif; color:var(--nb-sub); }
+  .nb-a .fig { margin-top:36px; }
+  .nb-a .fig img { width:100%; height:auto; border-radius:14px; display:block; }
+
+  /* ===== 区块 B:标题居中 + 三卡 + 底图 ===== */
+  .nb-b { position:relative; background:var(--nb-bg); padding:72px 64px 60px; text-align:center; }
+  .nb-b .corner { position:absolute; right:24px; top:24px; display:flex; align-items:center; gap:10px; background:linear-gradient(135deg,#c4d377,#a9be5b); color:#283408; font:800 14px Montserrat,sans-serif; padding:16px 24px; border-radius:999px; }
+  .nb-b h3 { font:800 clamp(34px,4vw,52px)/1.06 Montserrat,sans-serif; color:var(--nb-ink); letter-spacing:-.02em; margin:0 0 14px; }
+  .nb-b .lede { font:15.5px/1.7 Montserrat,sans-serif; color:var(--nb-sub); max-width:56ch; margin:0 auto 26px; }
+  .nb-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:44px 0 40px; text-align:left; }
+  .nb-card { background:#fff; border:1px solid #eae6df; border-radius:16px; padding:24px 22px; box-shadow:0 10px 26px rgba(11,23,44,.07); }
+  .nb-card img { width:44px; height:44px; object-fit:contain; margin-bottom:14px; }
+  .nb-card b { display:block; font:700 16px Montserrat,sans-serif; color:var(--nb-ink); margin-bottom:6px; }
+  .nb-card span { font:13px/1.55 Montserrat,sans-serif; color:var(--nb-sub); }
+  .nb-b .fig { overflow:hidden; border-radius:16px; border:1px solid #eae6df; }
+  .nb-b .fig img { width:100%; display:block; }
+
+  /* 图层位图对照 */
+  .refs { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:28px 0 8px; }
+  .refs img { width:100%; border-radius:10px; }
+  .refs em { display:block; color:#8b93a1; font-size:12px; margin-top:6px; font-style:normal; }
+
+  @media (max-width: 900px) {
+    body { padding:16px; }
+    .nb-a, .nb-b { padding:40px 22px 44px; }
+    .nb-cards { grid-template-columns:1fr; }
+    .nb-a .corner, .nb-b .corner { display:none; }
+    .refs { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<h1>Jetson 新手引导区块 · HTML 还原</h1>
+<p class="note">文案已从设计稿图层 OCR 提取；配色取图层主色；大图/装饰沿用设计稿位图素材。版式按图层坐标推定，细节可调。</p>
+
+<div class="stage">
+  <h2>区块 A · 左 CTA + 学习路径</h2>
+  <div class="card">
+    <section class="nb-a">
+      <div class="corner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Build · Create</div>
+      <div class="nb-copy">
+        <span class="nb-pill">GET STARTED</span>
+        <h3>New to Jetson?</h3>
+        <p class="lede">Start your edge AI journey with step-by-step guides, ready-to-use kits and community support — from first boot to real-world deployment.</p>
+        <a class="nb-btn" href="#">Explore Learning Resources <small>→</small></a>
+      </div>
+      <div class="nb-rows">
+        <div class="nb-row"><span class="nb-no">01</span><div><b>reComputer for Beginners</b><span>Learn the basics of Jetson Orin</span></div></div>
+        <div class="nb-row"><span class="nb-no">02</span><div><b>Mobile Robot Full-Stack</b><span>Build a ROS2 robot from scratch</span></div></div>
+        <div class="nb-row"><span class="nb-no">03</span><div><b>Seeed Wiki</b><span>Browse 300+ tutorials and guides</span></div></div>
+      </div>
+      <div class="fig"><img src="A07.png" alt="Jetson 产品视觉"></div>
+    </section>
+  </div>
+</div>
+
+<div class="stage">
+  <h2>区块 B · 居中标题 + 三卡 + 演示图</h2>
+  <div class="card">
+    <section class="nb-b">
+      <div class="corner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>Learn by Doing</div>
+      <span class="nb-pill">GET STARTED</span>
+      <h3>New to Jetson?</h3>
+      <p class="lede">Start your edge AI journey with step-by-step guides, ready-to-use kits and community support — from first boot to real-world deployment.</p>
+      <a class="nb-btn" href="#">Explore Learning Resources <small>→</small></a>
+      <div class="nb-cards">
+        <div class="nb-card"><img src="B11.png" alt=""><b>reComputer for Beginners</b><span>Learn the basics of Jetson Orin</span></div>
+        <div class="nb-card"><img src="B13.png" alt=""><b>Mobile Robot Full-Stack</b><span>Build a ROS2 robot from scratch</span></div>
+        <div class="nb-card"><img src="B14.png" alt=""><b>Seeed Wiki</b><span>Browse 300+ tutorials and guides</span></div>
+      </div>
+      <div class="fig"><img src="B08.png" alt="Jetson 代码示例"></div>
+    </section>
+  </div>
+</div>
+
+<div class="stage">
+  <h2>设计稿整图（对照）</h2>
+  <div class="refs">
+    <div><img src="Jetson区块A.png" alt="区块A 原稿"><em>区块 A 原稿</em></div>
+    <div><img src="Jetson区块B.png" alt="区块B 原稿"><em>区块 B 原稿</em></div>
+  </div>
+</div>
+</body>
+</html>

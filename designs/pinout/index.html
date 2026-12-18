@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en" data-i18n="true"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><!-- 主题/语言在首屏渲染前内联执行：不依赖外部 js 加载、路径或缓存 --><script>/* Theme / language bootstrap.
+   Loaded synchronously in <head> by every page so the theme is applied before
+   first paint (no light flash on a dark page).
+
+   Order of preference: saved preference → OS colour scheme → light (the brand
+   default). The visual system ships both palettes: light "Xiao" paper and the
+   deep navy night palette defined in theme-dark.css.
+
+   The saved preference is mirrored to three stores because the site is opened
+   in contexts that block some of them (in-app webviews, sandboxed previews,
+   storage-partitioned iframes). localStorage is the primary store; the cookie
+   survives when only localStorage is blocked, and window.name survives a
+   same-tab page switch even when both storage and cookies are unavailable. */
+(function () {
+  var root = document.documentElement;
+  var KEY = 'jetson-theme';
+  var ONE_YEAR = 60 * 60 * 24 * 365;
+
+  // Progressive enhancement hook: scroll-reveal states only apply when JS runs.
+  root.classList.add('js');
+
+  function valid(value) {
+    return value === 'light' || value === 'dark' ? value : null;
+  }
+  function readCookie() {
+    var m = document.cookie.match(/(?:^|;\s*)jetson-theme=(dark|light)(?:;|$)/);
+    return m ? m[1] : null;
+  }
+  function readName() {
+    var m = /(?:^|;)jetson-theme=(dark|light)(?:;|$)/.exec(window.name || '');
+    return m ? m[1] : null;
+  }
+  function readSaved() {
+    try {
+      var stored = valid(localStorage.getItem(KEY));
+      if (stored) return stored;
+    } catch (e) {}
+    return readCookie() || readName();
+  }
+
+  // Shared writer: nav.js calls this so every store stays in step.
+  window.jetsonPersistTheme = function (next) {
+    if (!valid(next)) return;
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    try { document.cookie = KEY + '=' + next + '; path=/; max-age=' + ONE_YEAR + '; SameSite=Lax'; } catch (e) {}
+    try {
+      var rest = String(window.name || '')
+        .replace(/(?:^|;)jetson-theme=(?:dark|light)(?:;|$)/g, ';')
+        .replace(/^;+|;+$/g, '');
+      window.name = (rest ? rest + ';' : '') + KEY + '=' + next;
+    } catch (e) {}
+  };
+
+  var theme = readSaved();
+  if (theme) {
+    // Coming from the cookie/window.name fallback (blocked storage, or a moved
+    // origin): seed the primary store so the next tab starts where this one is.
+    try {
+      if (localStorage.getItem(KEY) !== theme) window.jetsonPersistTheme(theme);
+    } catch (e) {
+      window.jetsonPersistTheme(theme);
+    }
+  } else {
+    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  root.setAttribute('data-theme', theme);
+  root.style.colorScheme = theme;
+
+  // Only pages that ship a CN dictionary can honour a saved language.
+  if (root.hasAttribute('data-i18n')) {
+    try {
+      var lang = localStorage.getItem('jetson-lang');
+      if (lang === 'cn' || lang === 'en') root.setAttribute('lang', lang === 'cn' ? 'zh-CN' : 'en');
+    } catch (e) {}
+  }
+
+  // Keep the browser chrome in step with the page surface.
+  window.jetsonThemeMeta = function (next) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0b122e' : '#f7faf7');
+  };
+  window.jetsonThemeMeta(theme);
+
+  function paint(next) {
+    if (!valid(next) || root.getAttribute('data-theme') === next) return;
+    root.setAttribute('data-theme', next);
+    root.style.colorScheme = next;
+    window.jetsonThemeMeta(next);
+    document.dispatchEvent(new CustomEvent('jetson:themechange', { detail: { theme: next } }));
+  }
+
+  // Another tab flipped the theme: follow it without a reload.
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) paint(e.newValue);
+  });
+
+  // Tab switching / wake / bfcache restore: re-read the shared preference in
+  // case the storage event was missed while this tab was frozen or hidden.
+  function syncSaved() {
+    var saved = readSaved();
+    if (saved) paint(saved);
+  }
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) syncSaved();
+  });
+  window.addEventListener('focus', syncSaved);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) syncSaved();
+  });
+
+  // Some browser extensions / forced-light helpers rewrite <html data-theme>
+  // after page scripts run (observed: data-theme/style.colorScheme reset to
+  // light while our saved preference is dark). Re-assert the saved preference
+  // whenever anything external touches theme attributes. Frozen design boards
+  // opt out via data-theme-locked.
+  function enforceSaved() {
+    if (root.hasAttribute('data-theme-locked')) return;
+    var saved = readSaved();
+    if (!saved) return;
+    if (root.getAttribute('data-theme') !== saved) root.setAttribute('data-theme', saved);
+    if (root.style.colorScheme !== saved) root.style.colorScheme = saved;
+    window.jetsonThemeMeta(saved);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(enforceSaved).observe(root, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'style', 'data-theme-locked']
+    });
+  }
+  document.addEventListener('DOMContentLoaded', enforceSaved);
+  window.addEventListener('load', enforceSaved);
+  setTimeout(enforceSaved, 0);
+  setTimeout(enforceSaved, 400);
+  setTimeout(enforceSaved, 1500);
+})();
+</script><!-- 悬停/点按导航链接时预取目标页 HTML（支持 Speculation Rules 的浏览器），换页更跟手 --><script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script><!-- 首帧底色：在外部 CSS 到达前就锁定主题底色，避免暗色页闪白/看起来像切回日间 --><style>
+      html { background: #f7faf7; }
+      html[data-theme="dark"] { background: #0b122e; color: #eef1fa; }
+    </style><!-- 客户端动态渲染用的线性图标（sjIcon）。放在 head：页面里立即执行的
+         内联脚本（Wiki 卡片、筛选器等）也会用到它，必须早于所有页面脚本。 --><script src="/sj-icons.js"></script><title>Seeed Jetson — Pinout</title><meta name="description" content="40-pin 交互引脚图"><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- 正文 / UI 全站用 Montserrat；产品与技术页的标题用 Sora；眉标 / 型号 / 元信息用 JetBrains Mono。
+         浏览器只会下载页面实际用到的字族，xiao 系页面不会加载 Sora 字体文件。 --><!-- Google Fonts 异步加载：不阻塞首屏渲染（网络不可达时退回系统字体） --><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript><link rel="stylesheet" href="/phosphor/phosphor.css"><link rel="stylesheet" href="/_astro/SiteLayout.S3mDMLVU.css"><link rel="stylesheet" href="/_astro/overview.B7dlil0w.css"><link rel="stylesheet" href="/_astro/Selector.C599w15A.css"><link rel="stylesheet" href="/_astro/_id_.Cf2Wfc0D.css"><link rel="stylesheet" href="/_astro/xiao.Zg_-_Rxl.css"><link rel="stylesheet" href="/_astro/tutorials.DmbZvM8u.css"><link rel="stylesheet" href="/_astro/Docs.B988SMps.css"><link rel="stylesheet" href="/_astro/SjPage.BuhMdTBZ.css"><link rel="stylesheet" href="/_astro/Body.uglvkHGs.css"><link rel="stylesheet" href="/_astro/Body.C_ItQFLV.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/tag/nvidia.html" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/tag/nvidia.html" data-page="index">Home</a><a href="/products" data-page="products" data-cn="产品选型">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content"> <div class="design-page"> <script>(function(){const page = "pinout";
+const dark = false;
+
+  document.documentElement.setAttribute('data-sj-page', page);
+  if (dark) document.documentElement.classList.add('sj-dark');
+})();</script> <div class="sjf">  <section class="hero container"> <div class="kicker">Expansion header · Classic J401 &amp; Super J401</div> <h1>40-pin header pinout</h1> <p class="lede">Click any pin to inspect its module signal, ball, SoC signal, default usage and alternate function. Pin data follows the NVIDIA Jetson Linux (L4T) pinmux configuration for the reComputer Classic J401 and reComputer Super J401 carrier boards.</p> <p class="hero-note">Only reComputer Classic J401 and reComputer Super J401 expose the 40-pin expansion header — other Seeed Jetson carrier boards do not break out a 40-pin header.</p> <p class="hero-note">Sources: <a href="https://wiki.seeedstudio.com/J401_carrierboard_Hardware_Interfaces_Usage/" target="_blank" rel="noopener">Classic J401 hardware wiki</a> · <a href="https://wiki.seeedstudio.com/recomputer_jetson_super_hardware_interfaces_usage/" target="_blank" rel="noopener">Super J401 hardware wiki</a> · <a href="https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/HR/ConfiguringTheJetsonExpansionHeaders.html" target="_blank" rel="noopener">Jetson Linux (L4T) guide</a></p> </section> <section class="container"> <div class="board-bar"> <div class="board-switch" id="boardSwitch" role="tablist" aria-label="Carrier board"> <button type="button" class="board-tab on" role="tab" aria-selected="true" data-board="classic">reComputer Classic J401</button> <button type="button" class="board-tab" role="tab" aria-selected="false" data-board="super">reComputer Super J401</button> </div> <p class="board-diff-note" id="boardDiffNote"></p> </div> <div class="filters" id="filters"> <button class="f-chip on" data-type="all">All</button> <button class="f-chip" data-type="power">5V Power</button> <button class="f-chip" data-type="3v3">3.3V Power</button> <button class="f-chip" data-type="gnd">Ground</button> <button class="f-chip" data-type="gpio">GPIO</button> <button class="f-chip" data-type="uart">UART</button> <button class="f-chip" data-type="i2c">I²C</button> <button class="f-chip" data-type="spi">SPI</button> <button class="f-chip" data-type="i2s">I²S</button> </div> <div class="legend" id="legend"></div> <div class="pin-layout"> <div class="header"> <div class="header-title"><b>40-pin expansion header</b><span>top view</span></div> <div class="pin-cols"> <div class="pin-col" id="colOdd"></div> <div class="pin-col" id="colEven"></div> </div> </div> <aside class="detail" id="detail"> <div class="d-empty">Select a pin on the header to see its details.</div> </aside> </div> </section> <script>
+(function () {
+  // Pin map: NVIDIA Jetson Linux (L4T) pinmux tables (Linux_for_Tegra)
+  // Classic J401 = tegra234-mb1-bct-pinmux-p3767-hdmi-a03.dtsi
+  // Super J401   = recomputer-super-orin-j401-pinmux-p3767-hdmi-a03.dtsi
+  // p pin · t type · sig SODIMM signal · sodimm pin# · ball BGA ball · soc SoC signal
+  // u default usage · dmux default pinmux · alt alternate · st default state by board
+  var PINS = [{"p":1,"t":"3v3","u":"Main 3.3V Supply"},{"p":2,"t":"power","u":"Main 5.0V Supply"},{"p":3,"t":"i2c","sig":"I2C1_SDA","sodimm":191,"ball":"PDD.02","soc":"GEN8_I2C_SDA","u":"I²C #1 Data","dmux":"I2C8_DAT (SFIO0)","alt":"GPIO3_PDD.02 (GPIO)","st":{"classic":"Bidirectional","super":"Bidirectional"}},{"p":4,"t":"power","u":"Main 5.0V Supply"},{"p":5,"t":"i2c","sig":"I2C1_SCL","sodimm":189,"ball":"PDD.01","soc":"GEN8_I2C_SCL","u":"I²C #1 Clock","dmux":"I2C8_CLK (SFIO0)","alt":"GPIO3_PDD.01 (GPIO)","st":{"classic":"Bidirectional","super":"Bidirectional"}},{"p":6,"t":"gnd","u":"Ground"},{"p":7,"t":"gpio","sig":"GPIO09","sodimm":211,"ball":"PAC.06","soc":"SOC_GPIO59","u":"GPIO","dmux":"GPIO3_PAC.06 (GPIO)","alt":"AUD_MCLK (SFIO0)","st":{"classic":"Input · internal pull-up","super":"Input · internal pull-up"}},{"p":8,"t":"uart","sig":"UART1_TXD","sodimm":203,"ball":"PR.02","soc":"UART1_TX","u":"UART #1 Transmit","dmux":"UA3_TXD (SFIO0)","alt":"GPIO3_PR.02 (GPIO)","st":{"classic":"Output · no pull","super":"Output · no pull"}},{"p":9,"t":"gnd","u":"Ground"},{"p":10,"t":"uart","sig":"UART1_RXD","sodimm":205,"ball":"PR.03","soc":"UART1_RX","u":"UART #1 Receive","dmux":"UA3_RXD (SFIO0)","alt":"GPIO3_PR.03 (GPIO)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":11,"t":"uart","sig":"UART1_RTS*","sodimm":207,"ball":"PR.04","soc":"UART1_RTS","u":"GPIO","dmux":"GPIO3_PR.04 (GPIO)","alt":"UA3_RTS (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":12,"t":"i2s","sig":"I2S0_SCLK","sodimm":199,"ball":"PH.07","soc":"SOC_GPIO41","u":"GPIO","dmux":"GPIO3_PH.07 (GPIO)","alt":"I2S2_SCLK (SFIO1)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":13,"t":"spi","sig":"SPI1_SCK","sodimm":106,"ball":"PY.00","soc":"SPI3_SCK","u":"GPIO","dmux":"GPIO3_PY.00 (GPIO)","alt":"SPI3_SCK (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":14,"t":"gnd","u":"Ground"},{"p":15,"t":"gpio","sig":"GPIO12","sodimm":218,"ball":"PN.01","soc":"SOC_GPIO39","u":"GPIO","dmux":"GPIO3_PN.01 (GPIO)","alt":"GP_PWM1 (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":16,"t":"spi","sig":"SPI1_CS1*","sodimm":112,"ball":"PY.04","soc":"SPI3_CS1","u":"GPIO","dmux":"GPIO3_PY.04 (GPIO)","alt":"SPI3_CS1 (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":17,"t":"3v3","u":"Main 3.3V Supply"},{"p":18,"t":"spi","sig":"SPI1_CS0*","sodimm":110,"ball":"PY.03","soc":"SPI3_CS0","u":"GPIO","dmux":"GPIO3_PY.03 (GPIO)","alt":"SPI3_CS0 (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":19,"t":"spi","sig":"SPI0_MOSI","sodimm":89,"ball":"PZ.05","soc":"SPI1_MOSI","u":"GPIO","dmux":"GPIO3_PZ.05 (GPIO)","alt":"SPI1_DOUT (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":20,"t":"gnd","u":"Ground"},{"p":21,"t":"spi","sig":"SPI0_MISO","sodimm":93,"ball":"PZ.04","soc":"SPI1_MISO","u":"GPIO","dmux":"GPIO3_PZ.04 (GPIO)","alt":"SPI1_DIN (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":22,"t":"spi","sig":"SPI1_MISO","sodimm":108,"ball":"PY.01","soc":"SPI3_MISO","u":"GPIO","dmux":"GPIO3_PY.01 (GPIO)","alt":"SPI3_DIN (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":23,"t":"spi","sig":"SPI0_SCK","sodimm":91,"ball":"PZ.03","soc":"SPI1_SCK","u":"GPIO","dmux":"GPIO3_PZ.03 (GPIO)","alt":"SPI1_SCK (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":24,"t":"spi","sig":"SPI0_CS0*","sodimm":95,"ball":"PZ.06","soc":"SPI1_CS0","u":"GPIO","dmux":"GPIO3_PZ.06 (GPIO)","alt":"SPI1_CS0 (SFIO0)","st":{"classic":"Input · internal pull-up","super":"Input · internal pull-up"}},{"p":25,"t":"gnd","u":"Ground"},{"p":26,"t":"spi","sig":"SPI0_CS1*","sodimm":97,"ball":"PZ.07","soc":"SPI1_CS1","u":"GPIO","dmux":"GPIO3_PZ.07 (GPIO)","alt":"SPI1_CS1 (SFIO0)","st":{"classic":"Input · internal pull-up","super":"Input · internal pull-up"}},{"p":27,"t":"i2c","sig":"I2C0_SDA","sodimm":187,"ball":"PDD.00","soc":"GEN2_I2C_SDA","u":"I²C #0 Data","dmux":"I2C2_DAT (SFIO0)","alt":"GPIO3_PDD.00 (GPIO)","st":{"classic":"Bidirectional","super":"Bidirectional"}},{"p":28,"t":"i2c","sig":"I2C0_SCL","sodimm":185,"ball":"PCC.07","soc":"GEN2_I2C_SCL","u":"I²C #0 Clock","dmux":"I2C2_CLK (SFIO0)","alt":"GPIO3_PCC.07 (GPIO)","st":{"classic":"Bidirectional","super":"Bidirectional"}},{"p":29,"t":"gpio","sig":"GPIO01","sodimm":118,"ball":"PQ.05","soc":"SOC_GPIO32","u":"GPIO","dmux":"GPIO3_PQ.05 (GPIO)","alt":"EXTPERIPH3_CLK (SFIO1)","st":{"classic":"Input · internal pull-up","super":"Input · internal pull-up"}},{"p":30,"t":"gnd","u":"Ground"},{"p":31,"t":"gpio","sig":"GPIO11","sodimm":216,"ball":"PQ.06","soc":"SOC_GPIO33","u":"GPIO","dmux":"GPIO3_PQ.06 (GPIO)","alt":"EXTPERIPH4_CLK (SFIO1)","st":{"classic":"Input · internal pull-up","super":"Output · low (0)"},"diff":true},{"p":32,"t":"gpio","sig":"GPIO07","sodimm":206,"ball":"PG.06","soc":"SOC_GPIO19","u":"GPIO","dmux":"GPIO3_PG.06 (GPIO)","alt":"GP_PWM7 (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Output · low (0)"},"diff":true},{"p":33,"t":"gpio","sig":"GPIO13","sodimm":228,"ball":"PH.00","soc":"SOC_GPIO21","u":"GPIO","dmux":"GPIO3_PH.00 (GPIO)","alt":"GP_PWM5 (SFIO1)","st":{"classic":"Input · internal pull-down","super":"Output · no pull"},"diff":true},{"p":34,"t":"gnd","u":"Ground"},{"p":35,"t":"i2s","sig":"I2S0_FS","sodimm":197,"ball":"PI.02","soc":"SOC_GPIO44","u":"GPIO","dmux":"GPIO3_PI.02 (GPIO)","alt":"I2S2_LRCK (SFIO1)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":36,"t":"uart","sig":"UART1_CTS*","sodimm":209,"ball":"PR.05","soc":"UART1_CTS","u":"GPIO","dmux":"GPIO3_PR.05 (GPIO)","alt":"UA3_CTS (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":37,"t":"spi","sig":"SPI1_MOSI","sodimm":104,"ball":"PY.02","soc":"SPI3_MOSI","u":"GPIO","dmux":"GPIO3_PY.02 (GPIO)","alt":"SPI3_DOUT (SFIO0)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":38,"t":"i2s","sig":"I2S0_DIN","sodimm":195,"ball":"PI.01","soc":"SOC_GPIO43","u":"GPIO","dmux":"GPIO3_PI.01 (GPIO)","alt":"I2S2_SDATA_IN (SFIO1)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}},{"p":39,"t":"gnd","u":"Ground"},{"p":40,"t":"i2s","sig":"I2S0_DOUT","sodimm":193,"ball":"PI.00","soc":"SOC_GPIO42","u":"GPIO","dmux":"GPIO3_PI.00 (GPIO)","alt":"I2S2_SDATA_OUT (SFIO1)","st":{"classic":"Input · internal pull-down","super":"Input · internal pull-down"}}];
+
+  var BOARDS = {
+    classic: {
+      name: 'reComputer Classic J401',
+      diff: 'Classic J401 defaults: pins 31-33 are inputs with internal pulls — GPIO11 (pin 31) pull-up; GPIO07 (pin 32) pull-down; GPIO13 (pin 33) pull-down.',
+      wiki: 'https://wiki.seeedstudio.com/J401_carrierboard_Hardware_Interfaces_Usage/',
+      wikiLabel: 'Classic J401 hardware wiki ↗'
+    },
+    super: {
+      name: 'reComputer Super J401',
+      diff: 'Super J401 defaults: GPIO11 (pin 31) and GPIO07 (pin 32) are output-low; GPIO13 (pin 33) is output with no pull. Classic J401 keeps pins 31-33 as inputs.',
+      wiki: 'https://wiki.seeedstudio.com/recomputer_jetson_super_hardware_interfaces_usage/',
+      wikiLabel: 'Super J401 hardware wiki ↗'
+    }
+  };
+
+  var TYPE_LABEL = {
+    power: '5V Power', '3v3': '3.3V Power', gnd: 'Ground', gpio: 'GPIO',
+    uart: 'UART', i2c: 'I²C', spi: 'SPI', i2s: 'I²S'
+  };
+  var TYPE_COLOR = {
+    power: 'var(--c-power)', '3v3': 'var(--c-3v3)', gnd: 'var(--c-gnd)', gpio: 'var(--c-gpio)',
+    uart: 'var(--c-uart)', i2c: 'var(--c-i2c)', spi: 'var(--c-spi)', i2s: 'var(--c-i2s)'
+  };
+
+  var colOdd = document.getElementById('colOdd');
+  var colEven = document.getElementById('colEven');
+  var detail = document.getElementById('detail');
+  var legend = document.getElementById('legend');
+  var boardDiffNote = document.getElementById('boardDiffNote');
+  var boardSwitch = document.getElementById('boardSwitch');
+  var filter = 'all';
+  var board = 'classic';
+  var active = 3;
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function pinName(p) { return p.sig || TYPE_LABEL[p.t]; }
+
+  function row(p) {
+    var el = document.createElement('div');
+    el.className = 'pin-row' + (p.p === active ? ' active' : '') + (p.diff ? ' is-diff' : '') +
+      (filter !== 'all' && p.t !== filter ? ' dim' : '');
+    el.dataset.type = p.t;
+    el.dataset.pin = p.p;
+    el.innerHTML = '<span class="pin-num">' + p.p + '</span>' +
+      '<span class="pin-meta"><span class="pin-name">' + esc(pinName(p)) +
+      (p.diff ? ' <i class="pin-tag">diff</i>' : '') + '</span>' +
+      '<span class="pin-use">' + esc(p.u) + '</span></span>';
+    el.addEventListener('click', function () { select(p.p); });
+    return el;
+  }
+
+  function renderPins() {
+    colOdd.innerHTML = '';
+    colEven.innerHTML = '';
+    PINS.forEach(function (p) {
+      (p.p % 2 ? colOdd : colEven).appendChild(row(p));
+    });
+    if (window.applyI18nTo) {
+      window.applyI18nTo(colOdd);
+      window.applyI18nTo(colEven);
+    }
+  }
+
+  function renderLegend() {
+    var seen = [];
+    PINS.forEach(function (p) { if (seen.indexOf(p.t) < 0) seen.push(p.t); });
+    legend.innerHTML = seen.map(function (t) {
+      return '<span class="legend-item"><span class="legend-dot" style="background:' + TYPE_COLOR[t] + '"></span>' + TYPE_LABEL[t] + '</span>';
+    }).join('');
+    if (window.applyI18nTo) window.applyI18nTo(legend);
+  }
+
+  function renderBoardMeta() {
+    boardDiffNote.textContent = BOARDS[board].diff;
+    boardSwitch.querySelectorAll('.board-tab').forEach(function (btn) {
+      var on = btn.dataset.board === board;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    if (window.applyI18nTo) window.applyI18nTo(boardDiffNote);
+  }
+
+  function select(n) {
+    var p = PINS.find(function (x) { return x.p === n; });
+    if (!p) return;
+    active = n;
+    document.querySelectorAll('.pin-row').forEach(function (r) {
+      r.classList.toggle('active', +r.dataset.pin === n);
+    });
+
+    var meta;
+    if (p.st) {
+      var state = p.st[board];
+      meta =
+        '<div class="d-row"><dt>Module signal</dt><dd>' + esc(p.sig) + '</dd></div>' +
+        '<div class="d-row"><dt>SODIMM pin</dt><dd>' + esc(p.sodimm) + '</dd></div>' +
+        '<div class="d-row"><dt>BGA ball</dt><dd>' + esc(p.ball) + '</dd></div>' +
+        '<div class="d-row"><dt>SoC signal</dt><dd>' + esc(p.soc) + '</dd></div>' +
+        '<div class="d-row"><dt>Default usage</dt><dd>' + esc(p.u) + '</dd></div>' +
+        '<div class="d-row"><dt>Default mux</dt><dd>' + esc(p.dmux) + '</dd></div>' +
+        '<div class="d-row"><dt>Alternate</dt><dd>' + esc(p.alt) + '</dd></div>' +
+        '<div class="d-row"><dt>Default state</dt><dd class="d-state">' + esc(state) + '</dd></div>' +
+        (p.diff
+          ? '<div class="d-diff"><b>Board difference</b>' +
+            '<span><em>Classic J401:</em> ' + esc(p.st.classic) + '</span>' +
+            '<span><em>Super J401:</em> ' + esc(p.st.super) + '</span></div>'
+          : '');
+    } else {
+      meta = '<div class="d-row"><dt>Default usage</dt><dd>' + esc(p.u) + '</dd></div>';
+    }
+
+    var b = BOARDS[board];
+    detail.innerHTML =
+      '<div class="d-num">Pin ' + p.p + '</div>' +
+      '<h2>' + esc(pinName(p)) + '</h2>' +
+      '<span class="d-type">' + TYPE_LABEL[p.t] + '</span>' +
+      '<dl>' + meta + '</dl>' +
+      '<div class="d-links">' +
+        '<a href="' + b.wiki + '" target="_blank" rel="noopener">' + esc(b.wikiLabel) + '</a>' +
+        '<a href="https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/HR/ConfiguringTheJetsonExpansionHeaders.html" target="_blank" rel="noopener">Jetson Linux (L4T) expansion header guide ↗</a>' +
+      '</div>';
+    if (window.applyI18nTo) window.applyI18nTo(detail);
+  }
+
+  boardSwitch.addEventListener('click', function (e) {
+    var btn = e.target.closest('.board-tab');
+    if (!btn) return;
+    board = btn.dataset.board;
+    renderBoardMeta();
+    renderPins();
+    select(active);
+  });
+
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var chip = e.target.closest('.f-chip');
+    if (!chip) return;
+    document.querySelectorAll('.f-chip').forEach(function (c) { c.classList.remove('on'); });
+    chip.classList.add('on');
+    filter = chip.dataset.type;
+    document.querySelectorAll('.pin-row').forEach(function (r) {
+      r.classList.toggle('dim', filter !== 'all' && r.dataset.type !== filter);
+    });
+  });
+
+  document.addEventListener('jetson:langchange', function () {
+    renderBoardMeta();
+    renderLegend();
+    renderPins();
+    select(active);
+  });
+
+  renderBoardMeta();
+  renderLegend();
+  renderPins();
+  select(active);
+})();
+</script>  </div> <script src="/sj-motion.js"></script> <!-- cross-page hash router:#compare / #products 等无页内目标时跳到站点路由 --> <script>
+(function () {
+  var ROUTES = { overview: '/tag/nvidia.html', compare: '/compare', products: '/products', projects: '/projects',
+    tutorials: '/tutorials', software: '/software', faq: '/faq',
+    resources: '/resources', support: '/support', ecosystem: '/ecosystem', flash: '/flash',
+    pinout: '/pinout', editor: '/editor' };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (!h || document.getElementById(h)) return;
+    if (ROUTES[h]) { e.preventDefault(); location.href = ROUTES[h]; }
+  }, true);
+})();
+</script> </div>   </main> <footer>  <div class="container"> <div class="footer-columns"> <div class="footer-col"> <h2 class="footer-col-title">Company</h2> <ul> <li> <a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact Us</a> </li><li> <a href="https://www.seeedstudio.com/about-us/" target="_blank" rel="noopener noreferrer">About Us</a> </li><li> <a href="https://www.seeedstudio.com/distributors.html" target="_blank" rel="noopener noreferrer">Become Distributor</a> </li><li> <a href="https://www.seeedstudio.com/join_us/" target="_blank" rel="noopener noreferrer">Join Us</a> </li><li> <a href="https://www.seeedstudio.com/community_events" target="_blank" rel="noopener noreferrer">Community Events</a> </li><li> <a href="https://www.seeedstudio.com/design-system" target="_blank" rel="noopener noreferrer">Seeedstudio Design System</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Products &amp; Solutions</h2> <ul> <li> <a href="https://www.seeedstudio.com/catalog.html" target="_blank" rel="noopener noreferrer">Product catalog</a> </li><li> <a href="https://www.seeedstudio.com/solutions-by-scenarios" target="_blank" rel="noopener noreferrer">Solution</a> </li><li> <a href="https://www.seeedstudio.com/fusion.html" target="_blank" rel="noopener noreferrer">Customization</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Customer Service</h2> <ul> <li> <a href="https://www.seeedstudio.com/get_help/ShippingOrder" target="_blank" rel="noopener noreferrer">Shipping &amp; Order</a> </li><li> <a href="https://www.seeedstudio.com/get_help/ReturnsRefund" target="_blank" rel="noopener noreferrer">Warranty &amp; Returns</a> </li><li> <a href="https://www.seeedstudio.com/get_help/PaymentInformation" target="_blank" rel="noopener noreferrer">Payment Information</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Support</h2> <ul> <li> <a href="https://aftersale.seeedstudio.com/home" target="_blank" rel="noopener noreferrer">Tech support</a> </li><li> <a href="https://support.seeed.cc/portal/en/kb/bazaar-service" target="_blank" rel="noopener noreferrer">FAQ</a> </li><li> <a href="https://www.seeedstudio.com/ranger-program" target="_blank" rel="noopener noreferrer">Wiki</a> </li><li> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a> </li> </ul> </div> <div class="footer-stay"> <h2 class="footer-col-title">Stay Tuned</h2> <form class="footer-newsletter-form" action="https://seeedstudio.us11.list-manage.com/subscribe/post?u=0c272aa6642cc5d058579205f&id=4b071a49e3" method="post" target="_blank"> <div class="footer-newsletter-field"> <input class="footer-newsletter-input" type="email" name="EMAIL" placeholder="Enter Email Address" autocomplete="email" aria-label="Enter Email Address" required> <button class="footer-newsletter-btn" type="submit" aria-label="Subscribe"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M9 5l7 7-7 7"></path> </svg> </button> </div> </form> <p class="footer-follow-tip">Stay up to date with the latest products, news and offers</p> <div class="footer-social" aria-label="Follow Seeed Studio"> <a href="https://www.reddit.com/r/Seeed_Studio/" target="_blank" rel="noopener noreferrer" aria-label="Reddit"> <i class="ph ph-reddit-logo" aria-hidden="true"></i> </a><a href="https://twitter.com/seeedstudio" target="_blank" rel="noopener noreferrer" aria-label="Twitter"> <i class="ph ph-twitter-logo" aria-hidden="true"></i> </a><a href="https://www.linkedin.com/company/seeedstudio" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"> <i class="ph ph-linkedin-logo" aria-hidden="true"></i> </a><a href="https://www.hackster.io/seeed" target="_blank" rel="noopener noreferrer" aria-label="Hackster"> <span class="footer-social-letter" aria-hidden="true">H</span> </a><a href="https://discord.com/invite/QqMgVwHT3X" target="_blank" rel="noopener noreferrer" aria-label="Discord"> <i class="ph ph-discord-logo" aria-hidden="true"></i> </a><a href="https://www.youtube.com/c/SeeedStudioSZ-" target="_blank" rel="noopener noreferrer" aria-label="YouTube"> <i class="ph ph-youtube-logo" aria-hidden="true"></i> </a><a href="https://github.com/Seeed-Studio" target="_blank" rel="noopener noreferrer" aria-label="GitHub"> <i class="ph ph-github-logo" aria-hidden="true"></i> </a><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"> <i class="ph ph-facebook-logo" aria-hidden="true"></i> </a><a href="https://www.instagram.com/seeedstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"> <i class="ph ph-instagram-logo" aria-hidden="true"></i> </a> </div> <a class="footer-google-badge" href="https://google.com/preferences/source?q=seeedstudio.com" target="_blank" rel="noopener noreferrer"> <svg class="footer-google-g" viewBox="0 0 24 24" aria-hidden="true"> <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.58v3h3.88c2.27-2.09 3.54-5.17 3.54-8.82z"></path> <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path> <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.79.14-1.56.38-2.29V6.62H1.29A11.96 11.96 0 0 0 0 12c0 1.94.47 3.77 1.29 5.38l3.98-3.09z"></path> <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"></path> </svg> <span>Add as a preferred source on Google</span> </a> </div> </div> <div class="footer-bottom"> <div class="footer-bottom-info"> <div class="footer-copyright"> <span>© 2008-2026 Seeed Technology Co.,Ltd. All rights reserved.</span> <span class="footer-trademark">NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> </div> <nav class="footer-legal" aria-label="Legal"> <a href="https://www.seeedstudio.com/sitemap.html/" target="_blank" rel="noopener noreferrer">Site Map</a><a href="https://www.seeedstudio.com/privacy_policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="https://www.seeedstudio.com/export_compliance/" target="_blank" rel="noopener noreferrer">Export Control Compliance</a><a href="https://www.seeedstudio.com/cvd-policy.html" target="_blank" rel="noopener noreferrer">Security Policy</a> </nav> <div class="footer-payments" aria-label="Accepted payment methods"> <span class="footer-payment" role="img" aria-label="Mastercard"> <svg viewBox="0 0 40 26" aria-hidden="true"> <circle cx="15" cy="13" r="10" fill="currentColor"></circle> <circle cx="25" cy="13" r="10" fill="currentColor" opacity=".55"></circle> </svg> </span> <span class="footer-payment" role="img" aria-label="Visa"> <svg viewBox="0 0 48 26" aria-hidden="true"> <text x="24" y="19" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="800" font-style="italic" fill="currentColor">VISA</text> </svg> </span> <span class="footer-payment" role="img" aria-label="McAfee"> <svg viewBox="0 0 62 26" aria-hidden="true"> <path d="M8 2l7 2.6v8.2c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V4.6L8 2z" fill="currentColor"></path> <path d="M5 8.5l3 3 3.5-4" fill="none" stroke="var(--x-chrome-bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path> <text x="19" y="17.5" font-family="Montserrat, Arial, sans-serif" font-size="10" font-weight="700" fill="currentColor">McAfee</text> </svg> </span> <span class="footer-payment" role="img" aria-label="PayPal"> <svg viewBox="0 0 62 26" aria-hidden="true"> <text x="31" y="19" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="800" font-style="italic" fill="currentColor">Pay<tspan opacity=".55">Pal</tspan></text> </svg> </span> </div> </div> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <!-- 客户端动态渲染用的线性图标（sjIcon），须先于页面脚本（已移至 head） --> <script src="/nav.js"></script> <script src="/effects.js"></script> <script src="/i18n-pinout.js"></script> <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hero 3D — Jetson board rotate (Resend-style)</title>
+<style>
+  :root{
+    --bg:#F7FAF7; --ink:#18224F; --green:#8FC31F; --olive:#8B9F3B; --gray:#6B7280; --line:#E7E2D9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .hero{position:relative;overflow:hidden;background:var(--bg)}
+  /* ambient soft green halo, matches site v10-ambient feel */
+  .halo{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+  .halo.l{width:520px;height:520px;left:-180px;top:-160px;background:rgba(143,195,31,.16)}
+  .halo.r{width:560px;height:560px;right:-160px;bottom:-220px;background:rgba(61,139,253,.08)}
+  .halo.c{width:420px;height:420px;right:8%;top:-180px;background:rgba(143,195,31,.10)}
+  .hero-main{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:560px;padding:72px 0 40px}
+  .partner{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#5a8f1e;text-transform:uppercase;background:#EFF6E3;border:1px solid rgba(143,195,31,.35);padding:7px 14px;border-radius:999px;margin-bottom:18px}
+  .partner::before{content:"";width:7px;height:7px;border-radius:50%;background:#8FC31F;box-shadow:0 0 0 3px rgba(143,195,31,.22)}
+  h1{font-size:clamp(34px,3.6vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:16px}
+  h1 span{color:#7BA52B;position:relative;white-space:nowrap}
+  .lead{font-size:clamp(15px,1.5vw,18px);color:var(--gray);line-height:1.65;max-width:460px;margin-bottom:26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .chips span{font-size:12.5px;font-weight:600;color:#3f4a5e;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#fff;background:#8FC31F;border-radius:999px;padding:12px 22px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(143,195,31,.35)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:#8FC31F;color:#5a8f1e}
+  /* ---- 3D stage ---- */
+  .stage3d{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;justify-self:center;opacity:0;transition:opacity .6s ease}
+  .stage3d.ready{opacity:1}
+  .stage3d canvas{display:block;width:100%;height:100%}
+  .stage-note{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#9aa3ad;text-transform:uppercase;white-space:nowrap;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:6px 14px;backdrop-filter:blur(4px)}
+  .badge3d{position:absolute;font-size:12px;font-weight:700;color:#fff;background:#18224F;border-radius:999px;padding:6px 12px;letter-spacing:.02em;box-shadow:0 6px 16px rgba(24,34,79,.25);animation:badgeFloat 5s ease-in-out infinite}
+  .badge3d.b-g{left:6%;top:14%;background:#8FC31F;animation-delay:-1.2s}
+  .badge3d.b-b{right:4%;top:32%;background:#3D8BFD;animation-delay:-2.6s}
+  .badge3d.b-k{right:12%;bottom:16%;background:#18224F;animation-delay:-3.8s}
+  @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .foot{margin:0 auto;max-width:900px;padding:0 24px 40px;text-align:center;color:#9aa3ad;font-size:12.5px;line-height:1.8}
+  .foot code{background:#EFF3EA;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;color:#5a8f1e}
+  @media(max-width:960px){
+    .hero-main{grid-template-columns:1fr;min-height:0;padding-top:56px}
+    .stage3d{max-width:420px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .badge3d{animation:none !important}
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="halo l" aria-hidden="true"></div><div class="halo r" aria-hidden="true"></div><div class="halo c" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-main">
+      <div>
+        <div class="partner">NVIDIA® Elite Partner</div>
+        <h1>reComputer J Series<br/>Powered by <span>NVIDIA Jetson</span></h1>
+        <p class="lead">From First Flash to Real-World Edge AI Deployment — developer-ready computers, industrial edge AI systems and robotics platforms built on NVIDIA Jetson.</p>
+        <div class="chips"><span>JetPack</span><span>CUDA</span><span>TensorRT</span><span>ROS 2</span><span>Isaac ROS</span></div>
+        <div class="cta"><a class="btn" href="#hardware">Explore Hardware →</a><a class="btn ghost" href="/compare">Compare Products →</a></div>
+      </div>
+      <div class="stage3d" id="stage3d" role="img" aria-label="3D rotating reComputer Jetson module with heatsink and carrier board">
+        <div class="badge3d b-g">JetPack 6</div>
+        <div class="badge3d b-b">AGX Orin</div>
+        <div class="badge3d b-k">J501</div>
+        <div class="stage-note">reComputer J501 · rotating model</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="foot">
+  Prototype: procedural 3D Jetson kit — PCB board, SoM module, heatsink fins, blue USB / gold ethernet connectors.<br/>
+  <code>three</code> r186 served locally from <code>/vendor/three.module.js</code> · Resend-style slow rotation, light theme.
+</div>
+
+<script type="importmap">
+{
+  "imports": { "three": "/vendor/three.module.js" }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const host = document.getElementById('stage3d');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(host.clientWidth, host.clientHeight);
+host.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, host.clientWidth / host.clientHeight, 0.1, 60);
+camera.position.set(4.8, 3.6, 6.8);
+camera.lookAt(0, 0.05, 0);
+
+/* ---- lights: key upper-left like Resend, warm fill, cool rim ---- */
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcdd6c4, 1.0));
+const key = new THREE.DirectionalLight(0xffffff, 2.5);
+key.position.set(5, 8, 4);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xfff2d6, 0.8);
+fill.position.set(-4, 2, -3);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xa8d8f0, 1.0);
+rim.position.set(-2, 3.5, -5);
+scene.add(rim);
+
+/* ---- PMREM light-box environment: gives metals real reflections ---- */
+(() => {
+  const es = new THREE.Scene();
+  const mk = (color, pos) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+    );
+    m.position.copy(pos);
+    m.lookAt(0, 0, 0);
+    return m;
+  };
+  es.add(mk(0xffffff, new THREE.Vector3(0, 12, 0)));   // ceiling key
+  es.add(mk(0xe8eee4, new THREE.Vector3(0, -12, 0)));  // floor bounce
+  es.add(mk(0xdce8f4, new THREE.Vector3(-12, 2, 0)));  // cool side
+  es.add(mk(0xfff3dc, new THREE.Vector3(12, 2, 0)));   // warm side
+  es.add(mk(0xf2f5f8, new THREE.Vector3(0, 2, -12)));  // back
+  es.add(mk(0xffffff, new THREE.Vector3(0, 2, 12)));   // front
+  const gen = new THREE.PMREMGenerator(renderer);
+  scene.environment = gen.fromScene(es, 0.04).texture;
+})();
+
+/* ---- helper: standard material with slightly beveled look via roughness/metalness ---- */
+function mat(color, roughness = 0.42, metalness = 0.15) {
+  return new THREE.MeshStandardMaterial({ color, roughness, metalness });
+}
+function box(w, h, d, m) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  mesh.castShadow = false;
+  return mesh;
+}
+/* chamfered-edge highlight: bright thin outline around a box's silhouette */
+function edgeLines(mesh, color = 0xb9ccff, threshold = 20) {
+  const edges = new THREE.EdgesGeometry(mesh.geometry, threshold);
+  const line = new THREE.LineSegments(
+    edges,
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.55 })
+  );
+  mesh.add(line);
+}
+
+/* ============ Jetson kit ============ */
+const kit = new THREE.Group();
+
+// PCB — deep green board, site-green accent edge
+const pcb = box(3.1, 0.1, 2.05, mat(0x1a7a3c, 0.3, 0.22));
+pcb.position.y = 0;
+kit.add(pcb);
+edgeLines(pcb, 0x9fe0a8, 12);
+
+// bright green accent strip on one edge (brand pop of seeed lime on PCB)
+const accent = box(2.9, 0.03, 0.13, mat(0x8FC31F, 0.45, 0.05));
+accent.position.set(0, 0.055, 1.0);
+kit.add(accent);
+
+// SoM module — matte charcoal block on top of PCB
+const som = box(1.5, 0.34, 1.05, mat(0x2b2e35, 0.5, 0.25));
+som.position.set(-0.15, 0.072, 0.15);
+kit.add(som);
+edgeLines(som, 0xcfd8e4, 15);
+
+// module edge — thin silver connector line
+const somEdge = box(1.54, 0.05, 1.09, mat(0xc7d0d8, 0.28, 0.9));
+somEdge.position.set(-0.15, 0.06, 0.15);
+kit.add(somEdge);
+
+// heatsink — BRUSHED ALUMINUM texture (silver, deterministic)
+const brushTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 64);
+  g.addColorStop(0, '#e8edf2');
+  g.addColorStop(0.5, '#c9d2da');
+  g.addColorStop(1, '#dfe6ec');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 64);
+  for (let i = 0; i < 700; i++) { // fine horizontal brush lines
+    const y = Math.random() * 64;
+    ctx.strokeStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.25)' : 'rgba(90,105,120,0.18)';
+    ctx.lineWidth = 0.6 + Math.random();
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y + (Math.random() - 0.5) * 2); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+})();
+const finMat = new THREE.MeshStandardMaterial({
+  map: brushTex, roughness: 0.34, metalness: 0.62,
+});
+finMat.anisotropy = 8;
+for (let i = -2; i <= 2; i++) {
+  const fin = box(0.09, 0.22, 1.05, finMat);
+  fin.position.set(-0.15 + i * 0.28, 0.31, 0.15);
+  kit.add(fin);
+}
+// heatsink base plate
+const hbase = box(1.4, 0.06, 1.0, finMat);
+hbase.position.set(-0.15, 0.21, 0.15);
+kit.add(hbase);
+
+// carrier board (wider, sits below PCB like a stack) — medium navy, J501 vibe
+const carrier = box(3.3, 0.09, 2.25, mat(0x27415f, 0.34, 0.3));
+carrier.position.set(0, -0.095, 0);
+kit.add(carrier);
+edgeLines(carrier, 0x9fc0e8, 12);
+// carrier gold trace line
+const trace = box(3.0, 0.02, 2.0, mat(0xd2a92e, 0.3, 0.55));
+trace.position.set(0, -0.05, 0);
+kit.add(trace);
+
+/* connectors along front edge — blue USB ×2, gold ethernet ×2, silver */
+const usbM = mat(0x2563eb, 0.35, 0.1);
+const ethM = mat(0xc9a227, 0.3, 0.6);
+for (let i = -1; i <= 1; i += 1) {
+  const usb = box(0.22, 0.07, 0.16, usbM);
+  usb.position.set(i * 0.62, -0.03, 1.11);
+  kit.add(usb);
+}
+for (let i = 0; i < 2; i++) {
+  const eth = box(0.3, 0.08, 0.18, ethM);
+  eth.position.set(-1.15 + i * 0.95, -0.03, 1.12);
+  kit.add(eth);
+}
+const hdmi = box(0.42, 0.06, 0.2, mat(0x8a94a0, 0.3, 0.7));
+hdmi.position.set(0.9, -0.035, -1.13);
+kit.add(hdmi);
+const pwr = box(0.2, 0.05, 0.2, mat(0x5b6470, 0.3, 0.7));
+pwr.position.set(-1.3, -0.035, -1.13);
+kit.add(pwr);
+
+// silkscreen chips on PCB top — 2 small lighter squares for depth
+const chip1 = box(0.5, 0.035, 0.5, mat(0x3b8f5e, 0.38, 0.18));
+chip1.position.set(1.05, 0.055, 0.85);
+kit.add(chip1);
+const chip2 = box(0.3, 0.03, 0.3, mat(0x5b6470, 0.4, 0.25));
+chip2.position.set(0.4, 0.055, -0.7);
+kit.add(chip2);
+
+kit.rotation.x = 0.02;
+scene.add(kit);
+
+/* ============ Resend-style orbiting textured cubes ============ */
+// canvas noise texture: tiny speckles on dark, 3 textured cubes float around the kit
+function noiseTexture(seed, light = 0xffffff) {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#34363e'; ctx.fillRect(0, 0, 128, 128);
+  let rnd = seed;
+  const rand = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 420; i++) {
+    const a = rand();
+    ctx.globalAlpha = 0.25 + rand() * 0.55;
+    ctx.fillStyle = a > 0.72 ? '#ffffff' : (a > 0.4 ? '#8ba08d' : light);
+    const s = 1 + rand() * 3;
+    ctx.fillRect(rand() * 128, rand() * 128, s, s);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const orbiters = [];
+function orbiter(rad, height, size, seed) {
+  const m = new THREE.MeshStandardMaterial({
+    map: noiseTexture(seed),
+    roughness: 0.5, metalness: 0.1,
+  });
+  const cube = box(size, size, size, m);
+  cube.position.set(rad, height, 0);
+  cube.userData = { rad, height, phase: seed };
+  scene.add(cube);
+  orbiters.push(cube);
+}
+orbiter(2.6, 0.85, 0.34, 11);
+orbiter(2.9, 0.1, 0.26, 23);
+orbiter(2.5, -0.85, 0.3, 37);
+
+/* ground shadow — soft radial, CSS-ish transparent plane */
+const shadowTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 122);
+  g.addColorStop(0, 'rgba(24,34,79,0.42)');
+  g.addColorStop(0.5, 'rgba(24,34,79,0.2)');
+  g.addColorStop(1, 'rgba(24,34,79,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+})();
+const shadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(3.8, 2.4),
+  new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+);
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.set(0.1, -0.26, 0);
+scene.add(shadow);
+
+/* ---- animation ---- */
+const clock = new THREE.Clock();
+function animate() {
+  const t = clock.getElapsedTime();
+  if (!reduced) {
+    kit.rotation.y = t * 0.5;
+    kit.position.y = Math.sin(t * 0.8) * 0.05;
+    // shadow breathing follows float
+    const sc = 1 + Math.sin(t * 0.8) * 0.09;
+    shadow.scale.set(sc, sc, 1);
+    shadow.material.opacity = 1 - Math.sin(t * 0.8) * 0.2 + 0.2;
+    orbiters.forEach((o, i) => {
+      const { rad, height, phase } = o.userData;
+      const a = t * 0.55 + phase;
+      o.position.set(Math.cos(a) * rad, height + Math.sin(t * 1.3 + phase) * 0.14, Math.sin(a) * rad);
+      o.rotation.x = t * 0.9 + phase;
+      o.rotation.y = t * 0.7 - phase;
+    });
+  } else {
+    kit.rotation.y = 0.6; // static angled pose
+    orbiters.forEach(o => o.visible = false);
+  }
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(animate);
+host.classList.add('ready');
+
+/* resize */
+window.addEventListener('resize', () => {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+});
+</script>
+</body>
+</html>

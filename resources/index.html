@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en" data-i18n="true"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0a0a0a"><!-- 主题/语言在首屏渲染前内联执行：不依赖外部 js 加载、路径或缓存 --><script>/* Theme / language bootstrap.
+   Loaded synchronously in <head> by every page so the theme is applied before
+   first paint (no light flash on a dark page).
+
+   Order of preference: saved preference → OS colour scheme → light (the brand
+   default). The visual system ships both palettes: light "Xiao" paper and the
+   deep navy night palette defined in theme-dark.css.
+
+   The saved preference is mirrored to three stores because the site is opened
+   in contexts that block some of them (in-app webviews, sandboxed previews,
+   storage-partitioned iframes). localStorage is the primary store; the cookie
+   survives when only localStorage is blocked, and window.name survives a
+   same-tab page switch even when both storage and cookies are unavailable. */
+(function () {
+  var root = document.documentElement;
+  var KEY = 'jetson-theme';
+  var ONE_YEAR = 60 * 60 * 24 * 365;
+
+  // Progressive enhancement hook: scroll-reveal states only apply when JS runs.
+  root.classList.add('js');
+
+  function valid(value) {
+    return value === 'light' || value === 'dark' ? value : null;
+  }
+  function readCookie() {
+    var m = document.cookie.match(/(?:^|;\s*)jetson-theme=(dark|light)(?:;|$)/);
+    return m ? m[1] : null;
+  }
+  function readName() {
+    var m = /(?:^|;)jetson-theme=(dark|light)(?:;|$)/.exec(window.name || '');
+    return m ? m[1] : null;
+  }
+  function readSaved() {
+    try {
+      var stored = valid(localStorage.getItem(KEY));
+      if (stored) return stored;
+    } catch (e) {}
+    return readCookie() || readName();
+  }
+
+  // Shared writer: nav.js calls this so every store stays in step.
+  window.jetsonPersistTheme = function (next) {
+    if (!valid(next)) return;
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    try { document.cookie = KEY + '=' + next + '; path=/; max-age=' + ONE_YEAR + '; SameSite=Lax'; } catch (e) {}
+    try {
+      var rest = String(window.name || '')
+        .replace(/(?:^|;)jetson-theme=(?:dark|light)(?:;|$)/g, ';')
+        .replace(/^;+|;+$/g, '');
+      window.name = (rest ? rest + ';' : '') + KEY + '=' + next;
+    } catch (e) {}
+  };
+
+  var theme = readSaved();
+  if (theme) {
+    // Coming from the cookie/window.name fallback (blocked storage, or a moved
+    // origin): seed the primary store so the next tab starts where this one is.
+    try {
+      if (localStorage.getItem(KEY) !== theme) window.jetsonPersistTheme(theme);
+    } catch (e) {
+      window.jetsonPersistTheme(theme);
+    }
+  } else {
+    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  root.setAttribute('data-theme', theme);
+  root.style.colorScheme = theme;
+
+  // Only pages that ship a CN dictionary can honour a saved language.
+  if (root.hasAttribute('data-i18n')) {
+    try {
+      var lang = localStorage.getItem('jetson-lang');
+      if (lang === 'cn' || lang === 'en') root.setAttribute('lang', lang === 'cn' ? 'zh-CN' : 'en');
+    } catch (e) {}
+  }
+
+  // Keep the browser chrome in step with the page surface.
+  window.jetsonThemeMeta = function (next) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0b122e' : '#f7faf7');
+  };
+  window.jetsonThemeMeta(theme);
+
+  function paint(next) {
+    if (!valid(next) || root.getAttribute('data-theme') === next) return;
+    root.setAttribute('data-theme', next);
+    root.style.colorScheme = next;
+    window.jetsonThemeMeta(next);
+    document.dispatchEvent(new CustomEvent('jetson:themechange', { detail: { theme: next } }));
+  }
+
+  // Another tab flipped the theme: follow it without a reload.
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) paint(e.newValue);
+  });
+
+  // Tab switching / wake / bfcache restore: re-read the shared preference in
+  // case the storage event was missed while this tab was frozen or hidden.
+  function syncSaved() {
+    var saved = readSaved();
+    if (saved) paint(saved);
+  }
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) syncSaved();
+  });
+  window.addEventListener('focus', syncSaved);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) syncSaved();
+  });
+
+  // Some browser extensions / forced-light helpers rewrite <html data-theme>
+  // after page scripts run (observed: data-theme/style.colorScheme reset to
+  // light while our saved preference is dark). Re-assert the saved preference
+  // whenever anything external touches theme attributes. Frozen design boards
+  // opt out via data-theme-locked.
+  function enforceSaved() {
+    if (root.hasAttribute('data-theme-locked')) return;
+    var saved = readSaved();
+    if (!saved) return;
+    if (root.getAttribute('data-theme') !== saved) root.setAttribute('data-theme', saved);
+    if (root.style.colorScheme !== saved) root.style.colorScheme = saved;
+    window.jetsonThemeMeta(saved);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(enforceSaved).observe(root, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'style', 'data-theme-locked']
+    });
+  }
+  document.addEventListener('DOMContentLoaded', enforceSaved);
+  window.addEventListener('load', enforceSaved);
+  setTimeout(enforceSaved, 0);
+  setTimeout(enforceSaved, 400);
+  setTimeout(enforceSaved, 1500);
+})();
+</script><!-- 悬停/点按导航链接时预取目标页 HTML（支持 Speculation Rules 的浏览器），换页更跟手 --><script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script><!-- 首帧底色：在外部 CSS 到达前就锁定主题底色，避免暗色页闪白/看起来像切回日间 --><style>
+      html { background: #f7faf7; }
+      html[data-theme="dark"] { background: #0b122e; color: #eef1fa; }
+    </style><!-- 客户端动态渲染用的线性图标（sjIcon）。放在 head：页面里立即执行的
+         内联脚本（Wiki 卡片、筛选器等）也会用到它，必须早于所有页面脚本。 --><script src="/sj-icons.js"></script><title>Hardware Resources - Seeed Jetson</title><meta name="description" content="Open-source hardware resources for Seeed Jetson carrier boards: schematics, layout sources, 3D models, datasheets and certifications."><link rel="icon" href="/img/seeed-studio-icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/seeed-studio-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- 正文 / UI 全站用 Montserrat；产品与技术页的标题用 Sora；眉标 / 型号 / 元信息用 JetBrains Mono。
+         浏览器只会下载页面实际用到的字族，xiao 系页面不会加载 Sora 字体文件。 --><!-- Google Fonts 异步加载：不阻塞首屏渲染（网络不可达时退回系统字体） --><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript><link rel="stylesheet" href="/phosphor/phosphor.css"> <script>document.documentElement.classList.add('xiao-page', 'xr-res');</script> <link rel="stylesheet" href="/_astro/SiteLayout.S3mDMLVU.css"><link rel="stylesheet" href="/_astro/xiao.Zg_-_Rxl.css"><link rel="stylesheet" href="/_astro/resources.BprKMeyF.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a>  <header> <nav class="container"> <a href="/tag/nvidia.html" class="logo" aria-label="Seeed Studio"> <img src="/img/logo-seeed-studio.png" alt="Seeed Studio" width="750" height="103"> </a> <div class="nav-links"> <a href="/tag/nvidia.html" data-page="index">Home</a><a href="/products" data-page="products" data-cn="产品选型">Products</a><a href="/projects" data-page="projects">Projects</a><a href="/tutorials" data-page="tutorials">Tutorials</a><a href="/software" data-page="software">Dev Tools</a> <div class="nav-drop"> <button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">
+Support<svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg> </button> <div class="nav-drop-menu"> <a href="/resources" data-page="resources">Resources</a><a href="/faq" data-page="faq">FAQ</a> </div> </div> </div> <a href="https://www.seeedstudio.com/" class="btn btn-primary header-cta" target="_blank" rel="noopener noreferrer">Shop</a> </nav> </header> <main id="main-content">    <section class="res-hero"> <img class="res-hero-photo" src="/img/banners/resources.jpg" alt="Carrier board schematics, PCB layout, 3D model and a Seeed Jetson carrier board" width="1200" height="1200" fetchpriority="high"> <div class="xr-container res-hero-inner"> <div class="res-hero-copy"> <span class="x-badge"><svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg>Open-source hardware</span> <h1 class="res-hero-title" data-cn="每一块板子，<br/>每一份设计文件。">Every board,<br>every design file.</h1> <p class="res-lede">Schematics, PCB layout sources, 3D models, mechanical drawings, datasheets, firmware and certifications for Seeed Jetson hardware products — from OSHW-Jetson-Series and Seeed Bazaar, published under Apache-2.0.</p> <div class="res-hero-actions"> <a class="x-btn x-btn-primary" href="#library">Explore design files<span class="hub-arrow" aria-hidden="true">→</span></a> <a class="x-btn x-btn-ghost" href="#board">View current board<span class="hub-arrow" aria-hidden="true">↗</span></a> </div> </div> </div> <div class="res-hero-bar"> <div class="xr-container res-stats"> <div class="res-stat"><b class="stat-number" data-count="67">67</b><span>products</span></div> <div class="res-stat"><b class="stat-number" data-count="662">662</b><span>files</span></div> <div class="res-stat"><b class="stat-number" data-count="8">8</b><span>resource types</span></div> <div class="res-stat res-license"><b>Apache-2.0</b><span>open source license</span></div> </div> </div> </section> <section class="res-section"> <div class="xr-container"> <div class="res-shortcuts"> <a href="/pinout" class="res-shortcut"> <span class="rs-n">01</span> <span class="rs-text"><b>Interactive 40-pin header</b><small>Clickable pin map for reComputer J401 carrier boards</small></span> <svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg> </a> <a href="https://github.com/Seeed-Studio/OSHW-Jetson-Series" target="_blank" rel="noopener noreferrer" class="res-shortcut"> <span class="rs-n">02</span> <span class="rs-text"><b>OSHW-Jetson-Series</b><small>Full design sources on GitHub · Apache-2.0</small></span> <svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg> </a> </div> <div class="res-layout" id="library"> <aside class="res-sidebar"> <h3 class="side-title"><svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg> Product catalog</h3> <div class="side-search" id="searchBox"> <svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg> <input id="searchInput" type="text" placeholder="Search products…" autocomplete="off" aria-label="Search products"> <span class="kbd">/</span> </div> <div class="side-list" id="prodList" tabindex="0"></div> <a class="hub-forum" href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer"> <span class="hub-forum-title">Can't find your product?</span> <small>Ask the community — makers will help you track it down.</small> </a> </aside> <div class="res-main"> <div class="product-card" id="board"> <div class="product-photo" id="resPhoto"></div> <div class="product-info"> <div class="product-eyebrow" id="resPath"></div> <h2 id="resTitle">Select a product</h2> <p class="product-desc">Choose a product to browse every file published for it.</p> <div class="product-tags" id="resTags"></div> </div> <div class="product-side"> <span class="license">Apache-2.0 Open Source</span> <div class="product-actions"> <a class="btn btn-secondary product-gh" id="resGh" href="#" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 16 16" aria-hidden="true" width="15" height="15" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+GitHub
+</a> <a class="btn btn-secondary" id="resPinout" href="/pinout">40-pin pinout</a> </div> </div> </div> <div class="res-tabs" id="resTabs" role="tablist" aria-label="Resource type"></div> <div id="resBody"></div> <div class="res-foot-note"> <svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg> <span>Files are served from the OSHW-Jetson-Series repository. Schematic and layout sources are Cadence Allegro design files (BRD / DSN), alongside rendered PDFs.</span> </div> <div class="viewer-modal" id="viewerModal" aria-hidden="true"> <div class="viewer-card"> <div class="viewer-head"> <span class="v-type" id="vType">PDF</span> <div class="viewer-title" id="vTitle"></div> <a class="v-btn v-dl" id="vDl" href="#" target="_blank" rel="noopener noreferrer">Download</a> <button class="v-btn v-close" id="vClose" type="button" aria-label="Close">&times;</button> </div> <div class="viewer-stage" id="vStage"> <div class="viewer-loading" id="vLoading"> <div class="viewer-spinner"></div> <div class="viewer-loading-text" id="vLoadingText">Loading…</div> </div> <div class="viewer-err" id="vErr"> <div class="viewer-err-text" id="vErrText"></div> <a class="v-btn v-dl" id="vErrDl" href="#" target="_blank" rel="noopener noreferrer">Download file</a> </div> </div> <div class="viewer-controls" id="vControls"> <button class="v-btn c-pdf" id="vPrev" type="button" disabled>← Prev</button> <span class="v-page c-pdf" id="vPage"></span> <button class="v-btn c-pdf" id="vNext" type="button" disabled>Next →</button> <span class="v-space"></span> <button class="v-btn c-pdf" id="vZoomOut" type="button" title="Zoom out">−</button> <button class="v-btn c-pdf" id="vZoomIn" type="button" title="Zoom in">+</button> <button class="v-btn c-pdf" id="vFit" type="button">Fit</button> <button class="v-btn c-3d" id="vReset" type="button">Reset View</button> <button class="v-btn c-3d" id="vWire" type="button">Wireframe</button> </div> </div> </div> </div> </div> </div> </section>  <section class="res-journey" aria-labelledby="res-journey-title"> <div class="xr-container"> <div class="journey-card"> <div class="journey-copy"> <h2 id="res-journey-title">From inspiration to hardware, one design file away</h2> <p>Browse schematics, mechanical drawings and 3D models — start your next hardware build.</p> </div> <div class="journey-tags"> <span class="journey-tag"><svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg><span data-cn="找到你的开发板">Find your board</span></span> <span class="journey-tag"><svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" /><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /></svg><span data-cn="获取设计资源">Get design files</span></span> <span class="journey-tag"><svg class="sj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></svg><span data-cn="修改并创造">Modify &amp; create</span></span> </div> <a class="x-btn x-btn-primary journey-cta" href="https://github.com/Seeed-Studio/OSHW-Jetson-Series" target="_blank" rel="noopener noreferrer">Open GitHub repo →</a> </div> </div> </section>   </main> <footer>  <div class="container"> <div class="footer-columns"> <div class="footer-col"> <h2 class="footer-col-title">Company</h2> <ul> <li> <a href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer">Contact Us</a> </li><li> <a href="https://www.seeedstudio.com/about-us/" target="_blank" rel="noopener noreferrer">About Us</a> </li><li> <a href="https://www.seeedstudio.com/distributors.html" target="_blank" rel="noopener noreferrer">Become Distributor</a> </li><li> <a href="https://www.seeedstudio.com/join_us/" target="_blank" rel="noopener noreferrer">Join Us</a> </li><li> <a href="https://www.seeedstudio.com/community_events" target="_blank" rel="noopener noreferrer">Community Events</a> </li><li> <a href="https://www.seeedstudio.com/design-system" target="_blank" rel="noopener noreferrer">Seeedstudio Design System</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Products &amp; Solutions</h2> <ul> <li> <a href="https://www.seeedstudio.com/catalog.html" target="_blank" rel="noopener noreferrer">Product catalog</a> </li><li> <a href="https://www.seeedstudio.com/solutions-by-scenarios" target="_blank" rel="noopener noreferrer">Solution</a> </li><li> <a href="https://www.seeedstudio.com/fusion.html" target="_blank" rel="noopener noreferrer">Customization</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Customer Service</h2> <ul> <li> <a href="https://www.seeedstudio.com/get_help/ShippingOrder" target="_blank" rel="noopener noreferrer">Shipping &amp; Order</a> </li><li> <a href="https://www.seeedstudio.com/get_help/ReturnsRefund" target="_blank" rel="noopener noreferrer">Warranty &amp; Returns</a> </li><li> <a href="https://www.seeedstudio.com/get_help/PaymentInformation" target="_blank" rel="noopener noreferrer">Payment Information</a> </li> </ul> </div><div class="footer-col"> <h2 class="footer-col-title">Support</h2> <ul> <li> <a href="https://aftersale.seeedstudio.com/home" target="_blank" rel="noopener noreferrer">Tech support</a> </li><li> <a href="https://support.seeed.cc/portal/en/kb/bazaar-service" target="_blank" rel="noopener noreferrer">FAQ</a> </li><li> <a href="https://www.seeedstudio.com/ranger-program" target="_blank" rel="noopener noreferrer">Wiki</a> </li><li> <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">Forum</a> </li> </ul> </div> <div class="footer-stay"> <h2 class="footer-col-title">Stay Tuned</h2> <form class="footer-newsletter-form" action="https://seeedstudio.us11.list-manage.com/subscribe/post?u=0c272aa6642cc5d058579205f&id=4b071a49e3" method="post" target="_blank"> <div class="footer-newsletter-field"> <input class="footer-newsletter-input" type="email" name="EMAIL" placeholder="Enter Email Address" autocomplete="email" aria-label="Enter Email Address" required> <button class="footer-newsletter-btn" type="submit" aria-label="Subscribe"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M9 5l7 7-7 7"></path> </svg> </button> </div> </form> <p class="footer-follow-tip">Stay up to date with the latest products, news and offers</p> <div class="footer-social" aria-label="Follow Seeed Studio"> <a href="https://www.reddit.com/r/Seeed_Studio/" target="_blank" rel="noopener noreferrer" aria-label="Reddit"> <i class="ph ph-reddit-logo" aria-hidden="true"></i> </a><a href="https://twitter.com/seeedstudio" target="_blank" rel="noopener noreferrer" aria-label="Twitter"> <i class="ph ph-twitter-logo" aria-hidden="true"></i> </a><a href="https://www.linkedin.com/company/seeedstudio" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"> <i class="ph ph-linkedin-logo" aria-hidden="true"></i> </a><a href="https://www.hackster.io/seeed" target="_blank" rel="noopener noreferrer" aria-label="Hackster"> <span class="footer-social-letter" aria-hidden="true">H</span> </a><a href="https://discord.com/invite/QqMgVwHT3X" target="_blank" rel="noopener noreferrer" aria-label="Discord"> <i class="ph ph-discord-logo" aria-hidden="true"></i> </a><a href="https://www.youtube.com/c/SeeedStudioSZ-" target="_blank" rel="noopener noreferrer" aria-label="YouTube"> <i class="ph ph-youtube-logo" aria-hidden="true"></i> </a><a href="https://github.com/Seeed-Studio" target="_blank" rel="noopener noreferrer" aria-label="GitHub"> <i class="ph ph-github-logo" aria-hidden="true"></i> </a><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"> <i class="ph ph-facebook-logo" aria-hidden="true"></i> </a><a href="https://www.instagram.com/seeedstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"> <i class="ph ph-instagram-logo" aria-hidden="true"></i> </a> </div> <a class="footer-google-badge" href="https://google.com/preferences/source?q=seeedstudio.com" target="_blank" rel="noopener noreferrer"> <svg class="footer-google-g" viewBox="0 0 24 24" aria-hidden="true"> <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.58v3h3.88c2.27-2.09 3.54-5.17 3.54-8.82z"></path> <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path> <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.79.14-1.56.38-2.29V6.62H1.29A11.96 11.96 0 0 0 0 12c0 1.94.47 3.77 1.29 5.38l3.98-3.09z"></path> <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"></path> </svg> <span>Add as a preferred source on Google</span> </a> </div> </div> <div class="footer-bottom"> <div class="footer-bottom-info"> <div class="footer-copyright"> <span>© 2008-2026 Seeed Technology Co.,Ltd. All rights reserved.</span> <span class="footer-trademark">NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span> </div> <nav class="footer-legal" aria-label="Legal"> <a href="https://www.seeedstudio.com/sitemap.html/" target="_blank" rel="noopener noreferrer">Site Map</a><a href="https://www.seeedstudio.com/privacy_policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="https://www.seeedstudio.com/export_compliance/" target="_blank" rel="noopener noreferrer">Export Control Compliance</a><a href="https://www.seeedstudio.com/cvd-policy.html" target="_blank" rel="noopener noreferrer">Security Policy</a> </nav> <div class="footer-payments" aria-label="Accepted payment methods"> <span class="footer-payment" role="img" aria-label="Mastercard"> <svg viewBox="0 0 40 26" aria-hidden="true"> <circle cx="15" cy="13" r="10" fill="currentColor"></circle> <circle cx="25" cy="13" r="10" fill="currentColor" opacity=".55"></circle> </svg> </span> <span class="footer-payment" role="img" aria-label="Visa"> <svg viewBox="0 0 48 26" aria-hidden="true"> <text x="24" y="19" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="800" font-style="italic" fill="currentColor">VISA</text> </svg> </span> <span class="footer-payment" role="img" aria-label="McAfee"> <svg viewBox="0 0 62 26" aria-hidden="true"> <path d="M8 2l7 2.6v8.2c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V4.6L8 2z" fill="currentColor"></path> <path d="M5 8.5l3 3 3.5-4" fill="none" stroke="var(--x-chrome-bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path> <text x="19" y="17.5" font-family="Montserrat, Arial, sans-serif" font-size="10" font-weight="700" fill="currentColor">McAfee</text> </svg> </span> <span class="footer-payment" role="img" aria-label="PayPal"> <svg viewBox="0 0 62 26" aria-hidden="true"> <text x="31" y="19" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="800" font-style="italic" fill="currentColor">Pay<tspan opacity=".55">Pal</tspan></text> </svg> </span> </div> </div> </div> </div> </footer> <script type="module">const e=document.querySelector(".edm-form");e&&e.addEventListener("submit",r=>{r.preventDefault();const t=e.querySelector('input[type="email"]');if(!t)return;const i=t.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i)){t.focus();return}const n=e.parentElement?.querySelector(".edm-thanks");if(!n)return;const s=typeof window.i18nT=="function"?window.i18nT("Thanks for subscribing!"):"Thanks for subscribing!";n.textContent=s,n.hidden=!1,e.hidden=!0});</script> <!-- 客户端动态渲染用的线性图标（sjIcon），须先于页面脚本（已移至 head） --> <script src="/nav.js"></script> <script src="/effects.js"></script>  <script src="/i18n-resources.js"></script> <script src="/res-photos.js"></script> <script src="/product-resources-data.js"></script> <script src="/resources-page.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script> <script src="https://unpkg.com/occt-import-js@0.0.23/dist/occt-import-js.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script> <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>  <!-- After the page dictionary and nav.js, so the chrome it injects is in
+         the DOM and the restored language applies to everything at once. --> <script src="/i18n.js"></script> </body> </html>

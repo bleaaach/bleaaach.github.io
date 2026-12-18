@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embed")</script>
+<title>reComputer Robotics J5012</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="assets/seeed-color.png" alt="Seeed Studio"><img src="assets/seeed-white.png" alt="Seeed Studio"></div>
+  <div class="preferences">
+    <button id="theme" type="button">深色</button>
+    <button id="language" type="button" lang="en">EN</button>
+  </div>
+</header>
+<main>
+<div class="heading">
+  <div><p>reComputer Robotics</p><h1>J5012</h1></div>
+  <div class="controls"><span id="shape" aria-live="polite"></span><button id="switch" class="glass" type="button" disabled></button></div>
+</div>
+<div class="composition">
+  <section id="stage" aria-label="3D">
+    <div id="viewport"></div>
+    <div id="message" role="status"></div>
+    <div id="layers">
+      <span data-layer="cooler" data-copy="cooler"></span>
+      <span data-layer="compute" data-copy="compute"></span>
+      <span data-layer="carrier" data-copy="carrier"></span>
+      <span data-layer="base" data-copy="base"></span>
+    </div>
+    <div class="seg" role="group" aria-label="View">
+      <button id="toExploded" type="button" data-copy="exploded" aria-pressed="true" disabled></button>
+      <button id="toAssembled" type="button" data-copy="assembled" aria-pressed="false" disabled></button>
+    </div>
+  </section>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <aside>
+    <section class="overview-section" id="compute-info" aria-labelledby="compute-heading">
+      <h2 id="compute-heading" data-copy="performance"></h2>
+      <p class="model-name">NVIDIA Jetson AGX Orin 64GB</p>
+      <dl class="specs">
+        <div><dt data-copy="ai"></dt><dd>275 TOPS</dd></div>
+        <div><dt data-copy="memory"></dt><dd>64 GB LPDDR5</dd></div>
+        <div><dt>GPU</dt><dd data-copy="gpu"></dd></div>
+        <div><dt>CPU</dt><dd data-copy="cpu"></dd></div>
+      </dl>
+    </section>
+    <section class="overview-section" id="carrier-info" aria-labelledby="carrier-heading">
+      <h2 id="carrier-heading" data-copy="interfaces"></h2>
+      <ul class="interfaces">
+        <li data-copy="ethernet"></li><li>USB-A / USB-C</li><li>HDMI</li>
+        <li>CAN / DI / DO</li><li data-copy="db9"></li><li data-copy="power"></li>
+        <li>GMSL2</li><li>SPI / I²C / I²S</li><li>M.2 Key E</li>
+        <li data-copy="ssdInterface"></li><li data-copy="modemInterface"></li>
+      </ul>
+    </section>
+    <div class="links">
+    <a class="glass" id="selector" href="/products#selector" target="_top" data-copy="selector"></a>
+    <a class="source" href="https://wiki.seeedstudio.com/ai_robotics_recomputer_j501_robotics_getting_started/#specifications" target="_blank" rel="noopener" data-copy="wiki"></a>
+    </div>
+  </aside>
+</div>
+</main>
+<script src="assembly.js"></script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
